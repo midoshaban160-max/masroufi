@@ -144,10 +144,9 @@ body.hide .priv{filter:blur(9px);transition:filter .2s}
     <div class="hbody">
       <div class="l"><i class="ph-fill ph-stack"></i><span>رصيدك الكلي</span><span id="cycleL"></span></div>
       <div class="v num priv" id="total">0 <small>جنيه</small></div>
-      <div class="hcs"><button class="hc in rp" data-flt="in" aria-label="اعرض دخل الشهر"><span><i class="ph ph-trend-up"></i> دخل الشهر <i class="ph ph-caret-left hcg"></i></span><b class="num priv" id="hIn">0</b></button><button class="hc out rp" data-flt="out" aria-label="اعرض مصاريف الشهر"><span><i class="ph ph-trend-down"></i> صرفت <i class="ph ph-caret-left hcg"></i></span><b class="num priv" id="hOut">0</b></button><button class="hc day rp" data-flt="out" data-fday="1" aria-label="اعرض مصاريف النهارده"><span><i class="ph-fill ph-sun"></i> النهارده</span><b class="num priv" id="hDay">0</b></button></div>
+      <div class="hcs"><button class="hc day rp" data-flt="out" data-fday="1" aria-label="اعرض مصاريف النهارده"><span><i class="ph-fill ph-sun"></i> مصروف النهارده</span><b class="num priv" id="hDay">0</b></button><button class="hc in rp" data-flt="in" aria-label="اعرض دخل الشهر"><span><i class="ph ph-trend-up"></i> دخل الشهر <i class="ph ph-caret-left hcg"></i></span><b class="num priv" id="hIn">0</b></button><button class="hc out rp" data-flt="out" aria-label="اعرض مصاريف الشهر"><span><i class="ph ph-trend-down"></i> صرفت <i class="ph ph-caret-left hcg"></i></span><b class="num priv" id="hOut">0</b></button></div>
     </div>
   </div>
-  <div class="accs" id="accs"></div>
   <!-- REDESIGN: quick action tiles, each with its own colour identity -->
   <div class="qa">
     <button class="qt rp" data-q="out" style="--a:#ff5d8f;--b:#ff9a5c"><span class="qi"><i class="ph-fill ph-shopping-bag"></i></span>مصروف</button>
@@ -155,6 +154,7 @@ body.hide .priv{filter:blur(9px);transition:filter .2s}
     <button class="qt rp" data-q="atm" style="--a:#38c8ff;--b:#3d7bff"><span class="qi"><i class="ph-fill ph-credit-card"></i></span>سحب من البنك</button>
     <button class="qt rp" data-q="tr" style="--a:#a77bff;--b:#5b6cff"><span class="qi"><i class="ph-fill ph-swap"></i></span>تحويل</button>
   </div>
+  <div class="accs" id="accs"></div>
   <div id="safe"></div>
   <div id="upc"></div>
   <div id="dHome"></div>
@@ -391,12 +391,14 @@ nav.tabs a:hover:not(.on) i{background:var(--sf2)}
   <div class="shd"><h3 id="txTitle">عملية جديدة</h3><button class="ib rp" data-close aria-label="قفل"><i class="ph ph-x"></i></button></div>
   <div class="seg" id="seg"><button data-t="out">مصروف</button><button data-t="in">دخل</button><button data-t="tr">تحويل</button></div>
   <div class="disp"><div class="v num" id="disp">0 <small>ج</small></div><div class="accTag" id="accTag" hidden></div></div>
+  <div id="txMid">
   <div class="tpl" id="tpl"></div>
   <div id="catBox"><div class="cg" id="cg"></div><div class="subrow" id="subRow" hidden></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl" id="accLbl" style="margin:0"></span><div class="ach" id="accCh"></div></div></div>
   <div id="trBox" hidden><div class="lbl">من</div><div class="ach" id="trFrom"></div><div class="lbl">إلى</div><div class="ach" id="trTo"></div></div>
   <div class="frow"><input class="fld" id="noteIn" placeholder="✎ اكتب ملاحظة…" maxlength="80"><input class="fld" id="dateIn" type="date" aria-label="التاريخ"></div>
+  <button class="btn danger full" id="txDel" hidden style="margin-top:12px"><i class="ph ph-trash"></i> امسح العملية</button>
+  </div>
   <div class="kp" id="kp"></div>
-  <button class="btn danger full" id="txDel" hidden style="margin-top:10px"><i class="ph ph-trash"></i> امسح العملية</button>
 </div>
 
 <div class="sheet" id="gSheet" role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -1044,6 +1046,38 @@ body.inClaude .brandT{padding-inline-start:52px}
 .aRow{display:flex;flex-direction:column;align-items:center;width:100%;gap:10px;font-size:14px}
 .authB #aGo{background:linear-gradient(135deg,#34f0cf,#16b39a)!important;color:#032620!important;border:0}
 </style>
+<style>
+/* ===== v23: fixed header + nav, fixed amount/keypad, home layout ===== */
+html,body{overscroll-behavior:none}
+.top{position:fixed!important;top:0;left:0;right:0;z-index:30!important;background:#06071a!important;box-shadow:none!important;transform:none!important}
+.top.sc{box-shadow:0 1px 0 rgba(255,255,255,.07)!important}
+.top *{text-shadow:none!important}
+main.wrap{padding-top:calc(var(--hdrH,76px) + 12px)!important}
+nav.tabs{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;z-index:30!important;
+  padding-bottom:calc(max(env(safe-area-inset-bottom),8px) + 4px)!important}
+nav.tabs a{padding-top:12px!important;padding-bottom:4px!important;min-height:64px!important;overflow:visible}
+nav.tabs .in{overflow:visible}
+body{padding-bottom:calc(var(--navH,96px) + 24px)!important}
+body.shOpen nav.tabs,body.shOpen .top{z-index:9!important}
+.qa{margin-top:16px!important}
+/* add sheet */
+#txSheet{display:flex;flex-direction:column;overflow:hidden!important;max-height:calc(100dvh - env(safe-area-inset-top) - 24px)}
+#txSheet>.grab,#txSheet>.shd,#txSheet>.seg,#txSheet>.disp,#txSheet>.kp{flex:none}
+#txSheet>.grab,#txSheet>.shd{position:relative!important;top:auto!important}
+#txMid{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-inline:calc(-1 * max(4vw,18px));padding:2px max(4vw,18px) 6px;scrollbar-width:none}
+#txMid::-webkit-scrollbar{display:none}
+#txSheet>.disp{padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06);margin-inline:calc(-1 * max(4vw,18px));padding-inline:max(4vw,18px)}
+#txSheet>.kp{margin-top:0!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -12px 18px -14px rgba(0,0,0,.9)}
+/* hero stats centered */
+.hcs{margin-inline-end:-92px!important;align-items:stretch}
+.hc{display:flex!important;flex-direction:column;justify-content:space-between}
+.hc.day span{white-space:normal!important;line-height:1.25;font-size:11.5px}
+/* expense quick button stands out */
+.qt[data-q="out"]{background:linear-gradient(140deg,#ff6b95 0%,#ff8a4c 100%)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 12px 24px -12px rgba(255,107,149,.8)!important}
+.qt[data-q="out"] .qi{background:rgba(255,255,255,.22)!important;box-shadow:none!important}
+.qt[data-q="out"] .qi i{color:#fff!important}
+.accs{margin-top:0!important}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1124,7 +1158,7 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
 
 
 /* ---------- what's new ---------- */
-const APPV="2026.12.06c",NEWS=["أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.06d",NEWS=["الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -1210,6 +1244,10 @@ async function sbStart(){
   const x=SBA.load();
   if(x&&x.user)return sbReady(x.user);
   showLogin()}
+
+/* keep page clear of the fixed header and nav */
+function fitBars(){try{const t=document.getElementById("top"),n=document.querySelector("nav.tabs");if(t)document.documentElement.style.setProperty("--hdrH",t.offsetHeight+"px");if(n)document.documentElement.style.setProperty("--navH",n.offsetHeight+"px")}catch(e){}}
+addEventListener("resize",fitBars);addEventListener("load",fitBars);setTimeout(fitBars,50);setTimeout(fitBars,800);
 /* ---------- math ---------- */
 const sum=(a,t)=>a.reduce((s,x)=>s+(x.type===t?+x.amount:0),0);
 function bal(k){let b=+S.starts[k]||0;for(const x of S.txs){const a=+x.amount,acc=x.acc||"cash";if(x.type==="dbt"){if(acc===k)b+=(+x.dir||0)*a;continue}if(x.type==="in"&&acc===k)b+=a;if(x.type==="out"&&acc===k)b-=a;if(x.type==="tr"){if(x.from===k)b-=a;if(x.to===k)b+=a}}return b}
