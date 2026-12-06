@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#06071a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="مصروفي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1053,6 +1053,9 @@ html,body{overscroll-behavior:none}
 .top.sc{box-shadow:0 1px 0 rgba(255,255,255,.07)!important}
 .top *{text-shadow:none!important}
 main.wrap{padding-top:calc(var(--hdrH,76px) + 12px)!important}
+.top .row{padding-top:calc(env(safe-area-inset-top) + 18px)!important;padding-bottom:12px!important}
+html{background:#06071a}
+body{min-height:calc(100lvh + 1px)}
 nav.tabs{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;z-index:30!important;
   padding-bottom:calc(max(env(safe-area-inset-bottom),8px) + 4px)!important}
 nav.tabs a{padding-top:12px!important;padding-bottom:4px!important;min-height:64px!important;overflow:visible}
@@ -1158,7 +1161,7 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
 
 
 /* ---------- what's new ---------- */
-const APPV="2026.12.06d",NEWS=["الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.06e",NEWS=["الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
