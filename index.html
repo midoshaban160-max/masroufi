@@ -301,7 +301,7 @@ select.chip{appearance:none;padding-inline-end:28px;background-image:linear-grad
   <div class="segT" id="wSeg"><button class="on" data-ws="asset"><i class="ph ph-house-line"></i>الأملاك</button><button data-ws="debt"><i class="ph ph-handshake"></i>الديون</button></div>
   <div id="wDebt" hidden>
     <div class="dsum"><button class="rp" data-df="lent"><span><i class="ph ph-arrow-down-left" style="color:var(--br)"></i>ليك عند الناس</span><b class="num priv" id="dL" style="color:var(--br)">0</b></button><button class="rp" data-df="owe"><span><i class="ph ph-arrow-up-right" style="color:var(--out)"></i>عليك للناس</span><b class="num priv" id="dO" style="color:var(--out)">0</b></button></div>
-    <div class="chips" id="dF"><button class="chip rp on" data-f="open">مفتوحة</button><button class="chip rp" data-f="lent">ليا</button><button class="chip rp" data-f="owe">عليا</button><button class="chip rp" data-f="closed">اتقفلت</button><button class="chip rp" data-f="all">الكل</button></div>
+    <div class="chips" id="dF"><button class="chip rp on" data-f="open">مفتوحة</button><button class="chip rp" data-f="lent">ليا</button><button class="chip rp" data-f="owe">عليا</button><button class="chip rp" data-f="loan">سلف</button><button class="chip rp" data-f="closed">اتقفلت</button><button class="chip rp" data-f="all">الكل</button></div>
     <div class="sec" style="margin-top:12px"><h3 id="dTitle">ديون مفتوحة</h3></div>
     <div class="card" id="debts" style="padding:8px"></div>
   </div>
@@ -393,10 +393,10 @@ nav.tabs a:hover:not(.on) i{background:var(--sf2)}
   <div class="disp"><div class="v num" id="disp">0 <small>ج</small></div><div class="accTag" id="accTag" hidden></div></div>
   <div id="txMid">
   <div class="tpl" id="tpl"></div>
-  <div id="catBox"><div class="cg" id="cg"></div><div class="subrow" id="subRow" hidden></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl" id="accLbl" style="margin:0"></span><div class="ach" id="accCh"></div></div></div>
+  <div id="catBox"><div class="cg" id="cg"></div><div class="subrow" id="subRow" hidden></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl" id="accLbl" style="margin:0"></span><div class="ach" id="accCh"></div></div><div class="loanBox" id="loanBox" hidden><button type="button" class="loanBtn rp" id="loanBtn"><i class="ph-fill ph-hand-coins"></i> سلفة</button><div class="loanIn" id="loanIn" hidden><input class="fld" id="loanWho" placeholder="السلفة من مين؟ (مثلًا: المصنع)" maxlength="40"><div class="sm" id="loanHint"></div></div></div></div>
   <div id="trBox" hidden><div class="lbl">من</div><div class="ach" id="trFrom"></div><div class="lbl">إلى</div><div class="ach" id="trTo"></div></div>
   <div class="frow"><input class="fld" id="noteIn" placeholder="✎ اكتب ملاحظة…" maxlength="80"><input class="fld" id="dateIn" type="date" aria-label="التاريخ"></div>
-  <button class="btn danger full" id="txDel" hidden style="margin-top:12px"><i class="ph ph-trash"></i> امسح العملية</button>
+  <button class="btn danger full" id="txDel" hidden style="margin-top:12px"><i class="ph ph-arrow-counter-clockwise"></i> رجّع العملية (كأنك ماعملتهاش)</button>
   </div>
   <div class="kp" id="kp"></div>
 </div>
@@ -1081,6 +1081,23 @@ body.shOpen nav.tabs,body.shOpen .top{z-index:9!important}
 .qt[data-q="out"] .qi i{color:#fff!important}
 .accs{margin-top:0!important}
 </style>
+<style>
+/* ===== v25: loan button, undo confirm ===== */
+.loanBox{margin-top:12px}
+.loanBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid #ff5d6f;background:rgba(255,93,111,.12);color:#ff8a98;font:inherit;font-size:15px;font-weight:700}
+.loanBtn i{font-size:20px}
+.loanBtn.on{background:linear-gradient(180deg,#ff6b7d,#e8364f);color:#fff;border-color:#e8364f;box-shadow:0 8px 18px -10px rgba(255,70,95,.9)}
+.loanIn{margin-top:10px;display:grid;gap:8px}
+#loanWho{background:#2a1c3c!important;border:1.5px solid #ff5d6f!important;color:#fff!important;font-size:16px;min-height:48px}
+#loanWho::placeholder{color:#ffb3bd;opacity:1}
+#loanHint{color:#ffc9d0;line-height:1.6}
+.undoQ{display:grid;justify-items:center;gap:6px;text-align:center;padding:6px 0 2px}
+.undoQ i{font-size:40px;color:#ff8a98}
+.undoQ b{font-size:30px;color:#fff}
+.undoQ span{color:#d6d9ff}
+body.shOpen .toast{bottom:auto!important;top:calc(12px + env(safe-area-inset-top))!important}
+.dgrp.loan .dgi{background:rgba(255,93,111,.18)!important;color:#ff8a98!important}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1161,7 +1178,7 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
 
 
 /* ---------- what's new ---------- */
-const APPV="2026.12.06e",NEWS=["الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.12a",NEWS=["زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -1489,9 +1506,14 @@ let tt,undoFn=null;
 function toast(msg,undo){$("toastMsg").textContent=msg;undoFn=undo||null;$("toastBtn").hidden=!undo;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),undo?6000:2600)}
 $("toastBtn").onclick=()=>{undoFn&&undoFn();undoFn=null;$("toast").classList.remove("on")};
 let AC=null,soundOn=true;try{soundOn=localStorage.getItem("masrouf-sound")!=="0"}catch(e){}
+let sndLoud=true;try{sndLoud=localStorage.getItem("masrouf-sound-loud")!=="0"}catch(e){}
+function sndSession(){try{if(navigator.audioSession)navigator.audioSession.type=sndLoud?"playback":"auto"}catch(e){}}
+function sndUnlock(){if(!soundOn)return;try{sndSession();AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}}
+["touchend","pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{if(!AC||AC.state!=="running")sndUnlock()},{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&AC&&AC.state!=="running")try{AC.resume()}catch(e){}});
 function snd(kind){
   if(!soundOn)return;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  try{sndSession();AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume();
     const t=AC.currentTime+.01,out=AC.createGain();out.gain.value=.9;out.connect(AC.destination);
     const tone=(f,st,d,vol,typ="sine",f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=typ;o.frequency.setValueAtTime(f,t+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+st+d*.6);g.gain.setValueAtTime(0,t+st);g.gain.linearRampToValueAtTime(vol,t+st+.008);g.gain.exponentialRampToValueAtTime(.0001,t+st+d);o.connect(g);g.connect(out);o.start(t+st);o.stop(t+st+d+.05)};
     if(kind==="in"){tone(1046.5,0,.16,.14,"triangle");tone(1318.5,.07,.18,.14,"triangle");tone(1568,.14,.22,.14,"triangle");tone(2093,.21,.7,.16,"sine");tone(4186,.21,.35,.03,"sine");tone(3136,.28,.5,.025,"sine")}
@@ -1505,7 +1527,7 @@ let fabT;function fabOk(){const f=$("fab");f.classList.add("ok");f.querySelector
 /* REDESIGN: success confirmation card */
 let okTm,okFn=null;
 function okCard(o){const c=$("okc");c.style.setProperty("--k",o.color||"#2ee6c5");$("okT").textContent=o.title;$("okCat").innerHTML=(o.icon?ico(o.icon,o.color||C.teal):"")+`<span>${esc(o.cat||"")}</span>`;$("okAmt").innerHTML=o.amount!=null?esc(money(o.amount))+' <small>ج</small>':"";$("okW").textContent=o.warn||"";$("okW").hidden=!o.warn;
-  okFn=o.sec||null;$("okSec").hidden=!o.sec;$("okSec").textContent=o.secLbl||"عرض العملية";c.classList.remove("on");void c.offsetWidth;c.classList.add("on");clearTimeout(okTm);okTm=setTimeout(okClose,o.sec&&o.secLbl==="تراجع"?6000:4200)}
+  okFn=o.sec||null;$("okSec").hidden=!o.sec;$("okSec").textContent=o.secLbl||"عرض العملية";c.classList.remove("on");void c.offsetWidth;c.classList.add("on");clearTimeout(okTm);okTm=setTimeout(okClose,o.sec&&/تراجع|رجّعه/.test(o.secLbl||"")?6500:4200)}
 function okClose(){$("okc").classList.remove("on")}
 $("okDone").onclick=okClose;$("okSec").onclick=()=>{const f=okFn;okClose();f&&f()};
 /* ripple removed on purpose: buttons now press in instead */
@@ -1526,7 +1548,7 @@ function hide(){
   /* REDESIGN: when closing because of a successful save, morph the save button into a check first */
   if(okFlag&&open&&!RM){okFlag=false;const sh=open,btn=sh.id==="txSheet"?$("kp").querySelector(".ok"):$("gSave");if(btn){btn.classList.add("done");btn.innerHTML='<i class="ph ph-check"></i> تم'}setTimeout(()=>{if(open===sh)realHide()},420);return}
   okFlag=false;realHide()}
-function realHide(){$("fab").classList.remove("open");document.body.style.overflow="";document.body.classList.remove("shOpen");if(!open)return;open.classList.remove("on");open.style.transform="";$("ov").classList.remove("on");open=null}
+function realHide(){const gb=open&&open.id==="gSheet"?gBack:null;gBack=null;if(gb)setTimeout(gb,0);$("fab").classList.remove("open");document.body.style.overflow="";document.body.classList.remove("shOpen");if(!open)return;open.classList.remove("on");open.style.transform="";$("ov").classList.remove("on");open=null}
 $("ov").onclick=hide;document.querySelectorAll("[data-close]").forEach(b=>b.onclick=hide);
 let sd=null;
 document.addEventListener("pointerdown",e=>{const h=e.target.closest(".sheet .grab,.sheet .shd");if(!h||e.target.closest("button"))return;const sh=h.closest(".sheet");sd={sh,y0:e.clientY,dy:0};sh.classList.add("drag");h.setPointerCapture&&h.setPointerCapture(e.pointerId)});
@@ -1541,22 +1563,35 @@ document.addEventListener("pointermove",e=>{if(!sw||e.pointerId!==sw.id)return;c
   if(!sw.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){sw.on=true;sw.t.style.transition="none";try{sw.t.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){sw=null;return}else return}
   sw.dx=dx;sw.t.style.transform=`translateX(${dx}px)`;sw.bg.style.opacity=Math.min(1,Math.abs(dx)/90)});
 document.addEventListener("pointerup",()=>{if(!sw)return;const s=sw;sw=null;if(!s.on)return;swallow=true;setTimeout(()=>swallow=false,50);s.t.style.transition="";
-  if(Math.abs(s.dx)>90){s.t.style.transform=`translateX(${s.dx>0?"110%":"-110%"})`;const id=s.t.dataset.ed,x=S.txs.find(y=>y.id===id);setTimeout(()=>{if(x)delTx(x)},200);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
+  if(Math.abs(s.dx)>90){s.t.style.transform=`translateX(${s.dx>0?"110%":"-110%"})`;const id=s.t.dataset.ed,x=S.txs.find(y=>y.id===id);setTimeout(()=>{if(x)askUndoTx(x,()=>render())},200);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
   else{s.t.style.transform="";s.bg.style.opacity=0}});
 document.addEventListener("pointercancel",()=>{if(sw){sw.t.style.transform="";sw.bg.style.opacity=0;sw=null}});
 
 /* ---------- tx sheet ---------- */
 let F={};
+function askUndoTx(x,onBack){
+  const ld=x.loanDebtId&&S.debts.find(d=>d.id===x.loanDebtId);
+  if(ld&&paidOf(ld)>0){onBack&&onBack();return toast("السلفة اللي على المصروف ده اتسدد منها. امسح السداد من «السلف» الأول")}
+  const kind=x.type==="out"?"المصروف":x.type==="in"?"الدخل":x.type==="tr"?"التحويل":"العملية";
+  const where=x.type==="tr"?`من ${accOf(x.from)[1]} إلى ${accOf(x.to)[1]}`:x.type==="out"?`على «${x.cat}» من ${accOf(x.acc||"cash")[1]}`:x.type==="in"?`«${x.cat}» في ${accOf(x.acc||"cash")[1]}`:(x.who||"");
+  const back=x.type==="out"?`والـ ${money(x.amount)} ج هترجع لـ ${accOf(x.acc||"cash")[1]}`:x.type==="in"?`والـ ${money(x.amount)} ج هتتشال من ${accOf(x.acc||"cash")[1]}`:"وكل الأرصدة هترجع زي ما كانت";
+  hide();okClose();let done=false;
+  openG("متأكد هترجّعه؟",`<div class="gf"><div class="undoQ"><i class="ph-fill ph-arrow-counter-clockwise"></i><b class="num">${money(x.amount)} <small>ج</small></b><span>${esc(kind)} ${esc(where)}</span></div>
+    <div class="hint"><i class="ph ph-info"></i><span>هيتشال ${esc(kind)} ده كأنك ماعملتوش، ${esc(back)}.${ld?` وهتتشال كمان السلفة من <b>${esc(ld.name)}</b>.`:""}</span></div></div>`,
+    async()=>{if(done)return;done=true;hide();await delTx(x);snd("tr")},null,"أيوه، رجّعه");
+  $("gSave").classList.add("owe");gBack=()=>{if(!done&&onBack)onBack()};
+}
 async function delTx(x){
   const undo=[];
+  if(x.loanDebtId){const ld=S.debts.find(d=>d.id===x.loanDebtId);if(ld){const linked=S.txs.filter(t=>t.debtId===ld.id);await del("debts",ld.id);for(const t of linked)await del("txs",t.id);undo.push(async()=>{await put("debts",ld);for(const t of linked)await put("txs",t)})}}
   if(x.type==="dbt"&&!x.init){const d=S.debts.find(y=>y.id===x.debtId);if(d){const o={...d,payments:(d.payments||[]).filter(p=>p.txId!==x.id)};o.closed=remOf(o)<=0;await put("debts",o);undo.push(()=>put("debts",d))}}
   if(x.bill){const b=S.bills.find(y=>y.id===x.bill);if(b&&b.lastPaid===x.bKey){await put("bills",{...b,lastPaid:x.bPrev||""});undo.push(()=>put("bills",b))}}
-  await del("txs",x.id);toast("اتمسحت العملية",async()=>{await put("txs",x);for(const u of undo)await u()});
+  await del("txs",x.id);toast(x.type==="out"?"رجّعت المصروف كأنك ماعملتوش":"اترجعت العملية",async()=>{await put("txs",x);for(const u of undo)await u()});
 }
 function openTx(t="out",x=null){
-  F=x?{...x,amt:String(x.amount)}:{id:null,type:t,cat:(t==="in"?inCats():outCats())[0][0],acc:t==="in"?"bank":"cash",from:"bank",to:"cash",amt:"",note:"",date:ymd(new Date())};
+  F=x?{...x,amt:String(x.amount),loan:false}:{id:null,type:t,cat:(t==="in"?inCats():outCats())[0][0],acc:t==="in"?"bank":"cash",from:"bank",to:"cash",amt:"",note:"",date:ymd(new Date())};
   if(F.type==="tr"&&!F.from){F.from="bank";F.to="cash"}if(!F.acc)F.acc="cash";
-  lastDisp="";noRoll=true;$("noteIn").value=F.note||"";$("dateIn").value=F.date;$("txDel").hidden=!x;$("txTitle").textContent=x?"تعديل العملية":"عملية جديدة";
+  lastDisp="";noRoll=true;F.loan=false;$("loanWho").value="";$("noteIn").value=F.note||"";$("dateIn").value=F.date;$("txDel").hidden=!x;$("txTitle").textContent=x?"تعديل العملية":"عملية جديدة";
   drawTx();show("txSheet");
 }
 function templates(){
@@ -1565,7 +1600,10 @@ function templates(){
   for(const x of sorted().slice(0,80)){if(x.type!==F.type)continue;const k=x.cat+"|"+x.amount+"|"+(x.note||"")+"|"+(x.acc||"cash");const o=m.get(k)||{x,n:0};o.n++;m.set(k,o)}
   return [...m.values()].sort((a,b)=>b.n-a.n).slice(0,6).map(o=>o.x);
 }
+function drawLoan(){const bx=$("loanBox");if(!bx)return;const can=F.type==="out"&&!F.id;bx.hidden=!can;if(!can)return;$("loanBtn").classList.toggle("on",!!F.loan);$("loanIn").hidden=!F.loan;
+  if(F.loan){const w=$("loanWho").value.trim(),a=accOf(F.acc)[1];$("loanHint").innerHTML=`<i class="ph ph-info"></i> هيتسجل المصروف، ويتسجل دين عليك${w?" لـ <b>"+esc(w)+"</b>":""} في «السلف»، والفلوس دخلت ${esc(a)} واتصرفت منه — فرصيد ${esc(a)} مش هيتغير.`}}
 function drawTx(){
+  setTimeout(drawLoan,0);
   [...$("seg").children].forEach(b=>b.classList.toggle("on",b.dataset.t===F.type));
   rollDisp();$("disp").style.color="#fff";
   {const AC={cash:"#ff9a3c",bank:"#4f8bff",wallet:"#a66bff"},tg=$("accTag");
@@ -1632,27 +1670,39 @@ async function saveTx(){
   const old=F.id&&S.txs.find(x=>x.id===F.id);
   const t={id:F.id||uid(),type:F.type,amount:a,note:$("noteIn").value.trim().slice(0,80),date:$("dateIn").value||ymd(new Date()),ts:old?old.ts:Date.now()};
   if(F.type==="tr"){t.from=F.from;t.to=F.to;t.cat="تحويل"}else{t.cat=F.cat;t.acc=F.acc;if(F.type==="out"&&SUBS[F.cat]&&F.sc)t.sc=F.sc}
-  hide();celebrate(t.type);if(!old){lastNew=t.id;setTimeout(()=>{lastNew=null},1500)}await put("txs",t);
+  if(old&&old.loanDebtId){const ld=S.debts.find(d=>d.id===old.loanDebtId);
+    if(ld){if(t.type!=="out")return toast("المصروف ده عليه سلفة. رجّعه بدل ما تغيّر نوعه");if(paidOf(ld)>a)return toast("اتسدد من السلفة أكتر من المبلغ الجديد");t.loanDebtId=ld.id}}
+  let loan=null;
+  if(!old&&F.type==="out"&&F.loan){const who=$("loanWho").value.trim().slice(0,40);if(!who){$("loanWho").focus();return toast("اكتب السلفة من مين")}
+    const did=uid();loan={d:{id:did,kind:"owe",loan:true,expId:t.id,name:who,phone:"",amount:a,date:t.date,due:"",note:"سلفة عشان "+t.cat+(t.note?" · "+t.note:""),payments:[],closed:false},
+      t:{id:uid(),type:"dbt",init:true,debtId:did,sub:"borrow",who,dir:1,acc:t.acc,amount:a,cat:"دين",note:"سلفة عشان "+t.cat,date:t.date,ts:t.ts-1}};t.loanDebtId=did}
+  hide();celebrate(t.type);if(!old){lastNew=t.id;setTimeout(()=>{lastNew=null},1500)}
+  if(loan){await put("debts",loan.d);await put("txs",loan.t)}
+  await put("txs",t);
+  if(old&&t.loanDebtId){const ld=S.debts.find(d=>d.id===t.loanDebtId),it=S.txs.find(x=>x.debtId===t.loanDebtId&&x.init);
+    if(ld&&(ld.amount!==a||ld.date!==t.date)){const o={...ld,amount:a,date:t.date};o.closed=remOf(o)<=0;await put("debts",o)}
+    if(it&&(it.amount!==a||it.acc!==t.acc||it.date!==t.date))await put("txs",{...it,amount:a,acc:t.acc,date:t.date})}
   let msg=old?"اتعدّلت العملية":t.type==="tr"?`اتنقل ${money(a)} ج إلى ${accOf(t.to)[1]}`:t.type==="out"?`اتسجل ${money(a)} ج على ${t.cat}`:`اتسجل دخل ${money(a)} ج`;
   if(t.type==="out"&&+S.budgets[t.cat]){const av=avail(t.cat,parse(t.date)),sp=spentCat(t.cat,parse(t.date));if(sp>av)msg+=` · عدّيت ميزانية ${t.cat}`;else if(sp>av*.8)msg+=` · فاضل ${money(av-sp)} ج في الميزانية`}
   /* REDESIGN: success card instead of a plain toast */
   const cc=t.type==="tr"?["arrows-clockwise",C.purple,accOf(t.from)[1]+" ← "+accOf(t.to)[1]]:[catOf(t.type,t.cat)[1],catOf(t.type,t.cat)[2],t.cat];
   const warn=msg.includes(" · ")?msg.split(" · ").slice(1).join(" · "):"";
-  okCard({title:old?"اتعدّلت العملية":t.type==="out"?"تم تسجيل المصروف":t.type==="in"?"تم تسجيل الدخل":"تم التحويل",icon:cc[0],color:cc[1],cat:cc[2],amount:a,warn,sec:()=>{const x=S.txs.find(y=>y.id===t.id);if(x)openTx(x.type,x)}});
+  okCard({title:old?"اتعدّلت العملية":t.type==="out"?(loan?"تم تسجيل المصروف والسلفة":"تم تسجيل المصروف"):t.type==="in"?"تم تسجيل الدخل":"تم التحويل",icon:cc[0],color:cc[1],cat:cc[2]+(loan?" · سلفة من "+loan.d.name:""),amount:a,warn,secLbl:"↩️ رجّعه",sec:()=>{const x=S.txs.find(y=>y.id===t.id);if(x)askUndoTx(x)}});
 }
 $("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;F.type=b.dataset.t;if(!F.id)F.acc=F.type==="in"?"bank":"cash";drawTx()};
 $("cg").onclick=e=>{if(e.target.closest("[data-newcat]"))return openCat(F.type==="in"?"in":"out",true);const b=e.target.closest("[data-c]");if(b){if(F.cat!==b.dataset.c)F.sc="";F.cat=b.dataset.c;drawTx()}};
 $("subRow").onclick=e=>{const b=e.target.closest("[data-sc]");if(!b)return;F.sc=F.sc===b.dataset.sc?"":b.dataset.sc;drawTx()};
 $("tpl").onclick=e=>{const b=e.target.closest("[data-tp]");if(!b)return;noRoll=true;const x=$("tpl")._t[+b.dataset.tp];F.amt=String(x.amount);F.cat=x.cat;F.acc=x.acc||"cash";$("noteIn").value=x.note||"";drawTx();bump("pop")};
 $("accCh").onclick=e=>{const b=e.target.closest("[data-a]");if(b){F.acc=b.dataset.a;drawTx()}};
+$("loanBtn").onclick=()=>{F.loan=!F.loan;drawLoan();if(F.loan)setTimeout(()=>$("loanWho").focus(),60)};$("loanWho").oninput=drawLoan;
 $("trFrom").onclick=e=>{const b=e.target.closest("[data-fr]");if(b){F.from=b.dataset.fr;if(F.to===F.from)F.to=BACC.find(a=>a[0]!==F.from)[0];drawTx()}};
 $("trTo").onclick=e=>{const b=e.target.closest("[data-to]");if(b){F.to=b.dataset.to;if(F.to===F.from)F.from=BACC.find(a=>a[0]!==F.to)[0];drawTx()}};
 $("kp").onclick=e=>{const b=e.target.closest("[data-k]");if(b)key(b.dataset.k)};
-$("txDel").onclick=()=>{const x=S.txs.find(y=>y.id===F.id);hide();if(!x)return;delTx(x)};
+$("txDel").onclick=()=>{const x=S.txs.find(y=>y.id===F.id);if(!x)return;askUndoTx(x,()=>openTx(x.type,x))};
 
 /* ---------- generic sheet & forms ---------- */
 let gSave=null,gDel=null,gBack=null;
-function openG(title,body,save,delFn,saveLbl="حفظ"){$("gSheet").classList.remove("navy");$("gTitle").textContent=title;$("gBody").innerHTML=body;$("gBody").querySelectorAll('input[inputmode="decimal"]').forEach(i=>{if(i.value)i.value=fmtIn(i.value)});nrWrap($("gBody"));requestAnimationFrame(()=>requestAnimationFrame(()=>grow($("gBody"))));gSave=save;gDel=delFn||null;$("gDel").hidden=!delFn;$("gSave").textContent=saveLbl;$("gSave").hidden=!save;show("gSheet")}
+function openG(title,body,save,delFn,saveLbl="حفظ"){gBack=null;$("gSheet").classList.remove("navy");$("gSave").classList.remove("owe");$("gTitle").textContent=title;$("gBody").innerHTML=body;$("gBody").querySelectorAll('input[inputmode="decimal"]').forEach(i=>{if(i.value)i.value=fmtIn(i.value)});nrWrap($("gBody"));requestAnimationFrame(()=>requestAnimationFrame(()=>grow($("gBody"))));gSave=save;gDel=delFn||null;$("gDel").hidden=!delFn;$("gSave").textContent=saveLbl;$("gSave").hidden=!save;show("gSheet")}
 $("gSave").onclick=()=>{if(!gSave)return;okFlag=true;const r=gSave();setTimeout(()=>{okFlag=false},0);return r};$("gDel").onclick=()=>gDel&&gDel();
 const opts=(L,v)=>L.map(([k,n])=>`<option value="${esc(k)}"${String(k)===String(v)?" selected":""}>${esc(n)}</option>`).join("");
 const bigIn=(id,v,ph)=>`<input class="fld num" id="${id}" inputmode="decimal" value="${esc(v??"")}" placeholder="${esc(ph||"")}" style="font-size:22px;min-height:56px">`;
@@ -1809,6 +1859,7 @@ function openSettings(){
    <div>${custom.length?custom.map(([t,n,i,c])=>`<div class="srow"><div style="display:flex;gap:10px;align-items:center">${ico(i,c)}<div>${esc(n)}<div class="sm mut">${t==="in"?"دخل":"مصروف"}</div></div></div><button type="button" class="ib rp" data-delcat="${t}|${esc(n)}" aria-label="امسح البند"><i class="ph ph-trash"></i></button></div>`).join(""):`<div class="sm mut">لسه ما ضفتش بنود خاصة بيك.</div>`}</div>
    <div class="lbl" style="margin:6px 0 0">بياناتك</div>
    <div class="srow" style="padding-top:0"><div><b style="font-weight:500">أصوات الدفع والتحصيل</b><div class="sm mut">صوت مختلف للدخل والمصروف والتحويل</div></div><button type="button" class="tg ${soundOn?"on":""}" id="sSnd" role="switch" aria-checked="${soundOn}" aria-label="الأصوات"></button></div>
+   <div class="srow" style="padding-top:0"><div><b style="font-weight:500">الصوت يشتغل والموبايل صامت</b><div class="sm mut">لو زرار الصامت في جنب الآيفون مقفول، الأصوات هتشتغل برضه</div></div><button type="button" class="tg ${sndLoud?"on":""}" id="sLoud" role="switch" aria-checked="${sndLoud}" aria-label="الصوت والموبايل صامت"></button></div>
    <div class="addc" style="margin:0"><button type="button" class="rp" id="pIn"><i class="ph ph-speaker-high"></i> صوت الدخل</button><button type="button" class="rp" id="pOut"><i class="ph ph-speaker-high"></i> صوت الدفع</button><button type="button" class="rp" id="pTr"><i class="ph ph-speaker-high"></i> صوت التحويل</button></div>
    <button type="button" class="hint rp" id="sCsv"><i class="ph ph-file-csv"></i><span>انسخ كل العمليات (CSV) عشان تفتحها في إكسل</span></button>
    <button type="button" class="hint rp" id="sBak"><i class="ph ph-download-simple"></i><span>نسخة احتياطية: احفظ كل بياناتك في ملف (عشان تنقلها لموبايل تاني)</span></button>
@@ -1826,6 +1877,7 @@ function openSettings(){
     else{cols.forEach(c=>S[c]=[]);S.starts={cash:0,bank:0,wallet:0};S.budgets={};S.roll=false;saveLocal();render();if(mode==="sb")sbQ({all:1})}
     toast("اتمسح كل حاجة. ابدأ بأرقامك الحقيقية")};
   $("sSnd").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("masrouf-sound",soundOn?"1":"0")}catch(e){}$("sSnd").classList.toggle("on",soundOn);$("sSnd").setAttribute("aria-checked",soundOn);if(soundOn)snd("in")};
+  $("sLoud").onclick=()=>{sndLoud=!sndLoud;try{localStorage.setItem("masrouf-sound-loud",sndLoud?"1":"0")}catch(e){}$("sLoud").classList.toggle("on",sndLoud);$("sLoud").setAttribute("aria-checked",sndLoud);sndSession();if(sndLoud&&soundOn)snd("in")};
   $("pIn").onclick=()=>{const o=soundOn;soundOn=true;snd("in");soundOn=o};$("pOut").onclick=()=>{const o=soundOn;soundOn=true;snd("out");soundOn=o};$("pTr").onclick=()=>{const o=soundOn;soundOn=true;snd("tr");soundOn=o};
   $("gBody").querySelectorAll("[data-delcat]").forEach(b=>b.onclick=async()=>{const [t,n]=b.dataset.delcat.split("|");const cats={out:[...S.cats.out],in:[...S.cats.in]};const old=cats[t].find(c=>c[0]===n);cats[t]=cats[t].filter(c=>c[0]!==n);await putProf({cats});b.closest(".srow").remove();fillSelects();toast("اتمسح البند. العمليات القديمة فضلت زي ما هي",async()=>{const c2={out:[...S.cats.out],in:[...S.cats.in]};c2[t].push(old);await putProf({cats:c2});fillSelects()})});
   $("sCsv").onclick=async()=>{const rows=[["التاريخ","النوع","البند","المبلغ","الحساب","ملاحظة"],...sorted().map(x=>[x.date,x.type==="out"?"مصروف":x.type==="in"?"دخل":x.type==="dbt"?"دين":"تحويل",x.type==="dbt"?(x.who||""):x.cat,x.amount,x.type==="tr"?accOf(x.from)[1]+" إلى "+accOf(x.to)[1]:accOf(x.acc||"cash")[1],(x.note||"").replace(/"/g,'""')])];
@@ -1852,13 +1904,15 @@ function debtRow(d){
 }
 function renderDebts(){
   const L=debtTot("lent"),O=debtTot("owe");$("dL").textContent=money(L);$("dO").textContent=money(O);
-  const T={open:"ديون مفتوحة",lent:"ليا عند الناس",owe:"عليا للناس",closed:"ديون اتقفلت",all:"كل الديون"};$("dTitle").textContent=T[dF];
-  const D=S.debts.filter(d=>dF==="all"||(dF==="closed"?d.closed:!d.closed&&(dF==="open"||d.kind===dF))).sort((a,b)=>(a.closed-b.closed)||String(a.due||"9").localeCompare(String(b.due||"9"))||remOf(b)-remOf(a));
+  const T={open:"ديون مفتوحة",lent:"ليا عند الناس",owe:"عليا للناس",loan:"السلف",closed:"ديون اتقفلت",all:"كل الديون"};$("dTitle").textContent=T[dF];
+  const D=S.debts.filter(d=>dF==="all"||(dF==="loan"?d.loan&&!d.closed:dF==="closed"?d.closed:!d.closed&&(dF==="open"||d.kind===dF&&!d.loan))).sort((a,b)=>(a.closed-b.closed)||String(a.due||"9").localeCompare(String(b.due||"9"))||remOf(b)-remOf(a));
+  const loanGrp=list=>`<div class="dgrp owe loan"><div class="dgh"><span class="dgi"><i class="ph-fill ph-hand-coins"></i></span><div><b>السلف</b><div class="sm mut">${list.length} ${list.length===1?"سلفة":"سلف"} · اتسلفتها عشان تصرف</div></div></div>${list.length?list.map(debtRow).join(""):`<div class="sm mut" style="padding:10px 8px">مفيش سلف مفتوحة. لما تسجّل مصروف دوس «سلفة» عشان تتسجل هنا.</div>`}</div>`;
   const grp=(k,list)=>{const lent=k==="lent";return `<div class="dgrp ${k}"><div class="dgh"><span class="dgi"><i class="ph-fill ph-arrow-circle-${lent?"down":"up"}"></i></span><div><b>${lent?"ليا عند الناس":"عليا للناس"}</b><div class="sm mut">${list.length} ${list.length===1?"دين":"ديون"}</div></div><button class="dadd rp" data-dadd="${k}"><i class="ph ph-plus"></i> ${lent?"دين ليا":"دين عليا"}</button></div>${list.length?list.map(debtRow).join(""):`<div class="sm mut" style="padding:10px 8px">${lent?"مفيش حد عليه فلوس ليك.":"مش عليك فلوس لحد."}</div>`}</div>`};
   let html;
   if(!S.debts.length)html=`<div class="empty"><i class="ph ph-handshake"></i>سجّل أي فلوس سلّفتها لحد أو اتسلفتها، وتابع اتسدّد منها كام.<div class="cta" style="display:flex;gap:8px;justify-content:center"><button class="btn rp" data-dadd="lent"><i class="ph ph-plus"></i> دين ليا</button><button class="btn rp owe" data-dadd="owe"><i class="ph ph-plus"></i> دين عليا</button></div></div>`;
+  else if(dF==="loan")html=loanGrp(D);
   else if(dF==="lent"||dF==="owe")html=grp(dF,D);
-  else if(D.length)html=grp("lent",D.filter(d=>d.kind==="lent"))+grp("owe",D.filter(d=>d.kind==="owe"));
+  else if(D.length)html=grp("lent",D.filter(d=>d.kind==="lent"))+grp("owe",D.filter(d=>d.kind==="owe"&&!d.loan))+(D.some(d=>d.loan)?loanGrp(D.filter(d=>d.loan)):"");
   else html=`<div class="empty"><i class="ph ph-handshake"></i>مفيش ديون هنا.</div>`;
   anim($("debts"),html);
   const op=S.debts.filter(d=>!d.closed);
