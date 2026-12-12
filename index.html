@@ -1098,6 +1098,16 @@ body.shOpen nav.tabs,body.shOpen .top{z-index:9!important}
 body.shOpen .toast{bottom:auto!important;top:calc(12px + env(safe-area-inset-top))!important}
 .undoTop{margin-inline-start:auto;margin-inline-end:8px;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:12px;border:1.5px solid #ff5d6f;background:rgba(255,93,111,.12);color:#ff9aa6;font:inherit;font-size:14px;font-weight:700}
 .undoTop[hidden]{display:none}
+.loanTag{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:44px;min-height:44px;padding:4px 8px;margin-inline:6px;border-radius:12px;background:linear-gradient(180deg,#ff6b7d,#e8364f);color:#fff;font-size:12.5px;font-weight:800;line-height:1.1;box-shadow:0 6px 14px -8px rgba(255,70,95,.9);flex:none;cursor:pointer}
+.loanTag i{font-size:14px;transition:transform .25s}
+.loanTag.open i{transform:rotate(180deg)}
+.sr.hasLoan .tx{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px}
+.loanDet{margin:2px 8px 10px;padding:10px 12px;border-radius:14px;background:rgba(255,93,111,.08);border:1px solid rgba(255,93,111,.35);display:grid;gap:8px;animation:ldIn .25s ease}
+@keyframes ldIn{from{opacity:0;transform:translateY(-6px)}}
+.ld-row{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e3e6ff;line-height:1.5}
+.ld-row i{color:#ff8a98;font-size:18px;flex:none}
+.ld-row>b.num{margin-inline-start:auto;color:#fff}
+.ld-open{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,93,111,.55);background:rgba(255,93,111,.14);color:#ffc2ca;font:inherit;font-size:13.5px;font-weight:700}
 .dgrp.loan .dgi{background:rgba(255,93,111,.18)!important;color:#ff8a98!important}
 </style>
 <script>
@@ -1180,7 +1190,7 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
 
 
 /* ---------- what's new ---------- */
-const APPV="2026.12.12b",NEWS=["زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.12c",NEWS=["المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -1313,13 +1323,23 @@ const meter=(p,col)=>`<div class="meter"><b data-w="${Math.max(0,Math.min(100,p)
 
 /* ---------- rows ---------- */
 const dLabel=s=>parse(s).toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"short"});
+const loanOpen=new Set();
+function isLoanInit(x){if(x.type!=="dbt"||!x.init)return false;const d=S.debts.find(y=>y.id===x.debtId);return !!(d&&d.loan&&d.expId&&S.txs.some(t=>t.id===d.expId))}
+const visTx=L=>L.filter(x=>!isLoanInit(x));
+function loanDetHtml(x){const d=S.debts.find(y=>y.id===x.loanDebtId);if(!d)return "";const it=S.txs.find(t=>t.debtId===d.id&&t.init),a=accOf((it&&it.acc)||x.acc||"cash")[1],rem=remOf(d),paid=paidOf(d);
+  return `<div class="loanDet"><div class="ld-row"><i class="ph-fill ph-hand-coins"></i><span>اتسلفت من <b>${esc(d.name)}</b></span><b class="num">${money(d.amount)} ج</b></div>
+   <div class="ld-row"><i class="ph ph-arrows-down-up"></i><span>الفلوس دخلت ${esc(a)} واتصرفت منه على «${esc(x.cat)}» — رصيد ${esc(a)} ماتغيرش</span></div>
+   <div class="ld-row"><i class="ph ph-scales"></i><span>${d.closed?"السلفة اتسددت كلها ✓":paid?`اتسدد ${money(paid)} ج · فاضل عليك <b class="num">${money(rem)}</b> ج`:`لسه عليك <b class="num">${money(rem)}</b> ج`}</span></div>
+   <button type="button" class="ld-open rp" data-lopen="${esc(d.id)}"><i class="ph ph-handshake"></i> افتح السلفة${d.closed?"":" وسجّل السداد"}</button></div>`}
 function txRow(x){
   let ic,ti,sub,amt;
   if(x.type==="dbt"){const L={lend:"سلّفت",got:"اتسدّد لك",borrow:"اتسلفت",repay:"سدّدت"};ic=ico("handshake",x.dir>0?C.teal:C.orange);ti=(L[x.sub]||"دين")+" · "+esc(x.who||"");sub=esc(accOf(x.acc||"cash")[1]);amt=sgn(x.dir>0?"+":"−",x.amount)}
   else if(x.type==="tr"){const atm=x.from==="bank"&&x.to==="cash";ic=ico(atm?"money":"arrows-left-right",C.purple);ti=atm?"سحب من البنك":"تحويل";sub=esc(accOf(x.from)[1])+" ← "+esc(accOf(x.to)[1]);amt=money(x.amount)}
   else{const c=catOf(x.type,x.cat);ic=ico(c[1],c[2]);ti=esc(x.cat)+(x.sc?` <span class="scb">${esc(x.sc)}</span>`:"");sub=esc(accOf(x.acc||"cash")[1]);amt=sgn(x.type==="out"?"−":"+",x.amount)}
   if(x.note)sub=esc(x.note)+" · "+sub;
-  return `<div class="sr"><div class="sbg"><i class="ph ph-trash" style="font-size:20px"></i><i class="ph ph-trash" style="font-size:20px"></i></div><button class="tx${x.id===lastNew?" new":""}" data-ed="${esc(x.id)}">${ic}<div><div class="t">${ti}</div><div class="d">${sub}</div></div><div class="a ${x.type} num">${amt}<small>${esc(dLabel(x.date))}</small></div></button></div>`;
+  const ln=x.type==="out"&&x.loanDebtId&&S.debts.find(y=>y.id===x.loanDebtId),op=ln&&loanOpen.has(x.id);
+  const tag=ln?`<span class="loanTag${op?" open":""}" data-lx="${esc(x.id)}" role="button" aria-expanded="${!!op}" aria-label="تفاصيل السلفة"><span>سلف</span><i class="ph-bold ph-caret-down"></i></span>`:"";
+  return `<div class="sr${ln?" hasLoan":""}${op?" lopen":""}"><div class="sbg"><i class="ph ph-trash" style="font-size:20px"></i><i class="ph ph-trash" style="font-size:20px"></i></div><button class="tx${x.id===lastNew?" new":""}" data-ed="${esc(x.id)}">${ic}<div><div class="t">${ti}</div><div class="d">${sub}</div></div>${tag}<div class="a ${x.type} num">${amt}<small>${esc(dLabel(x.date))}</small></div></button>${op?loanDetHtml(x):""}</div>`;
 }
 function donut(id,list,tot,big){
   if(!list.length)return `<div class="empty"><i class="ph ph-chart-donut"></i>لسه مفيش مصاريف في الفترة دي.<div class="cta"><button class="btn rp" data-q="out"><i class="ph ph-plus"></i> سجّل مصروف</button></div></div>`;
@@ -1346,7 +1366,7 @@ function render(){
   renderWeek();
   anim($("homeDonut"),donut("h",byCat(mT),sum(mT,"out")));
   const all=sorted();
-  $("recent").innerHTML=all.length?all.slice(0,6).map(txRow).join(""):`<div class="empty"><i class="ph ph-receipt"></i>لسه ما سجلتش أي حاجة.<br>ابدأ بأول مصروف، هياخد منك ثانيتين.<div class="cta"><button class="btn rp" data-q="out"><i class="ph ph-plus"></i> سجّل أول مصروف</button></div></div>`;
+  $("recent").innerHTML=all.length?visTx(all).slice(0,6).map(txRow).join(""):`<div class="empty"><i class="ph ph-receipt"></i>لسه ما سجلتش أي حاجة.<br>ابدأ بأول مصروف، هياخد منك ثانيتين.<div class="cta"><button class="btn rp" data-q="out"><i class="ph ph-plus"></i> سجّل أول مصروف</button></div></div>`;
   renderLog(all);renderAssets();renderReport();renderHomeX();renderPlan();
 }
 function renderWeek(){
@@ -1368,7 +1388,7 @@ function fillSelects(){
 function renderLog(all){
   const q=$("q").value.trim(),r=range(logF),ty=$("logT").value,ac=$("logA").value,ca=$("logC").value;
   $("qx").hidden=!q;
-  const L=all.filter(x=>inR(x,r)&&(!ty||x.type===ty)&&(!ac||(x.type==="tr"?x.from===ac||x.to===ac:(x.acc||"cash")===ac))&&(!ca||x.cat===ca)&&(!q||((x.cat||"")+" "+(x.note||"")+" "+x.amount).includes(q)));
+  const L=visTx(all).filter(x=>inR(x,r)&&(!ty||x.type===ty)&&(!ac||(x.type==="tr"?x.from===ac||x.to===ac:(x.acc||"cash")===ac))&&(!ca||x.cat===ca)&&(!q||((x.cat||"")+" "+(x.note||"")+" "+x.amount).includes(q)));
   $("lOut").textContent=money(sum(L,"out"));$("lIn").textContent=money(sum(L,"in"));$("lN").textContent=L.length.toLocaleString("en-US");
   const days={};L.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
   $("log").innerHTML=Object.keys(days).length?Object.entries(days).map(([d,xs])=>`<div class="dayh"><span>${esc(parse(d).toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"}))}</span><span class="num">${sum(xs,"out")?sgn("−",sum(xs,"out")):""}</span></div><div class="card" style="padding:6px">${xs.map(txRow).join("")}</div>`).join(""):`<div class="card empty" style="margin-top:12px"><i class="ph ph-magnifying-glass"></i>مفيش عمليات بالفلتر ده.${q||ty||ac||ca?`<div class="cta"><button class="btn ghost rp" id="clrF">امسح الفلاتر</button></div>`:""}</div>`;
@@ -1993,6 +2013,9 @@ document.addEventListener("click",e=>{
   if(b=t.closest("[data-q]")){const q=b.dataset.q;if(q==="atm"){openTx("tr");F.from="bank";F.to="cash";drawTx()}else openTx(q);return}
   if(b=t.closest("[data-flt]")){logF=b.dataset.fday?"day":"month";$("logF").querySelectorAll("button[data-f]").forEach(x=>x.classList.toggle("on",x.dataset.f===logF));$("logT").value=b.dataset.flt;$("logA").value="";$("logC").value="";$("q").value="";location.hash="log";render();return}
   if(b=t.closest("[data-go]")){location.hash=b.dataset.go;return}
+  if(b=t.closest("[data-lx]")){e.preventDefault();e.stopPropagation();const id=b.dataset.lx;loanOpen.has(id)?loanOpen.delete(id):loanOpen.add(id);
+    document.querySelectorAll(`[data-lx="${CSS.escape(id)}"]`).forEach(tg=>{const sr=tg.closest(".sr"),x=S.txs.find(y=>y.id===id);if(!sr||!x)return;sr.outerHTML=txRow(x)});return}
+  if(b=t.closest("[data-lopen]")){const d=S.debts.find(y=>y.id===b.dataset.lopen);if(d)openDebtView(d);return}
   if(b=t.closest("[data-ed]")){const x=S.txs.find(y=>y.id===b.dataset.ed);if(x&&x.type==="dbt"){const d=S.debts.find(y=>y.id===x.debtId);if(d)openDebtView(d);else toast("الدين ده اتمسح");return}if(x)openTx(x.type,x);return}
   if(b=t.closest("[data-bal]"))return openBal(b.dataset.bal);
   if(b=t.closest("[data-bud]"))return openBudget(b.dataset.bud);
