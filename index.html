@@ -1279,6 +1279,55 @@ body.hbOn{overflow:hidden}
 .fbTbl tr.fav td{background:rgba(46,230,197,.1)}.fbTbl tr.fav td.tn b{color:#7ff0da}
 .fbTbl tbody tr:nth-child(-n+1) td:first-child{color:#2ee6c5;font-weight:800}
 </style>
+<style>
+.fbM.tap{cursor:pointer}.fbM.tap:active{background:rgba(255,255,255,.06)}.fbLast.tap{cursor:pointer}
+.fbCh{display:block;color:#ffc44d!important;font-size:11px!important;margin-top:2px}
+.fbTHb{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:right;padding:0}.fbTHb b i{font-size:12px;color:#8f96d6}
+.fbMH{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}.fbMH .fbTm{display:grid;justify-items:center;gap:6px}.fbMH .fbTm img,.fbMH .fbTm>i{width:44px;height:44px;font-size:36px;object-fit:contain}
+.fbSc.big{font-size:30px}.fbMT{margin-bottom:10px}
+.fbEvs{display:grid;gap:2px}.fbEv{display:grid;grid-template-columns:38px 24px 1fr;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
+.fbEv em{color:#8f96d6;font-style:normal;font-size:12px}.fbEv b{font-weight:600;font-size:13.5px}.fbEv small{display:block;color:#9aa3e0;font-size:12px}.fbEv.a{direction:ltr}.fbEv.a>div{text-align:left;direction:rtl}
+.fbStat{padding:8px 2px}.fbStL{display:flex;justify-content:space-between;font-size:13px;color:#c3c7ee;margin-bottom:5px}.fbStL b{color:#fff}
+.fbStB{display:flex;gap:4px;height:6px}.fbStB i{display:block;border-radius:3px;background:#2ee6c5}.fbStB i.a{background:#7b83ff}
+.fbRo h4 small{color:#8f96d6;font-weight:400;margin-inline-start:6px}.fbPl{display:grid;grid-template-columns:28px 1fr auto;gap:8px;padding:6px 2px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.05)}.fbPl em{color:#8f96d6;font-style:normal}.fbPl small{color:#8f96d6}
+.fbRo details{margin-top:6px}.fbRo summary{color:#9aa3e0;font-size:13px;padding:6px 0}
+.fbCom>div{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;line-height:1.6}.fbCom em{color:#2ee6c5;font-style:normal}.fbCom p{margin:0;color:#d8dcff}
+.fbTPh{display:flex;align-items:center;gap:12px}.fbTPh img,.fbTPh>i{width:52px;height:52px;object-fit:contain;font-size:44px}.fbTPh b{font-size:18px}.fbTPh small{display:block;color:#aab0e6;font-size:12.5px;margin-top:3px}
+.fbForm{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:#9aa3e0}.fbForm span{margin-inline-end:4px}
+.fbF{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#0b0d2a}.fbF.w{background:#2ee6c5}.fbF.d{background:#c3c7ee}.fbF.l{background:#ff6b8a}
+.fbNews{display:block;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.06);color:#e3e6ff;text-decoration:none}.fbNews b{font-weight:600;font-size:13.5px;line-height:1.6;display:block}.fbNews small{color:#8f96d6;font-size:11.5px}
+.fbSeg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#14163d;margin:0 0 12px}.fbSeg button{min-height:36px;border:0;border-radius:9px;background:none;color:#c3c7ee;font:inherit;font-size:13.5px}.fbSeg button.on{background:#2a2d72;color:#fff;font-weight:700}
+.fbScR{display:grid;grid-template-columns:22px 24px 1fr auto;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.05)}.fbScR em{color:#8f96d6;font-style:normal;font-size:12px}.fbScR img,.fbScR>i{width:22px;height:22px;object-fit:contain;font-size:20px}.fbScR span b{display:block;font-size:13.5px;font-weight:600}.fbScR span small{color:#8f96d6;font-size:11.5px}.fbScR>b{font-size:16px;color:#2ee6c5}
+.fbNear{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 0!important;padding:10px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--in,#2ee6c5) 35%,transparent);background:color-mix(in srgb,var(--in,#2ee6c5) 10%,var(--sf,#fff));color:var(--ink);font:inherit;font-size:13.5px;text-align:right}
+.fbNear i{color:var(--in,#2ee6c5);font-size:18px}.fbNear span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbNear b{font-weight:600;white-space:nowrap}
+</style>
+<style>
+.hbTabs.hb5{grid-template-columns:repeat(5,1fr)}.hbTabs.hb5 button{font-size:12.5px;padding:0 1px}
+.hbSos{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin-bottom:12px;border-radius:18px;border:1px solid rgba(255,107,138,.45);background:linear-gradient(135deg,rgba(255,107,138,.18),rgba(123,131,255,.12));color:#fff;font:inherit;text-align:right}
+.hbSos>i{font-size:30px;color:#ff8aa3}.hbSos b{display:block;font-size:15.5px}.hbSos small{display:block;color:#c3c7ee;font-size:12.5px;margin-top:2px}
+.hbWhyC{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;margin:10px 0;border-radius:14px;background:rgba(46,230,197,.08);color:#bff5ea;font-size:13.5px;line-height:1.6}.hbWhyC i{color:#2ee6c5;margin-top:3px}
+.hbCk.done{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.hbMoods{display:flex;justify-content:space-between;gap:6px;margin:6px 0 10px}.hbMoods button{flex:1;min-height:48px;font-size:26px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}.hbMoods button.on{border-color:#2ee6c5;background:rgba(46,230,197,.16);transform:scale(1.06)}
+.hbRange{width:100%;margin-top:8px;accent-color:#2ee6c5;height:28px}
+.hbMini{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e3e6ff;font:inherit;font-size:13.5px;white-space:nowrap}.hbMini.on{border-color:#ff8aa3;color:#ffb3c2}
+.hbBars.u{grid-template-columns:repeat(14,minmax(0,1fr))!important}.hbBars.u .hbB span{font-size:9.5px}.hbBars.u .hbBc b.u{background:linear-gradient(#ff8aa3,#7b83ff);width:70%;border-radius:4px 4px 2px 2px}
+.hbHeat{display:grid;grid-template-columns:46px repeat(6,1fr);gap:3px;font-size:10px;text-align:center}.hbHeat .hh{white-space:nowrap;overflow:hidden}.hbHeat .hh{color:#8f96d6}.hbHeat .hd{color:#aab0e6;text-align:right}
+.hbHeat i{font-style:normal;aspect-ratio:1.4;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700;background:color-mix(in srgb,#ff6b8a calc(var(--a)*100%),rgba(255,255,255,.05))}
+.hbLi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px;line-height:1.6}.hbLi b{color:#bff5ea;font-weight:600}
+.hbAdd{display:flex;gap:8px;margin-top:8px}.hbAdd .fld{flex:1;min-height:44px;font-size:16px}
+.hbIf{display:grid;gap:8px;margin-top:8px}.hbIf .fld{min-height:44px;font-size:16px}
+.hbTa{width:100%;min-height:96px;font-size:16px;resize:vertical;margin-bottom:8px}
+.hbJ{position:relative;padding:10px 2px 10px 40px;border-bottom:1px solid rgba(255,255,255,.06)}.hbJ small{color:#8f96d6;font-size:11.5px}.hbJ p{margin:4px 0 0;white-space:pre-wrap;line-height:1.7;font-size:13.5px}.hbJ .hbDel{position:absolute;left:0;top:10px}
+.hbSosV{text-align:center}.hbBreath{position:relative;width:200px;height:200px;margin:8px auto 4px;display:grid;place-items:center}
+.hbBc2{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,197,.55),rgba(91,108,255,.25));box-shadow:0 0 40px rgba(46,230,197,.35);transform:scale(.6);animation-timing-function:ease-in-out;animation-fill-mode:forwards}
+.hbBc2.in{animation-name:hbIn}.hbBc2.hold{transform:scale(1)}.hbBc2.out{animation-name:hbOut}@keyframes hbIn{from{transform:scale(.6)}to{transform:scale(1)}}@keyframes hbOut{from{transform:scale(1)}to{transform:scale(.6)}}
+.hbBreath b{position:relative;font-size:22px}.hbBreath small{position:absolute;bottom:42px;font-size:15px;color:#c3c7ee}
+.hbTimer{font-size:40px;font-weight:800;margin:6px 0;letter-spacing:.04em}.hbTimer.done{color:#2ee6c5;font-size:30px}
+.hbTag{display:inline-block;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px}
+.hbSlip p{font-size:15px;line-height:1.8;margin:0 0 10px}
+.hbInfo details summary{cursor:pointer;list-style:none;padding:2px 0}.hbInfo ol{padding-inline-start:20px;line-height:1.9;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.hbBc2{animation:none!important}}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1367,6 +1416,11 @@ let hbOk=false,hbFails=0,hbWait=0,hbTab="home",hbCalM=new Date(),hbPin="",hbStag
 const hbCfg=()=>S.nt.find(x=>x.k==="cfg");
 const hbEv=()=>S.nt.filter(x=>x.k==="e").sort((a,b)=>b.ts-a.ts);
 const hbRs=()=>S.nt.filter(x=>x.k==="r").sort((a,b)=>b.ts-a.ts);
+const hbOne=k=>S.nt.find(x=>x.id===k);const hbList=k=>((hbOne(k)||{}).list||[]);
+const hbChecks=()=>S.nt.filter(x=>x.k==="c").sort((a,b)=>a.day<b.day?1:-1);
+const hbJ=()=>S.nt.filter(x=>x.k==="j").sort((a,b)=>b.ts-a.ts);
+const hbToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const HB_MOODS=["😞","😕","😐","🙂","😄"];let hbPanicT=null,hbCk=null;
 async function hbHash(pin,salt){const t=salt+":"+pin;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return "f"+h.toString(16)}}
 (()=>{const el=$("brandT");if(!el)return;let tm=null,x0=0,y0=0;
   const stop=()=>{clearTimeout(tm);tm=null;el.classList.remove("hbPress")};
@@ -1376,9 +1430,9 @@ async function hbHash(pin,salt){const t=salt+":"+pin;try{const b=await crypto.su
   el.addEventListener("contextmenu",e=>e.preventDefault());})();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hbOk=false;hbClose()}});
 function hbOpen(){if(mode==="loading")return;let v=$("hbView");if(!v){v=document.createElement("div");v.id="hbView";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);
-    v.addEventListener("click",hbClick);v.addEventListener("change",hbChange)}
+    v.addEventListener("click",hbClick);v.addEventListener("change",hbChange);v.addEventListener("input",hbChange)}
   document.body.classList.add("hbOn");hbPin="";hbStage=hbCfg()?(hbOk?null:"enter"):"new1";hbDraw()}
-function hbClose(){const v=$("hbView");if(v)v.remove();document.body.classList.remove("hbOn")}
+function hbClose(){hbSosStop();const v=$("hbView");if(v)v.remove();document.body.classList.remove("hbOn")}
 function hbPad(title,sub){const dots=[0,1,2,3].map(i=>`<i class="${i<hbPin.length?"on":""}"></i>`).join("");
   return `<div class="hbLock"><button type="button" class="hbX" data-hb="close" aria-label="قفل"><i class="ph ph-x"></i></button>
    <div class="hbLk"><i class="ph-fill ph-lock-simple"></i></div><h3>${title}</h3><p class="hbSub" id="hbSub">${sub||""}</p><div class="hbDots">${dots}</div>
@@ -1430,19 +1484,25 @@ function hbMain(){
    :`<div class="hbHero empty"><div class="hbHin"><i class="ph-fill ph-plant" style="font-size:40px;color:#2ee6c5"></i><span style="margin-top:6px">ابدأ من النهارده</span></div></div><div class="hbNext">لما تسجّل أول مرة هيبدأ العدّاد من عندها.</div>`;
   let body="";
   if(hbTab==="home"){
-    body=`${hero}
+    const why=hbList("why"),ck=hbChecks().find(x=>x.day===hbToday());
+    body=`<button type="button" class="hbSos rp" data-hb="sos"><i class="ph-fill ph-lifebuoy"></i><span><b>حاسس برغبة دلوقتي؟</b><small>دوس هنا — 10 دقايق وهتعدّي</small></span></button>
+    ${hero}
+    ${why.length?`<div class="hbWhyC"><i class="ph-fill ph-heart"></i><span>${esc(why[Math.floor(Date.now()/36e5)%why.length])}</span></div>`:""}
     <div class="hbActs"><button type="button" class="hbAct e" data-hb="add-e"><i class="ph-fill ph-x-circle"></i><b>سجّل مرة</b></button><button type="button" class="hbAct r" data-hb="add-r"><i class="ph-fill ph-shield-check"></i><b>قاومت 💪</b></button></div>
     <div class="hbGrid">${hbCmp(cW,pW,"الأسبوع ده")}${hbCmp(cM,pM,"الشهر ده")}${hbCmp(cY,pY,"السنة دي")}
       <div class="hbCmp info"><span>متوسط الأسبوع</span><b class="num">${avg12.toFixed(1)}</b><small>آخر 12 أسبوع</small></div>
       <div class="hbCmp good"><span>قاومت الشهر ده</span><b class="num">${rM}</b><small>${win==null?"—":"انتصرت في "+win+"% من المرات"}</small></div>
       <div class="hbCmp info"><span>كل المرات</span><b class="num">${ev.length}</b><small>متسجلة من الأول</small></div></div>
+    ${hbCheckHtml(ck)}
     ${hbTip(ev,rs)}
     <div class="hbCard"><h4>المراحل</h4><div class="hbMs">${HB_MS.map(x=>`<span class="${curD>=x?"on":""}">${curD>=x?'<i class="ph-fill ph-check-circle"></i>':""}${x} ${x===1?"يوم":"يوم"}</span>`).join("")}</div></div>`}
   else if(hbTab==="stats"){
     body=`<div class="hbCard"><h4>آخر 12 أسبوع</h4>${hbBars(wk)}<div class="hbLeg"><span><i class="e"></i> مرات</span><span><i class="r"></i> قاومت</span></div></div>
     <div class="hbCard"><h4>آخر 12 شهر</h4>${hbBars(mo)}</div>
     <div class="hbCard"><h4>التقويم</h4>${hbCal(ev,rs)}</div>
+    ${hbUrgeChart()}${hbHeat(ev)}
     ${hbPatterns(ev,rs)}`}
+  else if(hbTab==="plan"){body=hbPlanHtml()}
   else if(hbTab==="log"){
     const L=[...ev,...rs].sort((a,b)=>b.ts-a.ts).slice(0,60);
     body=`<div class="hbCard"><h4>السجل</h4>${L.length?L.map(x=>`<div class="hbRow ${x.k}"><i class="ph-fill ${x.k==="e"?"ph-x-circle":"ph-shield-check"}"></i><div><b>${x.k==="e"?"مرة":"قاومت"}</b><small>${esc(new Date(x.ts).toLocaleString("ar-EG-u-nu-latn",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))}${x.why&&x.why.length?" · "+esc(x.why.join("، ")):""}${x.feel?" · "+esc(x.feel):""}</small>${x.note?`<small class="hbNote">${esc(x.note)}</small>`:""}</div><button type="button" class="hbDel" data-hbdel="${esc(x.id)}" aria-label="امسح"><i class="ph ph-trash"></i></button></div>`).join(""):`<p class="hbSub">مفيش حاجة متسجلة لسه.</p>`}</div>`}
@@ -1454,11 +1514,79 @@ function hbMain(){
      <h4 style="margin-top:14px">إزاي تتعافى</h4>
      <ul><li>اعرف وقتك الخطر من «إحصائيات» وغيّر روتينك فيه.</li><li>الموبايل بره أوضة النوم بالليل، أو قفّل السوشيال بعد الساعة 12.</li><li>لما الرغبة تيجي: قوم من مكانك، اتمشى، خد شاور، كلّم حد — الرغبة بتعدي في 10 لـ 20 دقيقة.</li><li>سجّل «قاومت» كل مرة — دي اللي بتبني الثقة.</li><li>لو رجعت مرة: ماتجلدش نفسك. سجّلها وكمّل، المهم الاتجاه العام ينزل.</li></ul>
      <p class="hbWarn"><i class="ph-fill ph-heart"></i> لو حاولت كتير ومش قادر، أو حاسس إنها بتأثر على حياتك جامد، الكلام مع دكتور نفسي أو معالج حاجة عادية ومفيدة جدًا.</p></div>
+    ${hbRmdHtml()}
+    <div class="hbCard hbInfo"><details><summary><b>🛡️ احجب المواقع دي من الآيفون نفسه (ببلاش)</b></summary>
+     <ol><li>افتح <b>الإعدادات</b> ← <b>مدة استخدام الجهاز</b> (Screen Time).</li><li>دوس <b>المحتوى والخصوصية</b> وشغّله.</li><li>دوس <b>قيود المحتوى</b> ← <b>محتوى الويب</b> ← اختار <b>تقييد مواقع البالغين</b>.</li><li>من «مدة استخدام الجهاز» اعمل <b>رمز مدة الاستخدام</b> (Passcode)، والأحسن تخلّي حد تثق فيه هو اللي يكتبه، عشان ماتقدرش تلغيه بسهولة وقت الرغبة.</li></ol>
+     <p class="hbSub" style="line-height:1.7">ده بيحجب المواقع في سفاري وأغلب التطبيقات، ومش محتاج تنزّل أي حاجة.</p></details></div>
     <div class="hbCard"><h4>الإعدادات</h4><button type="button" class="hbBtn ghost" data-hb="chg"><i class="ph ph-key"></i> غيّر الرقم السري</button><button type="button" class="hbBtn ghost" data-hb="lock"><i class="ph ph-lock-simple"></i> اقفل دلوقتي</button>
      <p class="hbSub" style="margin-top:8px;line-height:1.7">الصفحة دي بتتفتح بالضغط المطوّل على «مصروفي» فوق. مش بتظهر في الصفحة الرئيسية ولا التقارير ولا الإكسل.</p></div>`}
   return `<div class="hbTop"><button type="button" class="hbX" data-hb="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3>رحلتي</h3><button type="button" class="hbX" data-hb="lock" aria-label="اقفل"><i class="ph ph-lock-simple"></i></button></div>
-   <div class="hbTabs">${[["home","الرئيسية"],["stats","إحصائيات"],["log","السجل"],["info","معلومات"]].map(([k,l])=>`<button type="button" class="${hbTab===k?"on":""}" data-hbt="${k}">${l}</button>`).join("")}</div>
+   <div class="hbTabs hb5">${[["home","الرئيسية"],["stats","إحصائيات"],["plan","خطتي"],["log","السجل"],["info","معلومات"]].map(([k,l])=>`<button type="button" class="${hbTab===k?"on":""}" data-hbt="${k}">${l}</button>`).join("")}</div>
    <div class="hbBody">${body}</div>`}
+
+/* ---------- daily check-in ---------- */
+function hbCheckHtml(ck){if(ck&&hbCk!=="edit")return `<div class="hbCard hbCk done"><span>النهارده: <b>${HB_MOODS[(ck.mood||3)-1]}</b> · الرغبة <b class="num">${ck.urge??0}/10</b></span><button type="button" class="hbMini" data-hb="ck-edit">✏️ عدّل</button></div>`;
+  const m=ck?ck.mood:0,u=ck?ck.urge:3;
+  return `<div class="hbCard hbCk"><h4>إزيك النهارده؟</h4><div class="hbMoods" id="hbMood">${HB_MOODS.map((e,i)=>`<button type="button" class="${m===i+1?"on":""}" data-mood="${i+1}">${e}</button>`).join("")}</div>
+   <label class="hbL">الرغبة النهارده <b class="num" id="hbUv">${u}</b>/10<input type="range" min="0" max="10" step="1" value="${u}" id="hbU" class="hbRange"></label>
+   <button type="button" class="hbBtn good" data-hb="ck-save">💾 حفظ</button></div>`}
+async function hbCkSave(){const mb=$("hbMood")&&$("hbMood").querySelector(".on");if(!mb)return toast("اختار المود الأول");const day=hbToday();
+  await put("nt",{id:"c"+day,k:"c",day,mood:+mb.dataset.mood,urge:+$("hbU").value,ts:Date.now()});hbCk=null;hbDraw();toast("اتسجّل ✅")}
+function hbUrgeChart(){const C=hbChecks();if(!C.length)return `<div class="hbCard"><h4>قوة الرغبة</h4><p class="hbSub">سجّل «إزيك النهارده؟» كل يوم وهيظهرلك هنا الرغبة بتقل ولا بتزيد.</p></div>`;
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const c=C.find(x=>x.day===k);days.push({l:String(d.getDate()),u:c?c.urge:null,m:c?c.mood:null})}
+  const got=days.filter(x=>x.u!=null),avg=got.length?(got.reduce((a,x)=>a+x.u,0)/got.length).toFixed(1):"—";
+  return `<div class="hbCard"><h4>قوة الرغبة آخر أسبوعين <small class="hbSub">المتوسط <b class="num">${avg}</b>/10</small></h4><div class="hbBars u">${days.map(x=>`<div class="hbB" title="${x.u==null?"مفيش":x.u+"/10"}"><div class="hbBc"><b class="u" style="height:${x.u==null?0:Math.max(4,x.u*10)}%"></b></div><span>${x.l}</span></div>`).join("")}</div></div>`}
+function hbHeat(ev){if(ev.length<3)return "";const B=[["بعد 12",0,4],["الصبح",4,11],["الضهر",11,14],["العصر",14,17],["المغرب",17,20],["بالليل",20,24]],DN=["السبت","الحد","الاتنين","التلات","الأربع","الخميس","الجمعة"];
+  const g=DN.map((_,di)=>B.map(([,a,b])=>ev.filter(x=>{const d=new Date(x.ts),wd=(d.getDay()+1)%7,h=d.getHours();return wd===di&&h>=a&&h<b}).length)),mx=Math.max(1,...g.flat());
+  let top=null;g.forEach((r,di)=>r.forEach((n,bi)=>{if(n&&(!top||n>top.n))top={n,di,bi}}));
+  return `<div class="hbCard"><h4>أخطر الأوقات</h4><div class="hbHeat"><span></span>${B.map(b=>`<span class="hh">${b[0]}</span>`).join("")}${g.map((r,di)=>`<span class="hd">${DN[di]}</span>${r.map(n=>`<i style="--a:${n/mx}">${n||""}</i>`).join("")}`).join("")}</div>
+   ${top?`<p class="hbSub" style="margin-top:8px;line-height:1.7">أكتر وقت: يوم <b>${DN[top.di]}</b> — <b>${B[top.bi][0]}</b>. حط خطة للوقت ده من «خطتي».</p>`:""}</div>`}
+
+/* ---------- my plan: reasons, if-then, journal ---------- */
+function hbPlanHtml(){const why=hbList("why"),pl=hbList("plan"),J=hbJ();
+  return `<div class="hbCard"><h4>💚 أسبابي</h4><p class="hbSub" style="margin-bottom:8px">ليه عايز تبطل؟ هتظهرلك وقت الرغبة.</p>
+    ${why.map((w,i)=>`<div class="hbLi"><span>${esc(w)}</span><button type="button" class="hbDel" data-hbx="why:${i}" aria-label="شيل"><i class="ph ph-x"></i></button></div>`).join("")}
+    <div class="hbAdd"><input class="fld" id="hbWhyIn" maxlength="90" placeholder="مثلًا: عايز أركّز في شغلي"><button type="button" class="hbMini" data-hb="why-add">➕</button></div></div>
+   <div class="hbCard"><h4>🧭 لو… هعمل…</h4><p class="hbSub" style="margin-bottom:8px">جهّز ردّك من قبلها، وقت الرغبة مش وقت تفكير.</p>
+    ${pl.map((x,i)=>`<div class="hbLi"><span>لو <b>${esc(x.if)}</b> ← هعمل <b>${esc(x.then)}</b></span><button type="button" class="hbDel" data-hbx="plan:${i}" aria-label="شيل"><i class="ph ph-x"></i></button></div>`).join("")}
+    <div class="hbIf"><input class="fld" id="hbIfIn" maxlength="70" placeholder="لو… (مثلًا: مسكت الموبايل بعد 12)"><input class="fld" id="hbThenIn" maxlength="70" placeholder="هعمل… (مثلًا: أسيبه بره الأوضة)"><button type="button" class="hbBtn ghost" data-hb="plan-add">➕ ضيف</button></div></div>
+   <div class="hbCard"><h4>📓 مذكراتي</h4><textarea class="fld hbTa" id="hbJIn" maxlength="1500" placeholder="اكتب اللي جواك… محدش هيشوفه غيرك"></textarea><button type="button" class="hbBtn good" data-hb="j-add">💾 حفظ</button>
+    ${J.slice(0,20).map(x=>`<div class="hbJ"><small>${esc(new Date(x.ts).toLocaleString("ar-EG-u-nu-latn",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))}</small><p dir="auto">${esc(x.text)}</p><button type="button" class="hbDel" data-hbdel="${esc(x.id)}" aria-label="امسح"><i class="ph ph-trash"></i></button></div>`).join("")}</div>`}
+async function hbListSet(id,list){await put("nt",{id,k:id,list});hbDraw()}
+
+/* ---------- SOS: breathing + 10 minutes + reasons ---------- */
+function hbSosStop(){if(hbPanicT){clearInterval(hbPanicT.i);clearTimeout(hbPanicT.b);hbPanicT=null}}
+function hbSos(){hbSosStop();const v=$("hbView");if(!v)return;const why=hbList("why"),pl=hbList("plan"),end=Date.now()+600000;
+  v.innerHTML=`<div class="hbTop"><button type="button" class="hbX" data-hb="sos-x" aria-label="رجوع"><i class="ph ph-arrow-right"></i></button><h3>خد نفس 🌿</h3><span style="width:40px"></span></div>
+  <div class="hbBody hbSosV"><div class="hbBreath"><div class="hbBc2" id="hbBc"></div><b id="hbBt">شهيق</b><small id="hbBn" class="num">4</small></div>
+   <div class="hbTimer num" id="hbTm">10:00</div><p class="hbSub" style="text-align:center;line-height:1.7">الرغبة زي الموجة، بتعلى وبعدين بتنزل لوحدها. اقعد معاها 10 دقايق من غير ما تعمل حاجة.</p>
+   ${why.length?`<div class="hbCard"><h4>💚 افتكر ليه</h4>${why.map(w=>`<div class="hbLi"><span>${esc(w)}</span></div>`).join("")}</div>`:`<div class="hbCard"><p class="hbSub">اكتب أسبابك في «خطتي» وهتظهرلك هنا المرة الجاية.</p></div>`}
+   ${pl.length?`<div class="hbCard"><h4>🧭 خطتك</h4>${pl.map(x=>`<div class="hbLi"><span>لو <b>${esc(x.if)}</b> ← <b>${esc(x.then)}</b></span></div>`).join("")}</div>`:""}
+   <div class="hbCard"><h4>اعمل حاجة من دول دلوقتي</h4><div class="hbChips"><span class="hbTag">🚶 قوم اتمشى</span><span class="hbTag">🚿 خد شاور</span><span class="hbTag">📞 كلّم حد</span><span class="hbTag">💧 اشرب مية</span><span class="hbTag">🙏 صلي أو اقرا</span><span class="hbTag">📵 سيب الموبايل بره الأوضة</span></div></div>
+   <button type="button" class="hbBtn good" data-hb="sos-ok">✅ عدّت — سجّل «قاومت»</button><button type="button" class="hbBtn ghost" data-hb="sos-x">رجوع</button></div>`;
+  const ph=[["شهيق",4,"in"],["اكتم",7,"hold"],["زفير",8,"out"]];let k=0;
+  const step=()=>{if(!$("hbBc")||!hbPanicT)return;const [t,n,c]=ph[k%3];$("hbBc").className="hbBc2 "+c;$("hbBc").style.animationDuration=n+"s";$("hbBt").textContent=t;let left=n;$("hbBn").textContent=left;
+    const iv=setInterval(()=>{left--;if(!$("hbBn")||left<=0)return clearInterval(iv);$("hbBn").textContent=left},1000);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}k++;hbPanicT.b=setTimeout(step,n*1000)};
+  hbPanicT={i:setInterval(()=>{const r=Math.max(0,end-Date.now()),el=$("hbTm");if(!el)return hbSosStop();el.textContent=Math.floor(r/6e4)+":"+String(Math.floor(r%6e4/1e3)).padStart(2,"0");if(!r){el.textContent="عدّيت 💪";el.classList.add("done")}},1000),b:0};step()}
+
+/* ---------- after a slip: kind words + the real picture ---------- */
+function hbSlipCard(prevStreak){const ev=hbEv(),st=hbStreaks(ev),first=ev.length?Math.min(...ev.map(x=>x.ts)):Date.now();
+  const days=Math.max(0,Math.floor((Date.now()-first)/864e5)),bad=new Set(ev.map(x=>hbDay(x.ts))).size,clean=Math.max(0,days+1-bad);
+  const v=$("hbView");v.innerHTML=`<div class="hbTop"><span style="width:40px"></span><h3>مش نهاية الدنيا 💙</h3><span style="width:40px"></span></div><div class="hbBody">
+   <div class="hbCard hbSlip"><p>اللي حصل مش بيمسح اللي عملته. المهم الاتجاه العام، مش مرة واحدة.</p>
+    <div class="hbGrid"><div class="hbCmp info"><span>الفترة اللي فاتت</span><b class="num">${Math.floor(prevStreak/864e5)}</b><small>يوم</small></div><div class="hbCmp good"><span>أيام نضيفة من أول ما بدأت</span><b class="num">${clean}</b><small>من ${days+1} يوم</small></div><div class="hbCmp info"><span>أطول فترة</span><b class="num">${Math.floor(st.best/864e5)}</b><small>يوم</small></div></div></div>
+   <div class="hbCard"><h4>المرة الجاية</h4><p class="hbSub" style="line-height:1.7">فكّر: إيه اللي حصل قبلها بشوية؟ واكتب خطة «لو… هعمل…» للموقف ده بالذات.</p><button type="button" class="hbBtn good" data-hbt="plan">🧭 اكتب خطة</button></div>
+   <button type="button" class="hbBtn ghost" data-hbt="home">رجوع للرئيسية</button></div>`}
+
+/* ---------- daily private reminder (server push, neutral words) ---------- */
+function hbRmdHtml(){const r=hbOne("rmd")||{},env=fbPushEnv(),on=!!r.on;
+  const note=env==="ok"?"":env==="login"?"محتاج تسجّل دخول في تطبيق مصروفي اللي على الشاشة الرئيسية.":env==="home"?"افتح مصروفي من أيقونته على الشاشة الرئيسية عشان التذكير يشتغل.":env==="denied"?"الإشعارات مقفولة لمصروفي من الإعدادات.":"الجهاز ده مش بيدعم الإشعارات.";
+  return `<div class="hbCard"><h4>⏰ تذكير يومي</h4><p class="hbSub" style="line-height:1.7">هيوصلك إشعار كل يوم مكتوب فيه «📝 تذكير مصروفي — سجّلت مصاريف النهارده؟»، محدش هيفهم منه حاجة. افتح «رحلتي» وسجّل يومك.</p>
+   <div class="hbAdd"><input type="time" class="fld" id="hbRmT" value="${esc(r.hm||"22:00")}"><button type="button" class="hbMini${on?" on":""}" data-hb="${on?"rmd-off":"rmd-on"}">${on?"🔕 وقّف":"🔔 شغّل"}</button></div>
+   ${on?`<p class="hbSub">شغال الساعة <b class="num">${esc(r.hm)}</b> كل يوم</p>`:""}${note?`<p class="hbSub">${esc(note)}</p>`:""}</div>`}
+async function hbRmdOn(){const hm=($("hbRmT")||{}).value||"22:00";if(fbPushEnv()!=="ok")return toast("التذكير محتاج التطبيق اللي على الشاشة الرئيسية");
+  try{if(Notification.permission!=="granted"){const p=await Notification.requestPermission();if(p!=="granted")return toast("لازم توافق على الإشعارات")}if(!localStorage.getItem(fbPushLS))await fbPushSub();
+    await put("nt",{id:"rmd",k:"rmd",on:true,hm});hbDraw();toast("⏰ التذكير اشتغل")}catch(e){toast("مقدرتش أشغّله دلوقتي، جرّب تاني")}}
 function hbTip(ev,rs){const L=ev.filter(x=>x.ts>Date.now()-60*864e5);if(L.length<2)return `<div class="hbTipC"><i class="ph-fill ph-lightbulb"></i><span>كل ما تسجّل السبب والوقت، هتظهرلك هنا نصيحة على مقاسك.</span></div>`;
   const wc={};L.forEach(x=>(x.why||[]).forEach(w=>wc[w]=(wc[w]||0)+1));const top=Object.entries(wc).sort((a,b)=>b[1]-a[1])[0];
   const night=L.filter(x=>{const h=new Date(x.ts).getHours();return h>=23||h<4}).length;
@@ -1489,10 +1617,13 @@ function hbAddForm(k){const v=$("hbView"),now=new Date(Date.now()-new Date().get
 async function hbSave(k){const tv=$("hbT").value,ts=tv?new Date(tv).getTime():Date.now();if(!(ts>0)||ts>Date.now()+6e4)return toast("الوقت ده مش صح");
   const why=[...$("hbWhy").querySelectorAll(".on")].map(b=>b.dataset.w),fe=$("hbFeel").querySelector(".on"),note=$("hbN").value.trim().slice(0,120);
   const o={id:uid(),k,ts};if(why.length)o.why=why;if(fe)o.feel=fe.dataset.f;if(note)o.note=note;
-  await put("nt",o);hbTab="home";hbDraw();toast(k==="e"?"اتسجّلت. ماتجلدش نفسك — كمّل":"عاش! 💪 اتسجّلت");if(k==="r")snd("in")}
+  const prev=k==="e"?hbStreaks(hbEv().filter(x=>x.ts<ts)).cur-(Date.now()-ts):0;
+  await put("nt",o);hbTab="home";if(k==="e"&&Math.abs(Date.now()-ts)<864e5)return hbSlipCard(Math.max(0,prev));hbDraw();toast(k==="e"?"اتسجّلت. ماتجلدش نفسك — كمّل":"عاش! 💪 اتسجّلت");if(k==="r")snd("in")}
 async function hbClick(e){const t=e.target;let b;
   if(b=t.closest("[data-hk]"))return hbKey(b.dataset.hk);
-  if(b=t.closest("[data-hbt]")){hbTab=b.dataset.hbt;return hbDraw()}
+  if(b=t.closest("[data-hbt]")){hbSosStop();hbTab=b.dataset.hbt;return hbDraw()}
+  if(b=t.closest("#hbMood [data-mood]")){$("hbMood").querySelectorAll(".on").forEach(x=>x.classList.remove("on"));b.classList.add("on");return}
+  if(b=t.closest("[data-hbx]")){const [id,i]=b.dataset.hbx.split(":"),L=[...hbList(id)];L.splice(+i,1);return hbListSet(id,L)}
   if(b=t.closest("[data-hbm]")){hbCalM=new Date(hbCalM.getFullYear(),hbCalM.getMonth()-(+b.dataset.hbm),1);return hbDraw()}
   if(b=t.closest("#hbWhy [data-w]")){b.classList.toggle("on");return}
   if(b=t.closest("#hbFeel [data-f]")){const on=b.classList.contains("on");$("hbFeel").querySelectorAll(".on").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on");return}
@@ -1501,13 +1632,23 @@ async function hbClick(e){const t=e.target;let b;
     await del("nt",x.id);toast("اتمسحت");return hbDraw()}
   if(!(b=t.closest("[data-hb]")))return;const a=b.dataset.hb;
   if(a==="close")return hbClose();
+  if(a==="sos")return hbSos();
+  if(a==="sos-x"){hbSosStop();return hbDraw()}
+  if(a==="sos-ok"){hbSosStop();await put("nt",{id:uid(),k:"r",ts:Date.now(),note:"زرار الطوارئ"});hbTab="home";hbDraw();snd("in");return toast("عاش! 💪 اتسجّلت")}
+  if(a==="ck-save")return hbCkSave();
+  if(a==="ck-edit"){hbCk="edit";return hbDraw()}
+  if(a==="why-add"){const x=($("hbWhyIn").value||"").trim();if(!x)return;return hbListSet("why",[...hbList("why"),x].slice(-12))}
+  if(a==="plan-add"){const i=($("hbIfIn").value||"").trim(),th=($("hbThenIn").value||"").trim();if(!i||!th)return toast("اكتب الاتنين");return hbListSet("plan",[...hbList("plan"),{if:i,then:th}].slice(-12))}
+  if(a==="j-add"){const x=($("hbJIn").value||"").trim();if(!x)return;await put("nt",{id:uid(),k:"j",ts:Date.now(),text:x.slice(0,1500)});toast("اتحفظ");return hbDraw()}
+  if(a==="rmd-on")return hbRmdOn();
+  if(a==="rmd-off"){const r=hbOne("rmd")||{};await put("nt",{...r,id:"rmd",k:"rmd",on:false});toast("التذكير اتوقف");return hbDraw()}
   if(a==="lock"){hbOk=false;return hbClose()}
   if(a==="add-e"||a==="add-r")return hbAddForm(a==="add-e"?"e":"r");
   if(a==="back"){if(!hbCfg()){hbStage="new1"}else if(!hbOk){hbStage="enter"}hbPin="";return hbDraw()}
   if(a==="chg"){hbStage="chg";hbPin="";return hbDraw()}
   if(a==="wipe1"){b.dataset.hb="wipe2";b.textContent="متأكد؟ دوس تاني للمسح";return}
   if(a==="wipe2")return hbWipe()}
-function hbChange(){}
+function hbChange(e){if(e.target&&e.target.id==="hbU"&&$("hbUv"))$("hbUv").textContent=e.target.value}
 addEventListener("keydown",e=>{if(!document.body.classList.contains("hbOn"))return;if(e.key==="Escape")hbClose();else if(hbStage&&/^[0-9]$/.test(e.key))hbKey(e.key);else if(hbStage&&e.key==="Backspace")hbKey("back")});
 
 /* ---------- football ---------- */
@@ -1527,7 +1668,9 @@ function fbLg(lg,cn){const x=String(lg||""),c=String(cn||"");
 const FB_ARREV=Object.fromEntries(Object.entries(FB_AR).map(([e,a])=>[a.replace("منتخب ",""),e]));
 let fbTab="today",fbDay=0,fbTm=null,fbBusy=false,fbTbl=null,fbTblAt=0;
 /* league tables (LiveScore through our server): [country code, stage code, Arabic name, groups?] */
-const FB_TABLES=[["egypt","premier-league","الدوري المصري"],["england","premier-league","الإنجليزي"],["spain","laliga","الإسباني"],["italy","serie-a","الإيطالي"],["germany","bundesliga","الألماني"],["france","ligue-1","الفرنسي"],["saudi-arabia","saudi-professional-league","السعودي"],["champions-league","league-stage","أبطال أوروبا"],["africa","champions-league-group-","أبطال أفريقيا",1],["africa","confederations-cup-group-","الكونفدرالية",1],["portugal","primeira-liga","البرتغالي"],["turkey","super-lig","التركي"]];
+const FB_TABLES=[["egypt","premier-league","الدوري المصري"],["england","premier-league","الإنجليزي",0,"eng.1"],["spain","laliga","الإسباني",0,"esp.1"],["italy","serie-a","الإيطالي",0,"ita.1"],["germany","bundesliga","الألماني",0,"ger.1"],["france","ligue-1","الفرنسي",0,"fra.1"],["saudi-arabia","saudi-professional-league","السعودي",0,"ksa.1"],["champions-league","league-stage","أبطال أوروبا",0,"uefa.champions"],["africa","champions-league-group-","أبطال أفريقيا",1,"caf.champions"],["africa","confederations-cup-group-","الكونفدرالية",1,"caf.confed"],["portugal","primeira-liga","البرتغالي",0,"por.1"],["turkey","super-lig","التركي",0,"tur.1"]];
+const FB_CN_TBL={"Egypt":0,"England":1,"Spain":2,"Italy":3,"Germany":4,"France":5,"Saudi Arabia":6,"Portugal":10,"Turkey":11,"Turkiye":11};
+let fbMatch=null,fbTeamV=null,fbTblMode="t";const fbMx={};
 const fbName=n=>FB_AR[n]||n;
 const fbNorm=n=>String(n||"").toLowerCase().replace(/\b(fc|cf|sc|ac|afc|cd|sad)\b/g,"").replace(/saint/g,"st").replace(/[^a-z0-9]/g,"");
 const fbIsFav=n=>{const k=fbNorm(n);return !!k&&S.fav.some(f=>{const a=fbNorm(f.name);return a&&(a===k||(a.length>4&&(k.includes(a)||a.includes(k))))})};
@@ -1544,10 +1687,17 @@ async function fbDayMatches(off){const base=new Date();base.setHours(12,0,0,0);b
   const ttl=off===0?90e3:off<0?6e5:18e5;const out=[];
   await Promise.all(FB_LEAGUES.map(async([slug,ar],li)=>{for(const d of [prev,base]){try{const j=await fbGet(FB_ESPN+slug+"/scoreboard?dates="+fbYmd(d),"e:"+slug+":"+fbYmd(d),ttl);
       (j.events||[]).forEach(e=>{const t=Date.parse(e.date);if(fbYmd(new Date(t))!==want)return;const c=(e.competitions||[])[0]||{},cp=c.competitors||[],h=cp.find(x=>x.homeAway==="home")||cp[0]||{},a=cp.find(x=>x.homeAway==="away")||cp[1]||{},st=(e.status||{}).type||{};
-        out.push({id:e.id,t,li,league:ar,h:{n:(h.team||{}).displayName,l:(h.team||{}).logo,s:h.score},a:{n:(a.team||{}).displayName,l:(a.team||{}).logo,s:a.score},state:st.state,done:st.completed,clock:(e.status||{}).displayClock,detail:st.shortDetail})})}catch(er){}}}));
+        out.push({id:e.id,src:"espn",slug,t,li,league:ar,h:{n:(h.team||{}).displayName,l:(h.team||{}).logo,s:h.score},a:{n:(a.team||{}).displayName,l:(a.team||{}).logo,s:a.score},state:st.state,done:st.completed,clock:(e.status||{}).displayClock,detail:st.shortDetail})})}catch(er){}}}));
   try{const tz=Math.round(-new Date().getTimezoneOffset()/60),j=await fbSrv("a=day&d="+want+"&tz="+tz,"eg:"+want,ttl);
-    (j.ev||[]).forEach(e=>{const lg=fbLg(e.lg,e.cn);out.push({id:"ls"+e.id,t:e.t,li:-1-(lg==="الدوري المصري"?1:0),league:lg,h:{n:e.h.n,l:e.h.i,s:e.hs},a:{n:e.a.n,l:e.a.i,s:e.as},state:e.state==="off"?"pre":e.state,done:e.state==="post",clock:e.state==="in"?(/^\d/.test(e.st)?e.st:e.st==="HT"?"استراحة":"مباشر"):"",detail:e.st,off:e.state==="off"})})}catch(er){}
+    (j.ev||[]).forEach(e=>{const lg=fbLg(e.lg,e.cn);out.push({id:"ls"+e.id,lsid:e.id,src:"ls",t:e.t,li:-1-(lg==="الدوري المصري"?1:0),league:lg,h:{n:e.h.n,l:e.h.i,s:e.hs},a:{n:e.a.n,l:e.a.i,s:e.as},state:e.state==="off"?"pre":e.state,done:e.state==="post",clock:e.state==="in"?(/^\d/.test(e.st)?e.st:e.st==="HT"?"استراحة":"مباشر"):"",detail:e.st,off:e.state==="off"})})}catch(er){}
   const seen=new Set();return out.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((x,y)=>x.li-y.li||x.t-y.t)}
+/* Yallakora: Arabic team names + TV channel for Egyptian matches */
+const fbArN=s=>String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/^منتخب /,"").replace(/\s+/g,"").replace(/^ال/,"");
+const fbHM=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+async function fbYk(d){const k=(d.getMonth()+1)+"/"+d.getDate()+"/"+d.getFullYear();return (await fbSrv("a=yk&d="+k,"yk:"+k,10*6e4)).ev||[]}
+function fbYkFind(L,h,a,t){const H=fbArN(fbName(h)),A=fbArN(fbName(a)),tm=fbHM(t),same=(x,y)=>x&&y&&(x===y||(x.length>3&&y.length>3&&(x.includes(y)||y.includes(x))));
+  return L.find(y=>same(fbArN(y.h),H)&&same(fbArN(y.a),A))||L.find(y=>y.time===tm&&(same(fbArN(y.h),H)||same(fbArN(y.a),A)))||null}
+async function fbYkMerge(ms,d){const L=await fbYk(d);ms.forEach(m=>{const y=fbYkFind(L,m.h.n,m.a.n,m.t);if(y){m.ch=y.ch;m.h.ar=y.h;m.a.ar=y.a}})}
 async function fbSrv(q,key,ttl){return fbGet(FB_SRV+"?"+q,key,ttl)}
 const fbMapEv=e=>e&&{id:e.id,t:e.t,h:e.h.n,a:e.a.n,hs:e.hs,as:e.as,league:fbLg(e.lg,e.cn),hl:e.h.i,al:e.a.i,state:e.state};
 /* old favourites were saved with the old source's id: find the same team on the server once and remember it */
@@ -1555,23 +1705,26 @@ async function fbLink(f){if(f.ls)return f;const q=FB_QP[f.name]||[f.name,""];con
 async function fbTeamInfo(f,fresh){try{f=await fbLink(f);if(f.ls){const j=await fbSrv("a=team&id="+f.ls,"lt:"+f.ls,fresh?1:5*6e4);
       const next=fbMapEv(f.ovr&&(j.ev||[]).find(e=>e.id===f.ovr.eid&&e.state!=="post")||j.next),last=fbMapEv(j.last);
       if(next&&f.ovr&&f.ovr.eid===next.id&&f.ovr.t){next.src=next.t;next.t=f.ovr.t;next.fixed=true}
+
       return{next,last,src:"ls"}}}catch(er){}
   if(!f.tid)throw new Error("no data");
   const [n,l]=await Promise.all([fbGet(FB_TSDB+"eventsnext.php?id="+f.tid,"n:"+f.tid,3*36e5).catch(()=>null),fbGet(FB_TSDB+"eventslast.php?id="+f.tid,"l:"+f.tid,3*36e5).catch(()=>null)]);
   const m=e=>e&&{id:e.idEvent,t:fbTs(e.strTimestamp||(e.dateEvent+"T"+(e.strTime||"00:00:00"))),h:e.strHomeTeam,a:e.strAwayTeam,hs:e.intHomeScore,as:e.intAwayScore,league:e.strLeague,venue:e.strVenue,hl:e.strHomeTeamBadge,al:e.strAwayTeamBadge};
   return{next:m(((n&&n.events)||[])[0]),last:m(((l&&(l.results||l.events))||[])[0]),src:"tsdb"}}
 function fbOpen(){let v=$("fbView");if(!v){v=document.createElement("div");v.id="fbView";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);v.addEventListener("click",fbClick);v.addEventListener("input",fbInput)}
-  document.body.classList.add("hbOn");if(!S.fav.length&&fbTab==="today")fbTab="today";fbDraw();clearInterval(fbTm);fbTm=setInterval(()=>{if(!$("fbView"))return;if(fbTab==="today"&&fbDay===0)fbDraw(true);else if(fbTab==="table"&&Date.now()-fbTblAt>5*6e4)fbDraw(true)},60000)}
-function fbClose(){clearInterval(fbTm);const v=$("fbView");if(v)v.remove();if(!$("hbView"))document.body.classList.remove("hbOn")}
+  document.body.classList.add("hbOn");if(!S.fav.length&&fbTab==="today")fbTab="today";fbDraw();clearInterval(fbTm);fbTm=setInterval(()=>{if(!$("fbView"))return;if(fbMatch){if(fbMatch.live)fbDraw(2);return}if(fbTeamV)return;if(fbTab==="today"&&fbDay===0)fbDraw(true);else if(fbTab==="table"&&Date.now()-fbTblAt>5*6e4)fbDraw(true)},60000)}
+function fbClose(){clearInterval(fbTm);fbMatch=null;fbTeamV=null;const v=$("fbView");if(v)v.remove();if(!$("hbView"))document.body.classList.remove("hbOn")}
 function fbShell(body){return `<div class="hbTop"><button type="button" class="hbX" data-fb="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3><i class="ph-fill ph-soccer-ball"></i> عالم الكورة</h3><button type="button" class="hbX" data-fb="refresh" aria-label="تحديث"><i class="ph ph-arrows-clockwise"></i></button></div>
   <div class="hbTabs fbTabs">${[["today","الماتشات"],["mine","فِرَقي"+(S.fav.length?" ("+S.fav.length+")":"")],["table","الترتيب"],["add","➕ ضيف"]].map(([k,l])=>`<button type="button" class="${fbTab===k?"on":""}" data-fbt="${k}">${l}</button>`).join("")}</div><div class="hbBody" id="fbBody">${body}</div>`}
 const fbLoading=`<div class="fbLoad"><i class="ph ph-soccer-ball"></i><span>بيجيب الماتشات…</span></div>`;
 const fbErr=`<div class="hbCard fbEmpty"><i class="ph ph-wifi-slash"></i><b>مش قادر يجيب الماتشات دلوقتي</b><span>اتأكد إن النت شغال وجرّب تاني.</span><button type="button" class="hbBtn ghost" data-fb="refresh">🔄 جرّب تاني</button></div>`;
 function fbLogo(u){return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i class="ph ph-shield"></i>`}
-function fbMatchRow(m){const fav=fbIsFav(m.h.n)||fbIsFav(m.a.n),live=m.state==="in",post=m.state==="post";
+function fbMatchRow(m){const fav=fbIsFav(m.h.n)||fbIsFav(m.a.n),live=m.state==="in",post=m.state==="post";fbMx[m.id]=m;
   const mid=live||post?`<b class="fbSc num"><span>${esc(m.h.s||"0")}</span><i>-</i><span>${esc(m.a.s||"0")}</span></b><small class="${live?"live":""}">${live?esc(m.clock||"مباشر"):"انتهت"}</small>`:m.off?`<b class="fbT">اتأجل</b><small>${esc(m.detail||"")}</small>`:`<b class="fbT num">${esc(fbTime(m.t))}</b><small>${esc(fbLeft(m.t))}</small>`;
-  return `<div class="fbM${fav?" fav":""}${live?" isLive":""}"><div class="fbTm">${fbLogo(m.h.l)}<span>${esc(fbName(m.h.n))}</span></div><div class="fbMid">${mid}</div><div class="fbTm">${fbLogo(m.a.l)}<span>${esc(fbName(m.a.n))}</span></div>${fav?'<i class="ph-fill ph-star fbStar"></i>':""}</div>`}
+  return `<div class="fbM tap${fav?" fav":""}${live?" isLive":""}" data-fbm="${esc(m.id)}" role="button"><div class="fbTm">${fbLogo(m.h.l)}<span>${esc(m.h.ar||fbName(m.h.n))}</span></div><div class="fbMid">${mid}${m.ch?`<small class="fbCh">📺 ${esc(m.ch)}</small>`:""}</div><div class="fbTm">${fbLogo(m.a.l)}<span>${esc(m.a.ar||fbName(m.a.n))}</span></div>${fav?'<i class="ph-fill ph-star fbStar"></i>':""}</div>`}
 async function fbDraw(soft){const v=$("fbView");if(!v)return;
+  if(fbMatch)return fbMatchDraw(soft);
+  if(fbTeamV)return fbTeamDraw(soft);
   if(fbTab==="add"){v.innerHTML=fbShell(fbAddHtml());return}
   if(fbTab==="table")return fbTableDraw(soft);
   if(fbTab==="mine"){if(!soft)v.innerHTML=fbShell(S.fav.length?fbLoading:fbMineEmpty());if(!S.fav.length)return;
@@ -1595,10 +1748,10 @@ function fbTableHtml(t,title){if(!t||!t.rows||!t.rows.length)return "";
   return `<div class="hbCard fbTblC">${title?`<h4>${esc(title)}</h4>`:""}<table class="fbTbl num"><thead><tr><th>#</th><th class="tn">الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>فارق</th><th>نقاط</th></tr></thead><tbody>
     ${t.rows.map(r=>{const fav=fbIsFav(r.n);return `<tr class="${fav?"fav":""}"><td>${r.r}</td><td class="tn"><span>${fbLogo(r.i)}<b>${esc(fbName(r.n))}</b>${fav?'<i class="ph-fill ph-star"></i>':""}</span></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td dir="ltr">${r.gd>0?"+":""}${r.gd}</td><td class="pt">${r.pts}</td></tr>`}).join("")}</tbody></table></div>`}
 async function fbTableDraw(soft){const v=$("fbView");if(!v)return;if(fbTbl==null)fbTbl=fbTblDefault();const L=FB_TABLES[fbTbl]||FB_TABLES[0];
-  const chips=`<div class="fbDays fbLgs">${FB_TABLES.map((x,i)=>`<button type="button" class="${i===fbTbl?"on":""}" data-fbtb="${i}">${x[2]}</button>`).join("")}</div>`;
+  const chips=`<div class="fbDays fbLgs">${FB_TABLES.map((x,i)=>`<button type="button" class="${i===fbTbl?"on":""}" data-fbtb="${i}">${x[2]}</button>`).join("")}</div>`+(L[4]?`<div class="fbSeg"><button type="button" class="${fbTblMode!=="s"?"on":""}" data-fbtm="t">الترتيب</button><button type="button" class="${fbTblMode==="s"?"on":""}" data-fbtm="s">الهدافين</button></div>`:"");
   if(!soft){v.innerHTML=fbShell(chips+fbLoading);const on=v.querySelector(".fbLgs .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
   const fresh=soft===2;let html="";
-  try{if(L[3]){const G=["a","b","c","d"],R=await Promise.all(G.map(g=>fbTableGet(L[0],L[1]+g,fresh).catch(()=>null)));
+  try{if(L[4]&&fbTblMode==="s")html=await fbScorersHtml(L[4]);else if(L[3]){const G=["a","b","c","d"],R=await Promise.all(G.map(g=>fbTableGet(L[0],L[1]+g,fresh).catch(()=>null)));
       html=R.map((t,k)=>fbTableHtml(t,"المجموعة "+["أ","ب","ج","د"][k])).join("")}
     else html=fbTableHtml(await fbTableGet(L[0],L[1],fresh))}catch(e){html=""}
   if(!$("fbView")||fbTab!=="table")return;const body=$("fbBody");if(!body)return;fbTblAt=Date.now();
@@ -1609,11 +1762,12 @@ function fbMineEmpty(){return `<div class="hbCard fbEmpty"><i class="ph ph-star"
 function fbTeamCard(f,i){const n=i&&i.next,l=i&&i.last,me=fbNorm(f.name);
   const side=(h)=>fbNorm(h)===me;
   const nx=n&&n.t>Date.now()-3*36e5?`<div class="fbNx"><div class="fbNxH"><span>${esc(n.league||"")}</span><b>${esc(n.state==="in"?"شغال دلوقتي":fbLeft(n.t)||"دلوقتي")}</b></div>
-     <div class="fbM"><div class="fbTm">${fbLogo(n.hl)}<span>${esc(fbName(n.h))}</span></div><div class="fbMid"><b class="fbT num">${esc(fbTime(n.t))}</b><small>${esc(fbDate(n.t))}</small></div><div class="fbTm">${fbLogo(n.al)}<span>${esc(fbName(n.a))}</span></div></div>
+     <div class="fbM${i.src==="ls"?" tap":""}" ${i.src==="ls"?`data-fbm="ls${esc(n.id)}" role="button"`:""}><div class="fbTm">${fbLogo(n.hl)}<span>${esc(fbName(n.h))}</span></div><div class="fbMid"><b class="fbT num">${esc(fbTime(n.t))}</b><small>${esc(fbDate(n.t))}</small>${n.ch?`<small class="fbCh">📺 ${esc(n.ch)}</small>`:""}</div><div class="fbTm">${fbLogo(n.al)}<span>${esc(fbName(n.a))}</span></div></div>
      ${n.fixed?`<div class="fbFixed"><i class="ph-fill ph-pencil-simple"></i> ميعاد صحّحته بإيدك · المصدر كان بيقول ${esc(fbDate(n.src))} ${esc(fbTime(n.src))} <button type="button" data-fbunfix="${esc(f.id)}">رجّع ميعاد المصدر</button></div>`:""}
      <div class="fbBtns"><button type="button" class="fbCal rp" data-fbcal="${esc(f.id)}"><i class="ph ph-calendar-plus"></i> ضيفه للتقويم</button>${n.id&&i.src==="ls"?`<button type="button" class="fbFixB rp" data-fbfix="${esc(f.id)}" data-eid="${esc(n.id)}" data-t="${n.t}"><i class="ph ph-pencil-simple"></i> الميعاد اتغيّر؟</button>`:""}</div><div class="fbFixF" id="fbfx-${esc(f.id)}" hidden></div></div>`:`<div class="hbSub" style="padding:8px 0">${i?"مفيش ماتش جاي متسجل دلوقتي":"مش قادر يجيب المواعيد دلوقتي"}</div>`;
-  const ls=l&&l.hs!=null&&l.hs!==""?(()=>{const my=side(l.h)?+l.hs:+l.as,ot=side(l.h)?+l.as:+l.hs,r=my>ot?"فاز":my<ot?"خسر":"تعادل",c=my>ot?"w":my<ot?"l":"d";return `<div class="fbLast ${c}"><span>آخر ماتش: ${esc(fbName(l.h))} <b class="num">${esc(l.hs)} - ${esc(l.as)}</b> ${esc(fbName(l.a))}</span><em>${r}</em></div>`})():"";
-  return `<div class="hbCard fbTeam"><div class="fbTH">${fbLogo(f.badge)}<div><b>${esc(fbName(f.name))}</b><small>${esc(f.league||"")}</small></div>
+  const ls=l&&l.hs!=null&&l.hs!==""?(()=>{const my=side(l.h)?+l.hs:+l.as,ot=side(l.h)?+l.as:+l.hs,r=my>ot?"فاز":my<ot?"خسر":"تعادل",c=my>ot?"w":my<ot?"l":"d";return `<div class="fbLast ${c}${i.src==="ls"?" tap":""}" ${i.src==="ls"?`data-fbm="ls${esc(l.id)}" role="button"`:""}><span>آخر ماتش: ${esc(fbName(l.h))} <b class="num">${esc(l.hs)} - ${esc(l.as)}</b> ${esc(fbName(l.a))}</span><em>${r}</em></div>`})():"";
+  if(n)fbMx["ls"+n.id]={...n,src:"ls",lsid:n.id,id:"ls"+n.id,h:{n:n.h,l:n.hl},a:{n:n.a,l:n.al}};if(l)fbMx["ls"+l.id]={...l,src:"ls",lsid:l.id,id:"ls"+l.id,h:{n:l.h,l:l.hl,s:l.hs},a:{n:l.a,l:l.al,s:l.as}};
+  return `<div class="hbCard fbTeam"><div class="fbTH"><button type="button" class="fbTHb" data-fbteam="${esc(f.id)}">${fbLogo(f.badge)}<div><b>${esc(fbName(f.name))} <i class="ph ph-caret-left"></i></b><small>${f.ls?"الجدول والأخبار والترتيب":esc(f.league||"")}</small></div></button>
     <button type="button" class="fbBell${f.alert!==false?" on":""}" data-fbbell="${esc(f.id)}" aria-label="تنبيه"><i class="ph${f.alert!==false?"-fill":""} ph-bell"></i></button><button type="button" class="hbDel" data-fbdel="${esc(f.id)}" aria-label="شيل"><i class="ph ph-trash"></i></button></div>${nx}${ls}</div>`}
 function fbAddHtml(){return `<div class="hbCard"><label class="hbL">دوّر على نادي أو منتخب<input id="fbQ" class="fld" placeholder="مثلًا: الأهلي، Real Madrid، Egypt" autocomplete="off"></label><div class="hbSub" style="margin-top:4px">لو مالقيتوش اكتب اسمه بالإنجليزي</div><div id="fbRes"></div></div>
   <div class="hbCard"><h4>اختيارات سريعة</h4><div class="hbChips">${FB_QUICK.map(q=>{const on=S.fav.some(f=>f.name===q);return `<button type="button" class="${on?"on":""}" data-fbq="${esc(q)}">${on?"⭐ ":""}${esc(fbName(q))}</button>`}).join("")}</div></div>`}
@@ -1635,6 +1789,11 @@ async function fbClick(e){const t=e.target;let b;
   if(b=t.closest("[data-fbt]")){fbTab=b.dataset.fbt;return fbDraw()}
   if(b=t.closest("[data-fbd]")){fbDay=+b.dataset.fbd;return fbDraw()}
   if(b=t.closest("[data-fbtb]")){fbTbl=+b.dataset.fbtb;return fbDraw()}
+  if(b=t.closest("[data-fbtm]")){fbTblMode=b.dataset.fbtm;return fbDraw()}
+  if(b=t.closest("[data-fbm]")){const m=fbMx[b.dataset.fbm];if(!m)return;fbMatch={m,tab:"ev"};return fbDraw()}
+  if(b=t.closest("[data-fbmt]")){if(fbMatch){fbMatch.tab=b.dataset.fbmt;fbMatchPaint()}return}
+  if(b=t.closest("[data-fbteam]")){const f=S.fav.find(x=>x.id===b.dataset.fbteam);if(!f)return;fbTeamV={f};return fbDraw()}
+  if(b=t.closest("[data-fbback]")){if(fbMatch){fbMatch=null}else fbTeamV=null;return fbDraw()}
   if(b=t.closest("[data-fbadd]")){if(b.classList.contains("on"))return;await fbAddTeam(b.dataset.fbadd,b.dataset.n,b.dataset.b,b.dataset.l,b.dataset.src);b.classList.add("on");b.textContent="✓ اتضاف";return}
   if(b=t.closest("[data-fbq]")){const q=b.dataset.fbq;if(S.fav.some(f=>f.name===q))return toast("موجود عندك في «فِرَقي»");b.disabled=true;try{const qp=FB_QP[q]||[q,""],L=await fbSearchTeams(qp[0]),m=fbPick(L,qp,q);if(!m)return toast("مالقيتهوش");await fbAddTeam(m.id,q,m.i||"",m.cn||"",m.src);b.classList.add("on");b.textContent="⭐ "+fbName(q)}catch(er){toast("مش قادر يضيفه دلوقتي، اتأكد من النت")}finally{b.disabled=false}return}
   if(b=t.closest("[data-fbdel]")){const f=S.fav.find(x=>x.id===b.dataset.fbdel);if(!f)return;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.classList.add("sure");b.innerHTML="متأكد؟";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.classList.remove("sure");b.innerHTML='<i class="ph ph-trash"></i>'}},3000);return}
@@ -1650,13 +1809,82 @@ async function fbClick(e){const t=e.target;let b;
   if(!(b=t.closest("[data-fb]")))return;
   if(b.dataset.fb==="close")return fbClose();
   if(b.dataset.fb==="refresh"){Object.keys(localStorage).filter(k=>/^fbc:(e|n|l|lt|eg|tb):/.test(k)).forEach(k=>localStorage.removeItem(k));return fbDraw()}}
+
+/* ---------- match page ---------- */
+const FB_ST={possessionPct:"الاستحواذ %",totalShots:"التسديدات",shotsOnTarget:"على المرمى",wonCorners:"الكورنرات",foulsCommitted:"الأخطاء",offsides:"تسلل",yellowCards:"كروت صفرا",redCards:"كروت حمرا",saves:"تصديات"};
+function fbEvIcon(t){t=String(t||"").toLowerCase();if(t.includes("own goal"))return ["⚽","جون في نفسه"];if(t.includes("penalty")&&t.includes("miss"))return ["❌","ضربة جزاء ضايعة"];if(t.includes("penalty"))return ["⚽","ضربة جزاء"];if(t.includes("goal"))return ["⚽",""];if(t.includes("red"))return ["🟥",""];if(t.includes("yellow"))return ["🟨",""];if(t.includes("substitution"))return ["🔁",""];return null}
+async function fbMatchLoad(m,fresh){
+  if(m.src==="espn"){const j=await fbGet(FB_ESPN+m.slug+"/summary?event="+m.id,"es:"+m.id,fresh?1:(m.state==="post"?6e5:45e3));
+    const comp=((j.header||{}).competitions||[])[0]||{},cs=comp.competitors||[],H=cs.find(x=>x.homeAway==="home")||cs[0]||{},A=cs.find(x=>x.homeAway==="away")||cs[1]||{},st=(comp.status||{}).type||{};
+    const sideOf=id=>String(id)===String((H.team||{}).id)?"h":"a";
+    const ev=(j.keyEvents||[]).map(k=>{const ic=fbEvIcon((k.type||{}).text);if(!ic)return null;const P=(k.participants||[]).map(p=>(p.athlete||{}).displayName).filter(Boolean);
+      return {min:(k.clock||{}).displayValue||"",side:sideOf((k.team||{}).id),ic:ic[0],note:ic[1],name:P[0]||"",sub:ic[0]==="🔁"?(P[1]?"بدل "+P[1]:""):(ic[0]==="⚽"&&P[1]?"صناعة "+P[1]:"")}}).filter(Boolean);
+    const bx=((j.boxscore||{}).teams||[]),bh=bx.find(t=>sideOf((t.team||{}).id)==="h")||bx[0],ba=bx.find(t=>t!==bh)||bx[1];
+    const stats=Object.keys(FB_ST).map(k=>{const g=t=>((t&&t.statistics)||[]).find(x=>x.name===k);const x=g(bh),y=g(ba);return x&&y?{l:FB_ST[k],h:x.displayValue,a:y.displayValue}:null}).filter(Boolean);
+    const ro=(j.rosters||[]).map(r=>({side:r.homeAway==="home"?"h":"a",form:r.formation||"",xi:(r.roster||[]).filter(p=>p.starter).map(p=>({n:(p.athlete||{}).displayName,no:p.jersey,pos:(p.position||{}).abbreviation||""})),bench:(r.roster||[]).filter(p=>!p.starter).map(p=>({n:(p.athlete||{}).displayName,no:p.jersey,in:p.subbedIn}))}));
+    const com=(j.commentary||[]).slice(-60).reverse().map(c=>({min:(c.time||{}).displayValue||"",t:c.text||""})).filter(c=>c.t);
+    return {hs:H.score,as:A.score,state:st.state,detail:st.shortDetail||st.detail||"",ev,stats,ro,com,venue:(((j.gameInfo||{}).venue||{}).fullName)||""}}
+  const j=await fbSrv("a=match&id="+m.lsid,"lm:"+m.lsid,fresh?1:(m.state==="post"?6e5:4e4));
+  return {hs:j.hs,as:j.as,state:j.state,detail:j.state==="in"?(/\d/.test(j.st)?j.st+"'":j.st==="HT"?"استراحة":"مباشر"):j.state==="post"?"انتهت":"",venue:j.venue,ev:(j.goals||[]).map(g=>({min:g.min+"'",side:g.side,ic:"⚽",note:g.kind,name:g.name,sub:g.ast?"صناعة "+g.ast:""})),stats:[],ro:[],com:[],lsOnly:1}}
+async function fbMatchDraw(soft){const v=$("fbView");if(!v||!fbMatch)return;const m=fbMatch.m;
+  if(soft!==2)v.innerHTML=`<div class="hbTop"><button type="button" class="hbX" data-fbback="1" aria-label="رجوع"><i class="ph ph-arrow-right"></i></button><h3>${esc(m.league||"الماتش")}</h3><span style="width:40px"></span></div><div class="hbBody" id="fbBody">${fbLoading}</div>`;
+  let d=null;try{d=await fbMatchLoad(m,soft===2)}catch(e){}
+  if(!fbMatch||fbMatch.m!==m||!$("fbBody"))return;fbMatch.d=d;fbMatch.live=d&&d.state==="in";fbMatchPaint()}
+function fbMatchPaint(){const B=$("fbBody");if(!B||!fbMatch)return;const m=fbMatch.m,d=fbMatch.d;
+  if(!d){B.innerHTML=fbErr;return}
+  const hn=m.h.ar||fbName(m.h.n),an=m.a.ar||fbName(m.a.n),sc=d.hs!=null&&d.hs!==""&&d.state!=="pre";
+  const head=`<div class="hbCard fbMH"><div class="fbTm">${fbLogo(m.h.l)}<b>${esc(hn)}</b></div><div class="fbMid">${sc?`<b class="fbSc num big"><span>${esc(d.hs)}</span><i>-</i><span>${esc(d.as)}</span></b>`:`<b class="fbT num">${esc(fbTime(m.t))}</b><small>${esc(fbDate(m.t))}</small>`}<small class="${d.state==="in"?"live":""}">${esc(d.detail||"")}</small>${m.ch?`<small class="fbCh">📺 ${esc(m.ch)}</small>`:""}</div><div class="fbTm">${fbLogo(m.a.l)}<b>${esc(an)}</b></div></div>`;
+  const T=[["ev","الأحداث"]];if(d.stats.length)T.push(["st","الإحصائيات"]);if(d.ro.length)T.push(["ro","التشكيل"]);if(d.com.length)T.push(["co","التعليق"]);
+  const tab=T.some(x=>x[0]===fbMatch.tab)?fbMatch.tab:"ev";let body="";
+  if(tab==="ev")body=d.ev.length?`<div class="fbEvs">${d.ev.map(e=>`<div class="fbEv ${e.side}"><em class="num">${esc(e.min)}</em><span>${e.ic}</span><div><b>${esc(e.name)}${e.note?` <small>(${esc(e.note)})</small>`:""}</b>${e.sub?`<small>${esc(e.sub)}</small>`:""}</div></div>`).join("")}</div>`:`<p class="hbSub" style="text-align:center;padding:10px 0">${d.state==="pre"?"الماتش لسه مابدأش":"مفيش أهداف لحد دلوقتي"}</p>`;
+  if(tab==="st")body=d.stats.map(x=>{const a=parseFloat(x.h)||0,b=parseFloat(x.a)||0,t=a+b||1;return `<div class="fbStat"><div class="fbStL"><b class="num">${esc(x.h)}</b><span>${esc(x.l)}</span><b class="num">${esc(x.a)}</b></div><div class="fbStB"><i style="width:${a/t*100}%"></i><i class="a" style="width:${b/t*100}%"></i></div></div>`}).join("");
+  if(tab==="ro")body=["h","a"].map(sd=>{const r=d.ro.find(x=>x.side===sd);if(!r)return "";return `<div class="fbRo"><h4>${esc(sd==="h"?hn:an)} ${r.form?`<small class="num">${esc(r.form)}</small>`:""}</h4>${r.xi.map(p=>`<div class="fbPl"><em class="num">${esc(p.no||"")}</em><span>${esc(p.n)}</span><small>${esc(p.pos)}</small></div>`).join("")}${r.bench.length?`<details><summary>الاحتياطي (${r.bench.length})</summary>${r.bench.map(p=>`<div class="fbPl"><em class="num">${esc(p.no||"")}</em><span>${esc(p.n)}</span>${p.in?"<small>🔁 نزل</small>":""}</div>`).join("")}</details>`:""}</div>`}).join("");
+  if(tab==="co")body=`<div class="fbCom">${d.com.map(c=>`<div><em class="num">${esc(c.min)}</em><p dir="auto">${esc(c.t)}</p></div>`).join("")}</div>`;
+  B.innerHTML=head+(T.length>1?`<div class="fbDays fbMT">${T.map(([k,l])=>`<button type="button" class="${k===tab?"on":""}" data-fbmt="${k}">${l}</button>`).join("")}</div>`:"")+`<div class="hbCard">${body}</div>`
+    +(d.venue?`<p class="hbSub" style="text-align:center">🏟️ ${esc(d.venue)}</p>`:"")+(d.lsOnly?`<p class="hbSub" style="text-align:center;line-height:1.7">التشكيل والإحصائيات بتظهر في الدوريات الكبيرة بس، مش متاحة ببلاش للدوري المصري.</p>`:"")+(d.state==="in"?`<p class="hbSub" style="text-align:center">بيتحدّث لوحده كل دقيقة</p>`:"")}
+
+/* ---------- team page ---------- */
+async function fbTeamDraw(soft){const v=$("fbView");if(!v||!fbTeamV)return;let f=fbTeamV.f;
+  if(!soft)v.innerHTML=`<div class="hbTop"><button type="button" class="hbX" data-fbback="1" aria-label="رجوع"><i class="ph ph-arrow-right"></i></button><h3>${esc(fbName(f.name))}</h3><span style="width:40px"></span></div><div class="hbBody" id="fbBody">${fbLoading}</div>`;
+  let j=null,tb=null,nw=null;try{f=await fbLink(f);if(f.ls)j=await fbSrv("a=team&id="+f.ls,"lt:"+f.ls,5*6e4)}catch(e){}
+  const ti=j&&FB_CN_TBL[j.cn];const q=/[؀-ۿ]/.test(fbName(f.name))?fbName(f.name):f.name;
+  await Promise.all([ti!=null?fbTableGet(FB_TABLES[ti][0],FB_TABLES[ti][1]).then(x=>tb=x).catch(()=>{}):0,fbSrv("a=news&q="+encodeURIComponent(q+" كرة"),"nw:"+q,20*6e4).then(x=>nw=x.items||[]).catch(()=>{})]);
+  if(!fbTeamV||fbTeamV.f.id!==f.id||!$("fbBody"))return;
+  const me=String(f.ls||""),ev=(j&&j.ev)||[],now=Date.now();
+  const mapE=e=>{const o={id:"ls"+e.id,lsid:e.id,src:"ls",t:e.t,league:fbLg(e.lg,e.cn),state:e.state,h:{n:e.h.n,l:e.h.i,s:e.hs},a:{n:e.a.n,l:e.a.i,s:e.as}};fbMx[o.id]=o;return o};
+  const nexts=ev.filter(e=>e.state==="pre"||e.state==="in"||e.state==="off").filter(e=>e.t>now-3*36e5).slice(0,5).map(mapE),lasts=ev.filter(e=>e.state==="post").slice(-5).reverse().map(mapE);
+  const res=m=>{const my=String(m.h.n)===String(j.n)||fbNorm(m.h.n)===fbNorm(j.n)?+m.h.s:+m.a.s,ot=String(m.h.n)===String(j.n)||fbNorm(m.h.n)===fbNorm(j.n)?+m.a.s:+m.h.s;return my>ot?["w","ف"]:my<ot?["l","خ"]:["d","ت"]};
+  const row=tb&&tb.rows?tb.rows.find(r=>r.id===me||fbNorm(r.n)===fbNorm(j&&j.n)):null;
+  const form=lasts.slice().reverse().map(m=>{const[c,l]=res(m);return `<i class="fbF ${c}">${l}</i>`}).join("");
+  const list=(L,post)=>L.length?L.map(m=>`<div class="fbM tap" data-fbm="${esc(m.id)}" role="button"><div class="fbTm">${fbLogo(m.h.l)}<span>${esc(fbName(m.h.n))}</span></div><div class="fbMid">${post?`<b class="fbSc num"><span>${esc(m.h.s)}</span><i>-</i><span>${esc(m.a.s)}</span></b><small>${esc(fbDate(m.t))}</small>`:m.state==="off"?`<b class="fbT">اتأجل</b>`:`<b class="fbT num">${esc(fbTime(m.t))}</b><small>${esc(fbDate(m.t))}</small>`}<small>${esc(m.league)}</small></div><div class="fbTm">${fbLogo(m.a.l)}<span>${esc(fbName(m.a.n))}</span></div></div>`).join(""):`<p class="hbSub">مفيش</p>`;
+  $("fbBody").innerHTML=(j?`<div class="hbCard fbTP"><div class="fbTPh">${fbLogo(j.i||f.badge)}<div><b>${esc(fbName(f.name))}</b>${row?`<small>المركز <b class="num">${row.r}</b> في ${esc(FB_TABLES[ti][2])} · <b class="num">${row.pts}</b> نقطة من ${row.p} ماتش</small>`:""}</div></div>${form?`<div class="fbForm"><span>آخر النتايج</span>${form}</div>`:""}</div>
+    <div class="hbCard"><h4>الماتشات الجاية</h4>${list(nexts,0)}</div><div class="hbCard"><h4>آخر النتايج</h4>${list(lasts,1)}</div>`:fbErr)
+    +(nw&&nw.length?`<div class="hbCard"><h4>📰 آخر الأخبار</h4>${nw.slice(0,8).map(x=>`<a class="fbNews" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.t)}</b><small>${esc(x.src||"")}${x.at?" · "+esc(fbAgo(x.at)):""}</small></a>`).join("")}</div>`:"")}
+function fbAgo(t){const m=Math.round((Date.now()-t)/6e4);if(m<60)return `من ${Math.max(1,m)} دقيقة`;const h=Math.round(m/60);if(h<24)return `من ${h} ساعة`;const d=Math.round(h/24);return `من ${d===1?"يوم":d===2?"يومين":d+" أيام"}`}
+
+/* ---------- top scorers (big leagues, ESPN) ---------- */
+async function fbScorersHtml(slug){const j=await fbGet(FB_ESPN+slug+"/statistics","sc:"+slug,30*6e4);const st=j.stats||[];
+  const blk=(name,ttl,n)=>{const s=st.find(x=>x.name===name);if(!s||!(s.leaders||[]).length)return "";return `<div class="hbCard"><h4>${ttl}</h4>${s.leaders.slice(0,n).map((l,i)=>{const a=l.athlete||{},tm=(a.team||l.team||{});return `<div class="fbScR"><em class="num">${i+1}</em>${fbLogo((tm.logos&&tm.logos[0]&&tm.logos[0].href)||tm.logo||"")}<span><b>${esc(a.displayName||"")}</b><small>${esc(fbName(tm.displayName||tm.name||""))}</small></span><b class="num">${esc(String(l.displayValue||l.value||"").replace(/[^0-9]/g,"").slice(0,3))}</b></div>`}).join("")}</div>`};
+  return blk("goalsLeaders","⚽ الهدافين",10)+blk("assistsLeaders","🎯 أكتر صناعة أهداف",5)}
+
+/* ---------- small chip on the home screen when a favourite team plays soon (cache only, no network) ---------- */
+function fbNearDraw(){try{const v=$("v-home"),hero=v&&v.querySelector(".hero");if(!hero)return;let best=null;
+    for(const f of S.fav||[]){if(!f.ls)continue;const c=fbCacheGet("lt:"+f.ls,2*864e5);if(!c)continue;const n=(f.ovr&&(c.ev||[]).find(e=>e.id===f.ovr.eid&&e.state!=="post"))||c.next;if(!n)continue;
+      const t=f.ovr&&f.ovr.eid===n.id?f.ovr.t:n.t;if(t<Date.now()-2.5*36e5||t>Date.now()+24*36e5)continue;if(!best||t<best.t)best={n,t}}
+    let el=$("fbNear");if(!best){if(el)el.remove();return}
+    if(!el){el=document.createElement("button");el.type="button";el.id="fbNear";el.className="fbNear rp";el.onclick=()=>{fbTab="mine";fbOpen()};hero.insertAdjacentElement("afterend",el)}
+    const n=best.n,live=n.state==="in"||(Date.now()>best.t&&Date.now()<best.t+2*36e5),d=new Date(best.t),today=new Date().toDateString()===d.toDateString();
+    el.innerHTML=`<i class="ph-fill ph-soccer-ball"></i><span>${esc(fbName(n.h.n))} × ${esc(fbName(n.a.n))}</span><b>${live?(n.hs!=null&&n.state==="in"?esc(n.hs+" - "+n.as)+" · ":"")+"شغال دلوقتي":(today?"النهارده ":"بكرة ")+esc(fbTime(best.t))}</b>`}catch(e){}}
+/* refresh the cache quietly once in a while so the chip stays right (one small request per team, at most every 3 hours) */
+function fbNearRefresh(){if(!S.fav||!S.fav.some(f=>f.ls))return Promise.resolve();const k="masrouf-fbn",last=+localStorage.getItem(k)||0;if(Date.now()-last<3*36e5){fbNearDraw();return Promise.resolve()}
+  localStorage.setItem(k,Date.now());return Promise.all(S.fav.filter(f=>f.ls).map(f=>fbSrv("a=team&id="+f.ls,"lt:"+f.ls,1).catch(()=>null))).then(fbNearDraw)}
 $("fbB").onclick=()=>fbOpen();
 /* ---------- real notifications while the app is closed (Web Push from our Supabase function) ---------- */
 const fbPushLS="masrouf-push";
 function fbPushEnv(){if(mode!=="sb"||!sbUser)return "login";if(!("serviceWorker"in navigator)||!("PushManager"in window)||!("Notification"in window))return /iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone?"home":"nosupport";if(Notification.permission==="denied")return "denied";return "ok"}
 function fbPushCard(){const e=fbPushEnv(),on=e==="ok"&&Notification.permission==="granted"&&localStorage.getItem(fbPushLS);
   const msg={login:"التنبيهات والتطبيق مقفول بتشتغل في تطبيق مصروفي اللي على الشاشة الرئيسية بعد ما تسجّل دخول.",home:"افتح مصروفي من أيقونته على الشاشة الرئيسية (مش من سفاري) عشان تقدر تشغّل التنبيهات.",nosupport:"الجهاز ده مش بيدعم الإشعارات. على الآيفون لازم iOS 16.4 أو أحدث، والتطبيق مفتوح من الشاشة الرئيسية.",denied:"الإشعارات مقفولة لمصروفي. افتح الإعدادات ← الإشعارات ← مصروفي وشغّلها، وارجع دوس تاني."}[e];
-  return `<div class="hbCard fbPush${on?" on":""}" id="fbPush"><div class="fbPushH"><i class="ph-fill ph-bell-ringing"></i><div><b>تنبيهات والتطبيق مقفول</b><small id="fbPushSt">${on?"شغالة ✅ — هيوصلك إشعار قبل الماتش بنص ساعة، ولما يبدأ، وبالنتيجة":msg||"هيوصلك إشعار قبل ماتش فريقك بنص ساعة، ولما يبدأ، وبالنتيجة النهائية."}</small></div></div>
+  return `<div class="hbCard fbPush${on?" on":""}" id="fbPush"><div class="fbPushH"><i class="ph-fill ph-bell-ringing"></i><div><b>تنبيهات والتطبيق مقفول</b><small id="fbPushSt">${on?"شغالة ✅ — قبل الماتش بنص ساعة، ولما يبدأ، ومع كل جون، وبالنتيجة":msg||"هيوصلك إشعار قبل ماتش فريقك بنص ساعة، ولما يبدأ، ومع كل جون، وبالنتيجة النهائية."}</small></div></div>
     ${e==="ok"?(on?`<div class="fbBtns"><button type="button" class="fbCal rp" data-fbpush="test"><i class="ph ph-paper-plane-tilt"></i> جرّب إشعار</button><button type="button" class="fbFixB rp" data-fbpush="off">إيقاف</button></div>`:`<button type="button" class="hbBtn good" data-fbpush="on">🔔 شغّل التنبيهات</button>`):""}</div>`}
 const fbB64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function fbPushPost(a,body){const t=await SBA.token();const r=await fetch(FB_SRV+"?a="+a,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
@@ -1673,14 +1901,14 @@ async function fbPushTest(quiet){try{const j=await fbPushPost("test",{endpoint:l
 async function fbPushRefresh(){try{if(fbPushEnv()!=="ok"||Notification.permission!=="granted"||!localStorage.getItem(fbPushLS))return;const last=+localStorage.getItem(fbPushLS+"-t")||0;if(Date.now()-last<864e5)return;await fbPushSub()}catch(e){}}
 if(location.hash==="#fb")setTimeout(()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}fbTab="mine";fbOpen()},900);
 /* in-app reminders for favourite teams (while the app is open) */
-async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="visible")return;
+async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="visible")return;fbNearDraw();if(localStorage.getItem(fbPushLS))return;
   for(const f of S.fav){if(f.alert===false)continue;let i;try{i=await fbTeamInfo(f)}catch(e){continue}const n=i&&i.next;if(!n||!(n.t>0))continue;const m=(n.t-Date.now())/6e4;
     for(const [k,lo,hi,txt] of [["30",0.5,35,"بعد حوالي نص ساعة"],["0",-10,0.5,"بدأ دلوقتي"]]){if(m<=hi&&m>lo){const key="fbr:"+n.id+":"+k;if(localStorage.getItem(key))continue;localStorage.setItem(key,"1");
       okCard({title:`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,icon:"soccer-ball",color:"#2ee6c5",cat:`${n.league||""} · ${txt}`,amount:null,secLbl:"شوف الماتشات",sec:()=>{fbTab="today";fbDay=0;fbOpen()}});snd("in");
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
-setInterval(fbRemind,60000);setTimeout(fbRemind,8000);
+setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.13d",NEWS=["📊 ترتيب الدوريات في عالم الكورة: المصري والإنجليزي والإسباني والإيطالي والألماني والفرنسي والسعودي وأبطال أوروبا وأفريقيا والكونفدرالية — بيتحدّث لوحده","🔔 تنبيهات الكورة بقت توصلك والتطبيق مقفول: قبل الماتش بنص ساعة، ولما يبدأ، وبالنتيجة — شغّلها من «فِرَقي»","مواعيد ونتايج الكورة بقت من مصدر أدق، والدوري المصري بقى بيظهر في ماتشات النهارده","لو ماتش اتأجل، دوس «✏️ الميعاد اتغيّر؟» وصحّحه والتنبيه يمشي عليه","⚽ أيقونة الكورة فوق: ماتشات النهارده وبكرة في البطولات الكبيرة، والنتايج وهي شغالة","ضيف الأندية والمنتخبات اللي بتحبها، وهتلاقي ماتشها الجاي وآخر نتيجة، والتطبيق ينبهك قبل الماتش","المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.13e",NEWS=["⚽ دوس على أي ماتش تشوف الأهداف، وفي الدوريات الكبيرة الإحصائيات والتشكيل والتعليق","🔔 إشعار مع كل جون لفرقك وهو بيحصل","دوس على اسم فريقك في «فِرَقي»: الماتشات الجاية وآخر النتايج ومركزه في الدوري والأخبار","🏆 الهدافين وصناعة الأهداف في تاب الترتيب","📊 ترتيب الدوريات في عالم الكورة: المصري والإنجليزي والإسباني والإيطالي والألماني والفرنسي والسعودي وأبطال أوروبا وأفريقيا والكونفدرالية — بيتحدّث لوحده","🔔 تنبيهات الكورة بقت توصلك والتطبيق مقفول: قبل الماتش بنص ساعة، ولما يبدأ، وبالنتيجة — شغّلها من «فِرَقي»","مواعيد ونتايج الكورة بقت من مصدر أدق، والدوري المصري بقى بيظهر في ماتشات النهارده","لو ماتش اتأجل، دوس «✏️ الميعاد اتغيّر؟» وصحّحه والتنبيه يمشي عليه","⚽ أيقونة الكورة فوق: ماتشات النهارده وبكرة في البطولات الكبيرة، والنتايج وهي شغالة","ضيف الأندية والمنتخبات اللي بتحبها، وهتلاقي ماتشها الجاي وآخر نتيجة، والتطبيق ينبهك قبل الماتش","المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
