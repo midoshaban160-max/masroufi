@@ -73,6 +73,7 @@ body.hide .priv{filter:blur(9px);transition:filter .2s}
 <header class="top" id="top"><div class="wrap row">
   <div class="brandT" id="brandT"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><h1 id="pgT">مصروفي</h1><div class="sub" id="pgS"></div></div></div>
   <div class="tools"><span class="sync" id="sync" title="جاري التحميل"><i class="ph ph-cloud"></i></span>
+    <button class="ib rp" id="fbB" aria-label="الكورة" title="الكورة"><i class="ph ph-soccer-ball"></i></button>
     <button class="ib rp" id="eyeB" aria-label="إخفاء المبالغ" title="إخفاء المبالغ"><i class="ph ph-eye"></i></button>
     <button class="ib rp" id="setB" aria-label="الإعدادات" title="الإعدادات"><i class="ph ph-gear-six"></i></button></div>
 </div></header>
@@ -1204,6 +1205,53 @@ body.hbOn{overflow:hidden}
 .hbChips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(160,170,255,.25);background:#14163d;color:#d6d9ff;font:inherit;font-size:14px}
 .hbChips button.on{background:#2a2d72;border-color:#2ee6c5;color:#fff}
 </style>
+<style>
+/* ===== v29: football ===== */
+#fbView{position:fixed;inset:0;z-index:290;background:radial-gradient(70vw 50vh at 80% 0%,rgba(46,230,197,.12),transparent 70%),#06071a;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 24px);color:#fff}
+#fbView .hbTop h3{display:flex;align-items:center;gap:8px}#fbView .hbTop h3 i{color:#2ee6c5}
+.fbTabs{grid-template-columns:repeat(3,1fr)!important}
+.fbDays{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:2px}
+.fbDays button{flex:1;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(160,170,255,.22);background:#14163d;color:#c3c7ee;font:inherit;font-size:13.5px;white-space:nowrap}
+.fbDays button.on{background:#2ee6c5;color:#032620;border-color:transparent;font-weight:700}
+.fbLoad{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 0;color:#c3c7ee}
+.fbLoad i{font-size:44px;color:#2ee6c5;animation:fbSpin 1.2s linear infinite}
+@keyframes fbSpin{to{transform:rotate(360deg)}}
+.fbEmpty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px 16px}
+.fbEmpty>i{font-size:40px;color:#7f86c9}.fbEmpty span{color:#c3c7ee;font-size:13.5px;line-height:1.7}
+.fbM{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:center;gap:6px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.fbM:last-child{border-bottom:0}
+.fbM.fav{background:rgba(255,181,71,.08);border-radius:12px}
+.fbTm{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.fbTm img,.fbTm>i{width:34px;height:34px;object-fit:contain;font-size:28px;color:#7f86c9}
+.fbTm span{font-size:13px;line-height:1.3;color:#fff;overflow-wrap:anywhere}
+.fbMid{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.fbT{font-size:17px}.fbSc{font-size:22px;letter-spacing:1px}
+.fbMid small{font-size:11.5px;color:#9aa3e0}.fbMid small.live{color:#ff6b7d;font-weight:700}
+.fbM.isLive .fbSc{color:#ffd58a}
+.fbStar{position:absolute;top:6px;inset-inline-start:6px;color:#ffb547;font-size:14px}
+.fbFavC{border-color:rgba(255,181,71,.45)!important}.fbFavC h4 i{color:#ffb547}
+.fbLiveN{display:flex;align-items:center;gap:8px;color:#ff9aa6;font-size:13.5px;font-weight:700;padding:0 4px}
+.fbLiveN i{width:9px;height:9px;border-radius:50%;background:#ff4d63;animation:dayP 1.4s infinite}
+.fbTeam{display:grid;gap:10px}
+.fbTH{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center}
+.fbTH>img,.fbTH>i{width:42px;height:42px;object-fit:contain;font-size:34px;color:#7f86c9}
+.fbTH b{display:block;font-size:16px}.fbTH small{color:#9aa3e0;font-size:12px}
+.fbBell{width:38px;height:38px;border-radius:10px;border:1px solid rgba(160,170,255,.25);background:#14163d;color:#9aa3e0;font-size:18px}
+.fbBell.on{color:#ffb547;border-color:rgba(255,181,71,.5)}
+.fbNx{border-radius:14px;background:#14163d;padding:8px 10px}
+.fbNxH{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#9aa3e0}.fbNxH b{color:#2ee6c5}
+.fbNx .fbM{border:0}
+.fbBtns{display:flex;justify-content:center}
+.fbCal{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(46,230,197,.45);background:rgba(46,230,197,.1);color:#7ff0da;font:inherit;font-size:13.5px;font-weight:700}
+.fbLast{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#c3c7ee}
+.fbLast em{font-style:normal;font-weight:700;padding:2px 10px;border-radius:999px}
+.fbLast.w em{background:rgba(46,230,197,.18);color:#7ff0da}.fbLast.l em{background:rgba(255,93,111,.18);color:#ff9aa6}.fbLast.d em{background:rgba(160,170,255,.18);color:#d6d9ff}
+.fbRes{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.fbRes img,.fbRes>i{width:36px;height:36px;object-fit:contain;font-size:30px;color:#7f86c9}
+.fbSc{display:flex;gap:8px;align-items:center;direction:rtl}.fbSc i{font-style:normal;opacity:.6}.fbRes small{display:block;color:#9aa3e0;font-size:12px}
+.fbAdd{min-height:38px;padding:0 12px;border-radius:12px;border:0;background:linear-gradient(135deg,#ffc66b,#ff9a3c);color:#2a1600;font:inherit;font-size:13.5px;font-weight:700}
+.fbAdd.on{background:#14163d;color:#7ff0da;border:1px solid rgba(46,230,197,.4)}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1235,7 +1283,7 @@ const tint=c=>`--ic:${c};background:linear-gradient(145deg,${c},color-mix(in srg
 const ico=(icon,col,fill=1)=>`<span class="ico" style="${tint(col)}"><i class="${fill?"ph-fill":"ph"} ph-${esc(icon)}"></i></span>`;
 
 /* ---------- state ---------- */
-let S={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],budgets:{},roll:false,cats:{out:[],in:[]},cycle:1,accNames:{},starts:{cash:0,bank:0,wallet:0}},mode="loading",base=null,lastNew=null;
+let S={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],fav:[],budgets:{},roll:false,cats:{out:[],in:[]},cycle:1,accNames:{},starts:{cash:0,bank:0,wallet:0}},mode="loading",base=null,lastNew=null;
 const outCats=()=>{const o=BOUT.filter(c=>c[0]!=="أخرى");return [...o,...(S.cats.out||[]),BOUT[BOUT.length-1]]};
 const inCats=()=>{const o=BIN.filter(c=>c[0]!=="أخرى");return [...o,...(S.cats.in||[]),BIN[BIN.length-1]]};
 const catOf=(t,c)=>(t==="in"?inCats():outCats()).find(x=>x[0]===c)||[c||"أخرى","dots-three-outline",C.gray];
@@ -1245,7 +1293,7 @@ const accOf=k=>accs().find(a=>a[0]===k)||accs()[0];
 /* ---------- storage ---------- */
 const LK="masrouf-v1";
 function norm(v){return{budgets:v.budgets||{},roll:!!v.roll,cats:{out:(v.cats&&v.cats.out)||[],in:(v.cats&&v.cats.in)||[]},cycle:Math.min(28,Math.max(1,+v.cycle||1)),accNames:v.accNames||{},starts:v.starts?{cash:+v.starts.cash||0,bank:+v.starts.bank||0,wallet:+v.starts.wallet||0}:{cash:+v.start||0,bank:0,wallet:0}}}
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(window.LKU||LK)||"null");if(j)S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],...norm(j)}}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(window.LKU||LK)||"null");if(j)S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],...norm(j)}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(window.LKU||LK,JSON.stringify(S))}catch(e){}}
 async function put(col,obj){
   if(mode==="sb"){const a=S[col],i=a.findIndex(x=>x.id===obj.id);i<0?a.push(obj):a[i]=obj;saveLocal();render();return sbQ({col,id:obj.id,data:obj})}
@@ -1274,11 +1322,11 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
     const id=u&&await u.id();
     if(!d||!id){clearTimeout(timer);return goLocal("محفوظ على الجهاز ده بس")}
     base=d.doc("data/users/"+id+"/profile");
-    let got=0;const ready=()=>{if(++got>=7&&mode==="loading"){clearTimeout(timer);mode="db";setSync("cloud-check","محفوظ في حسابك");document.body.classList.remove("loading");fillSelects();render()}};
+    let got=0;const ready=()=>{if(++got>=8&&mode==="loading"){clearTimeout(timer);mode="db";setSync("cloud-check","محفوظ في حسابك");document.body.classList.remove("loading");fillSelects();render()}};
     const fail=()=>{if(mode==="local")return;clearTimeout(timer);mode="loading";goLocal("مش قادر يوصل للحفظ، شغال على الجهاز ده")};
-    const f=[0,0,0,0,0,0,0],go=i=>{f[i]++?(fillSelects(),render()):ready()};
+    const f=[0,0,0,0,0,0,0,0],go=i=>{f[i]++?(fillSelects(),render()):ready()};
     base.onSnapshot(s=>{Object.assign(S,norm(s.exists?s.data():{}));go(0)},fail);
-    ["txs","assets","bills","goals","debts","nt"].forEach((c,i)=>base.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>x.data());go(i+1)},fail));
+    ["txs","assets","bills","goals","debts","nt","fav"].forEach((c,i)=>base.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>x.data());go(i+1)},fail));
   }catch(e){clearTimeout(timer);goLocal("محفوظ على الجهاز ده بس")}
 })();
 
@@ -1434,8 +1482,106 @@ async function hbClick(e){const t=e.target;let b;
   if(a==="wipe2")return hbWipe()}
 function hbChange(){}
 addEventListener("keydown",e=>{if(!document.body.classList.contains("hbOn"))return;if(e.key==="Escape")hbClose();else if(hbStage&&/^[0-9]$/.test(e.key))hbKey(e.key);else if(hbStage&&e.key==="Backspace")hbKey("back")});
+
+/* ---------- football ---------- */
+const FB_ESPN="https://site.api.espn.com/apis/site/v2/sports/soccer/",FB_TSDB="https://www.thesportsdb.com/api/v1/json/123/";
+const FB_LEAGUES=[["uefa.champions","دوري أبطال أوروبا"],["eng.1","الدوري الإنجليزي"],["esp.1","الدوري الإسباني"],["ita.1","الدوري الإيطالي"],["ger.1","الدوري الألماني"],["fra.1","الدوري الفرنسي"],["ksa.1","الدوري السعودي"],["uefa.europa","الدوري الأوروبي"],["uefa.europa.conf","دوري المؤتمر الأوروبي"],["caf.champions","دوري أبطال أفريقيا"],["caf.confed","الكونفدرالية الأفريقية"],["caf.nations","كأس أمم أفريقيا"],["fifa.worldq.caf","تصفيات كأس العالم — أفريقيا"],["fifa.friendly","ودي دولي"],["por.1","الدوري البرتغالي"],["tur.1","الدوري التركي"]];
+const FB_AR={"Al Ahly":"الأهلي","Zamalek":"الزمالك","Egypt":"منتخب مصر","Pyramids":"بيراميدز","Al Masry":"المصري","Ismaily":"الإسماعيلي","Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atletico Madrid":"أتلتيكو مدريد","Liverpool":"ليفربول","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد","Arsenal":"أرسنال","Chelsea":"تشيلسي","Tottenham Hotspur":"توتنهام","Bayern Munich":"بايرن ميونخ","Borussia Dortmund":"دورتموند","Juventus":"يوفنتوس","AC Milan":"ميلان","Inter Milan":"إنتر ميلان","Napoli":"نابولي","Roma":"روما","Paris SG":"باريس سان جيرمان","Al Hilal":"الهلال","Al Nassr":"النصر","Al Ittihad":"الاتحاد","Morocco":"المغرب","Saudi Arabia":"السعودية","Algeria":"الجزائر","Tunisia":"تونس","Argentina":"الأرجنتين","Brazil":"البرازيل","Portugal":"البرتغال","France":"فرنسا","Spain":"إسبانيا","Germany":"ألمانيا","England":"إنجلترا"};
+const FB_QUICK=["Al Ahly","Zamalek","Egypt","Pyramids","Real Madrid","Barcelona","Liverpool","Manchester City","Arsenal","Manchester United","Bayern Munich","Paris SG","Al Hilal","Al Nassr","Morocco","Argentina"];
+const FB_ARREV=Object.fromEntries(Object.entries(FB_AR).map(([e,a])=>[a.replace("منتخب ",""),e]));
+let fbTab="today",fbDay=0,fbTm=null,fbBusy=false;
+const fbName=n=>FB_AR[n]||n;
+const fbNorm=n=>String(n||"").toLowerCase().replace(/\b(fc|cf|sc|ac|afc|cd|sad)\b/g,"").replace(/saint/g,"st").replace(/[^a-z0-9]/g,"");
+const fbIsFav=n=>{const k=fbNorm(n);return !!k&&S.fav.some(f=>{const a=fbNorm(f.name);return a&&(a===k||(a.length>4&&(k.includes(a)||a.includes(k))))})};
+function fbCacheGet(k,ttl){try{const v=JSON.parse(localStorage.getItem("fbc:"+k)||"null");if(v&&Date.now()-v.t<ttl)return v.d}catch(e){}return null}
+function fbCacheSet(k,d){try{localStorage.setItem("fbc:"+k,JSON.stringify({t:Date.now(),d}))}catch(e){}}
+async function fbGet(url,key,ttl){const c=fbCacheGet(key,ttl);if(c)return c;const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();fbCacheSet(key,j);return j}finally{clearTimeout(tm)}}
+const fbYmd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+const fbTs=s=>{if(!s)return NaN;return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+"Z")};
+const fbTime=t=>new Date(t).toLocaleTimeString("ar-EG-u-nu-latn",{hour:"numeric",minute:"2-digit"});
+const fbDate=t=>new Date(t).toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
+function fbLeft(t){const m=Math.round((t-Date.now())/6e4);if(m<=0)return "";if(m<60)return `بعد ${m} دقيقة`;const h=Math.floor(m/60);if(h<24)return `بعد ${h} ساعة${m%60?" و "+m%60+" دقيقة":""}`;const d=Math.floor(h/24);return `بعد ${d===1?"يوم":d===2?"يومين":d+" أيام"}`}
+async function fbDayMatches(off){const base=new Date();base.setHours(12,0,0,0);base.setDate(base.getDate()+off);const prev=new Date(base);prev.setDate(prev.getDate()-1);const want=fbYmd(base);
+  const ttl=off===0?90e3:off<0?6e5:18e5;const out=[];
+  await Promise.all(FB_LEAGUES.map(async([slug,ar],li)=>{for(const d of [prev,base]){try{const j=await fbGet(FB_ESPN+slug+"/scoreboard?dates="+fbYmd(d),"e:"+slug+":"+fbYmd(d),ttl);
+      (j.events||[]).forEach(e=>{const t=Date.parse(e.date);if(fbYmd(new Date(t))!==want)return;const c=(e.competitions||[])[0]||{},cp=c.competitors||[],h=cp.find(x=>x.homeAway==="home")||cp[0]||{},a=cp.find(x=>x.homeAway==="away")||cp[1]||{},st=(e.status||{}).type||{};
+        out.push({id:e.id,t,li,league:ar,h:{n:(h.team||{}).displayName,l:(h.team||{}).logo,s:h.score},a:{n:(a.team||{}).displayName,l:(a.team||{}).logo,s:a.score},state:st.state,done:st.completed,clock:(e.status||{}).displayClock,detail:st.shortDetail})})}catch(er){}}}));
+  const seen=new Set();return out.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((x,y)=>x.li-y.li||x.t-y.t)}
+async function fbTeamInfo(f){const [n,l]=await Promise.all([fbGet(FB_TSDB+"eventsnext.php?id="+f.tid,"n:"+f.tid,3*36e5).catch(()=>null),fbGet(FB_TSDB+"eventslast.php?id="+f.tid,"l:"+f.tid,3*36e5).catch(()=>null)]);
+  const m=e=>e&&{id:e.idEvent,t:fbTs(e.strTimestamp||(e.dateEvent+"T"+(e.strTime||"00:00:00"))),h:e.strHomeTeam,a:e.strAwayTeam,hs:e.intHomeScore,as:e.intAwayScore,league:e.strLeague,venue:e.strVenue,hl:e.strHomeTeamBadge,al:e.strAwayTeamBadge};
+  return{next:m(((n&&n.events)||[])[0]),last:m(((l&&(l.results||l.events))||[])[0])}}
+function fbOpen(){let v=$("fbView");if(!v){v=document.createElement("div");v.id="fbView";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);v.addEventListener("click",fbClick);v.addEventListener("input",fbInput)}
+  document.body.classList.add("hbOn");if(!S.fav.length&&fbTab==="today")fbTab="today";fbDraw();clearInterval(fbTm);fbTm=setInterval(()=>{if($("fbView")&&fbTab==="today"&&fbDay===0)fbDraw(true)},60000)}
+function fbClose(){clearInterval(fbTm);const v=$("fbView");if(v)v.remove();if(!$("hbView"))document.body.classList.remove("hbOn")}
+function fbShell(body){return `<div class="hbTop"><button type="button" class="hbX" data-fb="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3><i class="ph-fill ph-soccer-ball"></i> عالم الكورة</h3><button type="button" class="hbX" data-fb="refresh" aria-label="تحديث"><i class="ph ph-arrows-clockwise"></i></button></div>
+  <div class="hbTabs fbTabs">${[["today","الماتشات"],["mine","فِرَقي"+(S.fav.length?" ("+S.fav.length+")":"")],["add","➕ ضيف فريق"]].map(([k,l])=>`<button type="button" class="${fbTab===k?"on":""}" data-fbt="${k}">${l}</button>`).join("")}</div><div class="hbBody" id="fbBody">${body}</div>`}
+const fbLoading=`<div class="fbLoad"><i class="ph ph-soccer-ball"></i><span>بيجيب الماتشات…</span></div>`;
+const fbErr=`<div class="hbCard fbEmpty"><i class="ph ph-wifi-slash"></i><b>مش قادر يجيب الماتشات دلوقتي</b><span>اتأكد إن النت شغال وجرّب تاني.</span><button type="button" class="hbBtn ghost" data-fb="refresh">🔄 جرّب تاني</button></div>`;
+function fbLogo(u){return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i class="ph ph-shield"></i>`}
+function fbMatchRow(m){const fav=fbIsFav(m.h.n)||fbIsFav(m.a.n),live=m.state==="in",post=m.state==="post";
+  const mid=live||post?`<b class="fbSc num"><span>${esc(m.h.s||"0")}</span><i>-</i><span>${esc(m.a.s||"0")}</span></b><small class="${live?"live":""}">${live?esc(m.clock||"مباشر"):"انتهت"}</small>`:`<b class="fbT num">${esc(fbTime(m.t))}</b><small>${esc(fbLeft(m.t))}</small>`;
+  return `<div class="fbM${fav?" fav":""}${live?" isLive":""}"><div class="fbTm">${fbLogo(m.h.l)}<span>${esc(fbName(m.h.n))}</span></div><div class="fbMid">${mid}</div><div class="fbTm">${fbLogo(m.a.l)}<span>${esc(fbName(m.a.n))}</span></div>${fav?'<i class="ph-fill ph-star fbStar"></i>':""}</div>`}
+async function fbDraw(soft){const v=$("fbView");if(!v)return;
+  if(fbTab==="add"){v.innerHTML=fbShell(fbAddHtml());return}
+  if(fbTab==="mine"){if(!soft)v.innerHTML=fbShell(S.fav.length?fbLoading:fbMineEmpty());if(!S.fav.length)return;
+    const rows=await Promise.all(S.fav.map(async f=>({f,i:await fbTeamInfo(f).catch(()=>null)})));if(!$("fbView")||fbTab!=="mine")return;
+    $("fbBody").innerHTML=rows.map(({f,i})=>fbTeamCard(f,i)).join("")+`<p class="hbSub" style="text-align:center;line-height:1.7">التنبيهات بتشتغل والتطبيق مفتوح. عشان تتنبّه والتطبيق مقفول، دوس «📅 ضيفه للتقويم» وموبايلك هينبهك.</p>`;return}
+  if(!soft)v.innerHTML=fbShell(fbDayTabs()+fbLoading);
+  if(fbBusy)return;fbBusy=true;let L;try{L=await fbDayMatches(fbDay)}catch(e){L=null}finally{fbBusy=false}
+  if(!$("fbView")||fbTab!=="today")return;const body=$("fbBody");if(!body)return;
+  if(!L){body.innerHTML=fbDayTabs()+fbErr;return}
+  const fav=L.filter(m=>fbIsFav(m.h.n)||fbIsFav(m.a.n)),live=L.filter(m=>m.state==="in");
+  const groups={};L.forEach(m=>(groups[m.league]=groups[m.league]||[]).push(m));
+  body.innerHTML=fbDayTabs()+(L.length?`${fav.length?`<div class="hbCard fbFavC"><h4><i class="ph-fill ph-star"></i> ماتشات فِرَقك</h4>${fav.map(fbMatchRow).join("")}</div>`:""}
+    ${live.length?`<div class="fbLiveN"><i></i> ${live.length} ${live.length===1?"ماتش شغال دلوقتي":"ماتشات شغالة دلوقتي"}</div>`:""}
+    ${Object.entries(groups).map(([lg,ms])=>`<div class="hbCard"><h4>${esc(lg)}</h4>${ms.map(fbMatchRow).join("")}</div>`).join("")}`
+    :`<div class="hbCard fbEmpty"><i class="ph ph-calendar-x"></i><b>مفيش ماتشات في البطولات الكبيرة ${fbDay===0?"النهارده":fbDay===1?"بكرة":fbDay===-1?"امبارح":"اليوم ده"}</b><span>ماتشات الدوري المصري بتظهر في «فِرَقي» لما تضيف فريقك.</span></div>`)}
+function fbDayTabs(){const d=[-1,0,1,2].map(o=>{const x=new Date();x.setDate(x.getDate()+o);return[o,o===-1?"امبارح":o===0?"النهارده":o===1?"بكرة":x.toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long"})]});
+  return `<div class="fbDays">${d.map(([o,l])=>`<button type="button" class="${fbDay===o?"on":""}" data-fbd="${o}">${l}</button>`).join("")}</div>`}
+function fbMineEmpty(){return `<div class="hbCard fbEmpty"><i class="ph ph-star"></i><b>لسه ماضفتش فرق</b><span>ضيف الأندية والمنتخبات اللي بتحبها وهتلاقي مواعيد ماتشاتها هنا.</span><button type="button" class="hbBtn good" data-fbt="add">➕ ضيف فريق</button></div>`}
+function fbTeamCard(f,i){const n=i&&i.next,l=i&&i.last,me=fbNorm(f.name);
+  const side=(h)=>fbNorm(h)===me;
+  const nx=n&&n.t>Date.now()-3*36e5?`<div class="fbNx"><div class="fbNxH"><span>${esc(n.league||"")}</span><b>${esc(fbLeft(n.t)||"دلوقتي")}</b></div>
+     <div class="fbM"><div class="fbTm">${fbLogo(n.hl)}<span>${esc(fbName(n.h))}</span></div><div class="fbMid"><b class="fbT num">${esc(fbTime(n.t))}</b><small>${esc(fbDate(n.t))}</small></div><div class="fbTm">${fbLogo(n.al)}<span>${esc(fbName(n.a))}</span></div></div>
+     <div class="fbBtns"><button type="button" class="fbCal rp" data-fbcal="${esc(f.id)}"><i class="ph ph-calendar-plus"></i> ضيفه للتقويم</button></div></div>`:`<div class="hbSub" style="padding:8px 0">${i?"مفيش ماتش جاي متسجل دلوقتي":"مش قادر يجيب المواعيد دلوقتي"}</div>`;
+  const ls=l&&l.hs!=null&&l.hs!==""?(()=>{const my=side(l.h)?+l.hs:+l.as,ot=side(l.h)?+l.as:+l.hs,r=my>ot?"فاز":my<ot?"خسر":"تعادل",c=my>ot?"w":my<ot?"l":"d";return `<div class="fbLast ${c}"><span>آخر ماتش: ${esc(fbName(l.h))} <b class="num">${esc(l.hs)} - ${esc(l.as)}</b> ${esc(fbName(l.a))}</span><em>${r}</em></div>`})():"";
+  return `<div class="hbCard fbTeam"><div class="fbTH">${fbLogo(f.badge)}<div><b>${esc(fbName(f.name))}</b><small>${esc(f.league||"")}</small></div>
+    <button type="button" class="fbBell${f.alert!==false?" on":""}" data-fbbell="${esc(f.id)}" aria-label="تنبيه"><i class="ph${f.alert!==false?"-fill":""} ph-bell"></i></button><button type="button" class="hbDel" data-fbdel="${esc(f.id)}" aria-label="شيل"><i class="ph ph-trash"></i></button></div>${nx}${ls}</div>`}
+function fbAddHtml(){return `<div class="hbCard"><label class="hbL">دوّر على نادي أو منتخب<input id="fbQ" class="fld" placeholder="مثلًا: الأهلي، Real Madrid، Egypt" autocomplete="off"></label><div class="hbSub" style="margin-top:4px">لو مالقيتوش اكتب اسمه بالإنجليزي</div><div id="fbRes"></div></div>
+  <div class="hbCard"><h4>اختيارات سريعة</h4><div class="hbChips">${FB_QUICK.map(q=>{const on=S.fav.some(f=>f.name===q);return `<button type="button" class="${on?"on":""}" data-fbq="${esc(q)}">${on?"⭐ ":""}${esc(fbName(q))}</button>`}).join("")}</div></div>`}
+let fbQT=null;
+function fbInput(e){if(e.target.id!=="fbQ")return;clearTimeout(fbQT);const q=e.target.value.trim();if(q.length<2){$("fbRes").innerHTML="";return}fbQT=setTimeout(()=>fbSearch(q),450)}
+async function fbSearchTeams(q){const en=FB_ARREV[q.replace("منتخب ","").trim()]||q;const j=await fbGet(FB_TSDB+"searchteams.php?t="+encodeURIComponent(en),"s:"+en.toLowerCase(),864e5);return ((j&&j.teams)||[]).filter(t=>t.strSport==="Soccer")}
+async function fbSearch(q){const box=$("fbRes");if(!box)return;box.innerHTML=`<div class="hbSub" style="padding:10px 0">بيدوّر…</div>`;
+  let L;try{L=await fbSearchTeams(q)}catch(e){box.innerHTML=`<div class="hbSub" style="padding:10px 0">مش قادر يدوّر دلوقتي، اتأكد من النت</div>`;return}
+  if(!$("fbRes"))return;box.innerHTML=L.length?L.slice(0,8).map(t=>{const on=S.fav.some(f=>f.tid===t.idTeam);return `<div class="fbRes">${fbLogo(t.strBadge)}<div><b>${esc(fbName(t.strTeam))}</b><small>${esc(t.strLeague||"")}${t.strCountry?" · "+esc(t.strCountry):""}</small></div><button type="button" class="fbAdd${on?" on":""}" data-fbadd="${esc(t.idTeam)}" data-n="${esc(t.strTeam)}" data-b="${esc(t.strBadge||"")}" data-l="${esc(t.strLeague||"")}">${on?"✓ موجود":"⭐ ضيف"}</button></div>`}).join(""):`<div class="hbSub" style="padding:10px 0">مالقيتش حاجة بالاسم ده. جرّب بالإنجليزي.</div>`}
+async function fbAddTeam(tid,name,badge,league){if(S.fav.some(f=>f.tid===tid))return toast("الفريق ده موجود عندك");await put("fav",{id:"t"+tid,tid,name,badge,league,alert:true,at:Date.now()});toast("⭐ اتضاف "+fbName(name));snd("in")}
+function fbIcs(f,n){const z=t=>new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");const ttl=`⚽ ${fbName(n.h)} × ${fbName(n.a)}`;
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//masroufi//ar","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:m"+n.id+"@masroufi","DTSTAMP:"+z(Date.now()),"DTSTART:"+z(n.t),"DTEND:"+z(n.t+2*36e5),"SUMMARY:"+ttl,"DESCRIPTION:"+(n.league||""),n.venue?"LOCATION:"+n.venue:"","BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:"+ttl+" بعد نص ساعة","END:VALARM","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+ttl+" بدأ","END:VALARM","END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+  const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);a.download="match-"+n.id+".ics";document.body.appendChild(a);a.click();a.remove();toast("افتح الملف ودوس «إضافة للتقويم»")}
+async function fbClick(e){const t=e.target;let b;
+  if(b=t.closest("[data-fbt]")){fbTab=b.dataset.fbt;return fbDraw()}
+  if(b=t.closest("[data-fbd]")){fbDay=+b.dataset.fbd;return fbDraw()}
+  if(b=t.closest("[data-fbadd]")){if(b.classList.contains("on"))return;await fbAddTeam(b.dataset.fbadd,b.dataset.n,b.dataset.b,b.dataset.l);b.classList.add("on");b.textContent="✓ اتضاف";return}
+  if(b=t.closest("[data-fbq]")){const q=b.dataset.fbq;if(S.fav.some(f=>f.name===q))return toast("موجود عندك في «فِرَقي»");b.disabled=true;try{const L=await fbSearchTeams(q),m=L.find(x=>x.strTeam===q)||L[0];if(!m)return toast("مالقيتهوش");await fbAddTeam(m.idTeam,m.strTeam,m.strBadge||"",m.strLeague||"");b.classList.add("on");b.textContent="⭐ "+fbName(q)}catch(er){toast("مش قادر يضيفه دلوقتي، اتأكد من النت")}finally{b.disabled=false}return}
+  if(b=t.closest("[data-fbdel]")){const f=S.fav.find(x=>x.id===b.dataset.fbdel);if(!f)return;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.classList.add("sure");b.innerHTML="متأكد؟";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.classList.remove("sure");b.innerHTML='<i class="ph ph-trash"></i>'}},3000);return}
+    await del("fav",f.id);toast("اتشال "+fbName(f.name));return fbDraw()}
+  if(b=t.closest("[data-fbbell]")){const f=S.fav.find(x=>x.id===b.dataset.fbbell);if(!f)return;await put("fav",{...f,alert:f.alert===false});toast(f.alert===false?"🔔 التنبيه اشتغل":"🔕 التنبيه اتقفل");return fbDraw(true)}
+  if(b=t.closest("[data-fbcal]")){const f=S.fav.find(x=>x.id===b.dataset.fbcal);if(!f)return;const i=await fbTeamInfo(f).catch(()=>null);if(!i||!i.next)return toast("مفيش ماتش جاي");return fbIcs(f,i.next)}
+  if(!(b=t.closest("[data-fb]")))return;
+  if(b.dataset.fb==="close")return fbClose();
+  if(b.dataset.fb==="refresh"){Object.keys(localStorage).filter(k=>k.startsWith("fbc:e:")||k.startsWith("fbc:n:")||k.startsWith("fbc:l:")).forEach(k=>localStorage.removeItem(k));return fbDraw()}}
+$("fbB").onclick=()=>fbOpen();
+/* in-app reminders for favourite teams (while the app is open) */
+async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="visible")return;
+  for(const f of S.fav){if(f.alert===false)continue;let i;try{i=await fbTeamInfo(f)}catch(e){continue}const n=i&&i.next;if(!n||!(n.t>0))continue;const m=(n.t-Date.now())/6e4;
+    for(const [k,lo,hi,txt] of [["30",0.5,35,"بعد حوالي نص ساعة"],["0",-10,0.5,"بدأ دلوقتي"]]){if(m<=hi&&m>lo){const key="fbr:"+n.id+":"+k;if(localStorage.getItem(key))continue;localStorage.setItem(key,"1");
+      okCard({title:`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,icon:"soccer-ball",color:"#2ee6c5",cat:`${n.league||""} · ${txt}`,amount:null,secLbl:"شوف الماتشات",sec:()=>{fbTab="today";fbDay=0;fbOpen()}});snd("in");
+      try{if("Notification"in window&&Notification.permission==="granted"){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
+setInterval(fbRemind,60000);setTimeout(fbRemind,8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.12c",NEWS=["المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.13b",NEWS=["⚽ أيقونة الكورة فوق: ماتشات النهارده وبكرة في البطولات الكبيرة، والنتايج وهي شغالة","ضيف الأندية والمنتخبات اللي بتحبها، وهتلاقي ماتشها الجاي وآخر نتيجة، والتطبيق ينبهك قبل الماتش","المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -1478,14 +1624,14 @@ async function sbFlush(){if(sbBusy||!sbUser)return;sbBusy=true;const u=sbUser.id
   finally{sbBusy=false}}
 async function sbPull(){if(qGet().length)await sbFlush();if(qGet().length)return;
   const all=[];for(let off=0;;off+=1000){const p=await SBA.rest(`items?select=col,id,data&user_id=${eq(sbUser.id)}&order=col.asc,id.asc&limit=1000&offset=${off}`);all.push(...p);if(p.length<1000)break}
-  const N={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[]};let prof={};
+  const N={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],fav:[]};let prof={};
   all.forEach(r=>{if(r.col==="profile")prof=r.data||{};else if(N[r.col])N[r.col].push(r.data)});
   return{N,prof,count:all.length}}
 let sbHooked=false;
 async function sbReady(u){sbUser=u;mode="sb";document.getElementById("auth")?.remove();
   window.LKU="masrouf-u-"+u.id;loadLocal();document.body.classList.remove("loading");fillSelects();render();setSync("cloud","بيتزامن…");
   try{const r=await sbPull();
-    if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
+    if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
      else{S={...r.N,...norm(r.prof)};saveLocal();fillSelects();render()}}
     setSync("cloud-check","محفوظ في حسابك")}catch(e){setSync("cloud-slash","مفيش نت، شغال من آخر نسخة");authLost(e)}
   if(sbHooked)return;sbHooked=true;
@@ -2001,7 +2147,7 @@ async function payBill(id){const b=S.bills.find(x=>x.id===id);if(!b||mode==="loa
   celebrate("out");lastNew=t.id;setTimeout(()=>{lastNew=null},1500);await put("bills",{...b,lastPaid:inf.key});await put("txs",t);
   const k=catOf("out",b.cat);okCard({title:"تم دفع الفاتورة",icon:k[1],color:k[2],cat:b.name,amount:+b.amount,secLbl:"تراجع",sec:async()=>{await del("txs",t.id);await put("bills",b);toast("اتلغى الدفع")}})}
 const GICONS=["piggy-bank","car-profile","airplane-tilt","house-line","device-mobile","laptop","heart","graduation-cap","first-aid-kit","gift","ring","baby"];
-const BCOLS=["txs","assets","bills","goals","debts","nt"];
+const BCOLS=["txs","assets","bills","goals","debts","nt","fav"];
 function bakJSON(){const o={app:"masrouf",v:1,at:new Date().toISOString()};BCOLS.forEach(c=>o[c]=S[c]);["starts","budgets","roll","cats","cycle","accNames"].forEach(k=>o[k]=S[k]);return JSON.stringify(o)}
 function openRestore(){let txt="",sure=0;
   openG("استرجع نسخة احتياطية",`<div class="gf"><div class="hint"><i class="ph ph-warning"></i><span>الاسترجاع هيبدّل كل البيانات اللي في التطبيق دلوقتي بالبيانات اللي في النسخة.</span></div>
@@ -2140,7 +2286,7 @@ function openSettings(){
   $("sAddCat").onclick=()=>openCat("out",false);
   if($("sOut"))$("sOut").onclick=async()=>{hide();try{await sbFlush()}catch(e){}await SBA.signOut();location.reload()};
   let rs=0;$("sReset").onclick=async()=>{if(mode==="loading")return;if(!rs){rs=1;$("sReset").innerHTML='<i class="ph ph-warning"></i> متأكد؟ دوس تاني عشان تمسح كل حاجة';setTimeout(()=>{rs=0;const b=$("sReset");if(b)b.innerHTML='<i class="ph ph-broom"></i> امسح كل البيانات وابدأ من جديد'},4000);return}
-    hide();toast("بيتم المسح…");const cols=["txs","assets","bills","goals","debts","nt"];
+    hide();toast("بيتم المسح…");const cols=["txs","assets","bills","goals","debts","nt","fav"];
     if(mode==="db"){for(const c of cols){for(const x of [...S[c]]){try{await base.collection(c).doc(x.id).delete()}catch(e){}}}try{await base.set({starts:{cash:0,bank:0,wallet:0},budgets:{},roll:false,cats:S.cats,cycle:S.cycle,accNames:S.accNames})}catch(e){}}
     else{cols.forEach(c=>S[c]=[]);S.starts={cash:0,bank:0,wallet:0};S.budgets={};S.roll=false;saveLocal();render();if(mode==="sb")sbQ({all:1})}
     toast("اتمسح كل حاجة. ابدأ بأرقامك الحقيقية")};
