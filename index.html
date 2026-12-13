@@ -71,7 +71,7 @@ body.shOpen .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 body.hide .priv{filter:blur(9px);transition:filter .2s}
 </style>
 <header class="top" id="top"><div class="wrap row">
-  <div class="brandT"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><h1 id="pgT">مصروفي</h1><div class="sub" id="pgS"></div></div></div>
+  <div class="brandT" id="brandT"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><h1 id="pgT">مصروفي</h1><div class="sub" id="pgS"></div></div></div>
   <div class="tools"><span class="sync" id="sync" title="جاري التحميل"><i class="ph ph-cloud"></i></span>
     <button class="ib rp" id="eyeB" aria-label="إخفاء المبالغ" title="إخفاء المبالغ"><i class="ph ph-eye"></i></button>
     <button class="ib rp" id="setB" aria-label="الإعدادات" title="الإعدادات"><i class="ph ph-gear-six"></i></button></div>
@@ -1110,6 +1110,100 @@ body.shOpen .toast{bottom:auto!important;top:calc(12px + env(safe-area-inset-top
 .ld-open{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,93,111,.55);background:rgba(255,93,111,.14);color:#ffc2ca;font:inherit;font-size:13.5px;font-weight:700}
 .dgrp.loan .dgi{background:rgba(255,93,111,.18)!important;color:#ff8a98!important}
 </style>
+<style>
+/* ===== v28: private section ===== */
+#brandT{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .5s}
+#brandT.hbPress{transform:scale(.97)}
+body.hbOn{overflow:hidden}
+#hbView{position:fixed;inset:0;z-index:300;background:radial-gradient(70vw 50vh at 80% 0%,rgba(46,230,197,.12),transparent 70%),#06071a;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px);color:#fff}
+.hbLock{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;position:relative;padding-top:40px}
+.hbLock .hbX{position:absolute;top:0;inset-inline-start:0}
+.hbLk{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(46,230,197,.14);color:#2ee6c5;font-size:30px}
+.hbLock h3{margin:6px 0 0;font-size:20px}
+.hbSub{margin:0;color:#c3c7ee;font-size:13.5px;min-height:20px}
+.hbDots{display:flex;gap:14px;margin:10px 0 18px}
+.hbDots i{width:16px;height:16px;border-radius:50%;border:2px solid #7f86c9}
+.hbDots i.on{background:#2ee6c5;border-color:#2ee6c5}
+.hbDots.shake{animation:hbSh .35s}
+@keyframes hbSh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hbKeys{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.hbKeys button{height:76px;border-radius:50%;border:1px solid rgba(160,170,255,.2);background:linear-gradient(180deg,#22255e,#1a1c4c);color:#fff;font:inherit;font-size:26px;font-weight:600}
+.hbKeys button:active{transform:scale(.94);background:#2a2e74}
+.hbKeys .hbSm{font-size:13px;border:0;background:none;color:#9aa3e0}
+.hbX{width:40px;height:40px;border-radius:12px;border:1px solid rgba(160,170,255,.2);background:#1b1d50;color:#fff;display:grid;place-items:center;font-size:18px}
+.hbTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hbTop h3{margin:0;font-size:19px}
+.hbTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:#14163d;margin-bottom:14px}
+.hbTabs button{min-height:40px;border:0;border-radius:10px;background:none;color:#c3c7ee;font:inherit;font-size:14px}
+.hbTabs button.on{background:#2a2d72;color:#fff;font-weight:700}
+.hbBody{display:grid;gap:14px;max-width:560px;margin:0 auto}
+.hbHero{position:relative;width:190px;height:190px;margin:4px auto 0}
+.hbRing{width:100%;height:100%;transform:rotate(-90deg)}
+.hbRing circle{fill:none;stroke-width:10}.hbRing .t{stroke:#22255e}.hbRing .p{stroke:#2ee6c5;stroke-linecap:round;transition:stroke-dasharray .8s}
+.hbHin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c3c7ee;font-size:14px}
+.hbHin b{font-size:52px;color:#fff;line-height:1.1}
+.hbHero.empty{display:grid;place-items:center;border-radius:50%;border:10px solid #22255e}
+.hbNext{text-align:center;color:#c3c7ee;font-size:13.5px}
+.hbNext b{color:#fff}
+.hbActs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hbAct{min-height:84px;border-radius:18px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;color:#fff;font-size:15px}
+.hbAct i{font-size:28px}
+.hbAct.e{background:linear-gradient(160deg,#3a2240,#2a1a36);border:1.5px solid rgba(255,93,111,.5)}.hbAct.e i{color:#ff8a98}
+.hbAct.r{background:linear-gradient(160deg,#18c7a8,#0f8f7a);box-shadow:0 12px 24px -14px rgba(46,230,197,.8)}
+.hbAct:active{transform:scale(.97)}
+.hbGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hbCmp{border-radius:16px;padding:12px;background:linear-gradient(180deg,#1f2258,#181a49);border:1px solid rgba(160,170,255,.17);display:grid;gap:2px}
+.hbCmp span{color:#c3c7ee;font-size:13px}.hbCmp b{font-size:28px}
+.hbCmp small{font-size:12px;color:#aeb3e0}.hbCmp small em{font-style:normal;opacity:.75}
+.hbCmp.good small{color:#7ff0da}.hbCmp.bad small{color:#ff9aa6}
+.hbCard{border-radius:18px;padding:14px;background:linear-gradient(180deg,#1f2258,#181a49);border:1px solid rgba(160,170,255,.17)}
+.hbCard h4{margin:0 0 10px;font-size:15px}
+.hbTipC{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.35);color:#ffe2b0;font-size:13.5px;line-height:1.7}
+.hbTipC i{font-size:20px;color:#ffb547;flex:none;margin-top:2px}
+.hbMs{display:flex;flex-wrap:wrap;gap:8px}
+.hbMs span{padding:6px 12px;border-radius:999px;background:#14163d;color:#9aa3e0;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.hbMs span.on{background:rgba(46,230,197,.18);color:#7ff0da}
+.hbBars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:150px;align-items:end}
+.hbB{display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}
+.hbBc{flex:1;width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center}
+.hbBc b{width:42%;border-radius:4px 4px 0 0;min-height:2px}
+.hbBc b.e{background:#ff6b7d}.hbBc b.r{background:#2ee6c5}
+.hbB span{font-size:9.5px;color:#9aa3e0;white-space:nowrap}
+.hbLeg{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12.5px;color:#c3c7ee}
+.hbLeg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
+.hbLeg i.e{background:#ff6b7d}.hbLeg i.r{background:#2ee6c5}.hbLeg i.ok{background:rgba(46,230,197,.35)}.hbLeg i.rd{background:#2ee6c5;border-radius:50%}
+.hbCalH{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hbCalH button{width:36px;height:36px;border-radius:10px;border:1px solid rgba(160,170,255,.2);background:#14163d;color:#fff}
+.hbCal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.hbDw{text-align:center;font-size:12px;color:#9aa3e0}
+.hbD{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;position:relative;font-size:13px;background:#14163d;color:#c3c7ee}
+.hbD.ok{background:rgba(46,230,197,.2);color:#d8fff7}.hbD.e{background:#e8364f;color:#fff;font-weight:700}.hbD.fut,.hbD.na{opacity:.45}
+.hbD.today{outline:2px solid #ffb547}
+.hbD em{position:absolute;top:1px;inset-inline-end:3px;font-style:normal;font-size:9.5px}
+.hbD .rdot{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:#2ee6c5}
+.hbPl{display:grid;grid-template-columns:120px 1fr 28px;gap:8px;align-items:center;font-size:13px;color:#c3c7ee;margin:6px 0}
+.hbPl div{height:9px;border-radius:9px;background:#14163d;overflow:hidden}.hbPl b{display:block;height:100%;background:linear-gradient(90deg,#ff6b7d,#ffb547);border-radius:9px}
+.hbPl em{font-style:normal;text-align:end;color:#fff}
+.hbRow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.hbRow>i{font-size:22px}.hbRow.e>i{color:#ff8a98}.hbRow.r>i{color:#2ee6c5}
+.hbRow small{display:block;color:#aeb3e0;font-size:12px;line-height:1.6}.hbNote{color:#e3e6ff!important}
+.hbDel{min-width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,93,111,.4);background:rgba(255,93,111,.1);color:#ff9aa6;font:inherit;font-size:12.5px;padding:0 8px}
+.hbDel.sure{background:#e8364f;color:#fff}
+.hbInfo p,.hbInfo li{color:#d6d9ff;font-size:14px;line-height:1.85;margin:0 0 6px}
+.hbInfo ul{margin:0 0 6px;padding-inline-start:20px}
+.hbWarn{margin-top:10px!important;padding:10px 12px;border-radius:12px;background:rgba(46,230,197,.1);color:#bff8ec!important}
+.hbWarn i{color:#2ee6c5}
+.hbBtn{width:100%;min-height:48px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:700;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.hbBtn.good{background:linear-gradient(135deg,#34f0cf,#16b39a);color:#032620}
+.hbBtn.bad{background:linear-gradient(180deg,#ff6b7d,#e8364f);color:#fff}
+.hbBtn.ghost{background:#14163d;color:#e3e6ff;border:1px solid rgba(160,170,255,.2)}
+.hbLock .hbBtn{max-width:320px}
+.hbL{display:grid;gap:6px;font-size:14px;color:#e3e6ff;margin:12px 0 6px}.hbL small{color:#9aa3e0}
+.hbL .fld{min-height:48px;font-size:16px;background:#262961;border:1.5px solid rgba(170,180,255,.3);color:#fff}
+.hbChips{display:flex;flex-wrap:wrap;gap:8px}
+.hbChips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(160,170,255,.25);background:#14163d;color:#d6d9ff;font:inherit;font-size:14px}
+.hbChips button.on{background:#2a2d72;border-color:#2ee6c5;color:#fff}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1141,7 +1235,7 @@ const tint=c=>`--ic:${c};background:linear-gradient(145deg,${c},color-mix(in srg
 const ico=(icon,col,fill=1)=>`<span class="ico" style="${tint(col)}"><i class="${fill?"ph-fill":"ph"} ph-${esc(icon)}"></i></span>`;
 
 /* ---------- state ---------- */
-let S={txs:[],assets:[],bills:[],goals:[],debts:[],budgets:{},roll:false,cats:{out:[],in:[]},cycle:1,accNames:{},starts:{cash:0,bank:0,wallet:0}},mode="loading",base=null,lastNew=null;
+let S={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],budgets:{},roll:false,cats:{out:[],in:[]},cycle:1,accNames:{},starts:{cash:0,bank:0,wallet:0}},mode="loading",base=null,lastNew=null;
 const outCats=()=>{const o=BOUT.filter(c=>c[0]!=="أخرى");return [...o,...(S.cats.out||[]),BOUT[BOUT.length-1]]};
 const inCats=()=>{const o=BIN.filter(c=>c[0]!=="أخرى");return [...o,...(S.cats.in||[]),BIN[BIN.length-1]]};
 const catOf=(t,c)=>(t==="in"?inCats():outCats()).find(x=>x[0]===c)||[c||"أخرى","dots-three-outline",C.gray];
@@ -1151,7 +1245,7 @@ const accOf=k=>accs().find(a=>a[0]===k)||accs()[0];
 /* ---------- storage ---------- */
 const LK="masrouf-v1";
 function norm(v){return{budgets:v.budgets||{},roll:!!v.roll,cats:{out:(v.cats&&v.cats.out)||[],in:(v.cats&&v.cats.in)||[]},cycle:Math.min(28,Math.max(1,+v.cycle||1)),accNames:v.accNames||{},starts:v.starts?{cash:+v.starts.cash||0,bank:+v.starts.bank||0,wallet:+v.starts.wallet||0}:{cash:+v.start||0,bank:0,wallet:0}}}
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(window.LKU||LK)||"null");if(j)S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],...norm(j)}}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(window.LKU||LK)||"null");if(j)S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],...norm(j)}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(window.LKU||LK,JSON.stringify(S))}catch(e){}}
 async function put(col,obj){
   if(mode==="sb"){const a=S[col],i=a.findIndex(x=>x.id===obj.id);i<0?a.push(obj):a[i]=obj;saveLocal();render();return sbQ({col,id:obj.id,data:obj})}
@@ -1180,15 +1274,166 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
     const id=u&&await u.id();
     if(!d||!id){clearTimeout(timer);return goLocal("محفوظ على الجهاز ده بس")}
     base=d.doc("data/users/"+id+"/profile");
-    let got=0;const ready=()=>{if(++got>=6&&mode==="loading"){clearTimeout(timer);mode="db";setSync("cloud-check","محفوظ في حسابك");document.body.classList.remove("loading");fillSelects();render()}};
+    let got=0;const ready=()=>{if(++got>=7&&mode==="loading"){clearTimeout(timer);mode="db";setSync("cloud-check","محفوظ في حسابك");document.body.classList.remove("loading");fillSelects();render()}};
     const fail=()=>{if(mode==="local")return;clearTimeout(timer);mode="loading";goLocal("مش قادر يوصل للحفظ، شغال على الجهاز ده")};
-    const f=[0,0,0,0,0,0],go=i=>{f[i]++?(fillSelects(),render()):ready()};
+    const f=[0,0,0,0,0,0,0],go=i=>{f[i]++?(fillSelects(),render()):ready()};
     base.onSnapshot(s=>{Object.assign(S,norm(s.exists?s.data():{}));go(0)},fail);
-    ["txs","assets","bills","goals","debts"].forEach((c,i)=>base.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>x.data());go(i+1)},fail));
+    ["txs","assets","bills","goals","debts","nt"].forEach((c,i)=>base.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>x.data());go(i+1)},fail));
   }catch(e){clearTimeout(timer);goLocal("محفوظ على الجهاز ده بس")}
 })();
 
 
+
+/* ---------- private section (opened by a long press on the title) ---------- */
+const HB_WHY=["زهق","وحدة","سهر","موبايل بالليل","ضغط وتوتر","فراغ","سوشيال ميديا","تاني"];
+const HB_FEEL=["عادي","ضايق","متوتر","حزين","مبسوط"];
+const HB_MS=[1,3,7,14,30,60,90,180,365];
+let hbOk=false,hbFails=0,hbWait=0,hbTab="home",hbCalM=new Date(),hbPin="",hbStage=null,hbNew=null;
+const hbCfg=()=>S.nt.find(x=>x.k==="cfg");
+const hbEv=()=>S.nt.filter(x=>x.k==="e").sort((a,b)=>b.ts-a.ts);
+const hbRs=()=>S.nt.filter(x=>x.k==="r").sort((a,b)=>b.ts-a.ts);
+async function hbHash(pin,salt){const t=salt+":"+pin;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return "f"+h.toString(16)}}
+(()=>{const el=$("brandT");if(!el)return;let tm=null,x0=0,y0=0;
+  const stop=()=>{clearTimeout(tm);tm=null;el.classList.remove("hbPress")};
+  el.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;stop();el.classList.add("hbPress");tm=setTimeout(()=>{stop();try{navigator.vibrate&&navigator.vibrate(30)}catch(er){}hbOpen()},800)});
+  el.addEventListener("pointermove",e=>{if(tm&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)stop()});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,stop));
+  el.addEventListener("contextmenu",e=>e.preventDefault());})();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hbOk=false;hbClose()}});
+function hbOpen(){if(mode==="loading")return;let v=$("hbView");if(!v){v=document.createElement("div");v.id="hbView";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);
+    v.addEventListener("click",hbClick);v.addEventListener("change",hbChange)}
+  document.body.classList.add("hbOn");hbPin="";hbStage=hbCfg()?(hbOk?null:"enter"):"new1";hbDraw()}
+function hbClose(){const v=$("hbView");if(v)v.remove();document.body.classList.remove("hbOn")}
+function hbPad(title,sub){const dots=[0,1,2,3].map(i=>`<i class="${i<hbPin.length?"on":""}"></i>`).join("");
+  return `<div class="hbLock"><button type="button" class="hbX" data-hb="close" aria-label="قفل"><i class="ph ph-x"></i></button>
+   <div class="hbLk"><i class="ph-fill ph-lock-simple"></i></div><h3>${title}</h3><p class="hbSub" id="hbSub">${sub||""}</p><div class="hbDots">${dots}</div>
+   <div class="hbKeys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-hk="${n}">${n}</button>`).join("")}<button type="button" data-hk="forgot" class="hbSm">${hbStage==="enter"?"نسيت؟":""}</button><button type="button" data-hk="0">0</button><button type="button" data-hk="back" aria-label="امسح"><i class="ph ph-backspace"></i></button></div></div>`}
+function hbDraw(){const v=$("hbView");if(!v)return;
+  if(hbStage==="enter")return v.innerHTML=hbPad("اكتب الرقم السري",hbWait>Date.now()?"استنى شوية وجرّب تاني":"");
+  if(hbStage==="new1")return v.innerHTML=hbPad("اختار رقم سري من 4 أرقام","محدش هيقدر يفتح الصفحة دي من غيره");
+  if(hbStage==="new2")return v.innerHTML=hbPad("اكتبه تاني للتأكيد","");
+  if(hbStage==="chg")return v.innerHTML=hbPad("اكتب الرقم السري الجديد","");
+  v.innerHTML=hbMain()}
+async function hbKey(k){
+  if(k==="back"){hbPin=hbPin.slice(0,-1);return hbDraw()}
+  if(k==="forgot"){if(hbStage!=="enter")return;return hbForgot()}
+  if(hbStage==="enter"&&hbWait>Date.now())return;
+  if(hbPin.length>=4)return;hbPin+=k;hbDraw();if(hbPin.length<4)return;
+  const p=hbPin;await new Promise(r=>setTimeout(r,120));
+  if(hbStage==="enter"){const c=hbCfg();if(await hbHash(p,c.salt)===c.pin){hbOk=true;hbFails=0;hbStage=null;hbPin="";return hbDraw()}
+    hbFails++;hbPin="";if(hbFails>=5){hbWait=Date.now()+30000;hbFails=0}hbDraw();const sb=$("hbSub");if(sb)sb.textContent=hbWait>Date.now()?"غلط كذا مرة — استنى 30 ثانية":"الرقم غلط";$("hbView").querySelector(".hbDots").classList.add("shake");return}
+  if(hbStage==="new1"||hbStage==="chg"){hbNew=p;hbPin="";hbStage="new2";return hbDraw()}
+  if(hbStage==="new2"){if(p!==hbNew){hbPin="";hbStage=hbCfg()?"chg":"new1";hbDraw();const sb=$("hbSub");if(sb)sb.textContent="الرقمين مش زي بعض، جرّب تاني";return}
+    const salt=uid(),c=hbCfg();await put("nt",{...(c||{}),id:"cfg",k:"cfg",salt,pin:await hbHash(p,salt),at:Date.now()});hbOk=true;hbStage=null;hbPin="";hbNew=null;hbDraw();toast(c?"اتغيّر الرقم السري":"اتحفظ الرقم السري")}}
+function hbForgot(){const v=$("hbView");v.innerHTML=`<div class="hbLock"><button type="button" class="hbX" data-hb="close"><i class="ph ph-x"></i></button><div class="hbLk"><i class="ph-fill ph-warning"></i></div><h3>نسيت الرقم السري؟</h3>
+  <p class="hbSub" style="max-width:300px;line-height:1.7">مفيش طريقة نرجّعه. تقدر تمسح كل اللي في الصفحة دي وتبدأ برقم جديد. باقي التطبيق مش هيتلمس.</p>
+  <button type="button" class="hbBtn bad" data-hb="wipe1">امسح الصفحة دي وابدأ من جديد</button><button type="button" class="hbBtn ghost" data-hb="back">رجوع</button></div>`}
+async function hbWipe(){for(const x of [...S.nt])await del("nt",x.id);hbOk=false;hbStage="new1";hbPin="";hbDraw();toast("اتمسحت. اختار رقم جديد")}
+/* stats */
+const hbDay=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()};
+function hbWeekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
+function hbCount(list,from,to){return list.filter(x=>x.ts>=from&&x.ts<to).length}
+function hbDur(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);if(d>=1)return {big:d,unit:d===1?"يوم":d===2?"يومين":d<=10?"أيام":"يوم",rest:h?`و ${h} ساعة`:""};const m=Math.floor(ms%36e5/6e4);return {big:h,unit:"ساعة",rest:m?`و ${m} دقيقة`:""}}
+function hbStreaks(ev){const asc=[...ev].sort((a,b)=>a.ts-b.ts);let best=0;for(let i=1;i<asc.length;i++)best=Math.max(best,asc[i].ts-asc[i-1].ts);const cur=asc.length?Date.now()-asc[asc.length-1].ts:0;return{cur,best:Math.max(best,cur),last:asc.length?asc[asc.length-1].ts:null}}
+function hbCmp(a,b,lbl){const d=a-b,cls=d<0?"good":d>0?"bad":"same",ar=d<0?"ph-trend-down":d>0?"ph-trend-up":"ph-minus";
+  return `<div class="hbCmp ${cls}"><span>${lbl}</span><b class="num">${a}</b><small><i class="ph-bold ${ar}"></i> ${d===0?"زي اللي قبله":(d<0?"أقل بـ ":"أكتر بـ ")+Math.abs(d)} <em>(قبلها ${b})</em></small></div>`}
+function hbBars(rows){const m=Math.max(1,...rows.map(r=>Math.max(r.e,r.r)));
+  return `<div class="hbBars">${rows.map(r=>`<div class="hbB" title="${esc(r.l)}: ${r.e} مرة · قاومت ${r.r}"><div class="hbBc"><b class="e" style="height:${r.e/m*100}%"></b><b class="r" style="height:${r.r/m*100}%"></b></div><span>${esc(r.l)}</span></div>`).join("")}</div>`}
+function hbMain(){
+  const ev=hbEv(),rs=hbRs(),st=hbStreaks(ev),now=new Date();
+  const ws=hbWeekStart(now).getTime(),pws=ws-7*864e5,ms=new Date(now.getFullYear(),now.getMonth(),1).getTime(),pms=new Date(now.getFullYear(),now.getMonth()-1,1).getTime(),ys=new Date(now.getFullYear(),0,1).getTime(),pys=new Date(now.getFullYear()-1,0,1).getTime();
+  const lastYearSameDay=new Date(now);lastYearSameDay.setFullYear(now.getFullYear()-1);
+  const cW=hbCount(ev,ws,Infinity),pW=hbCount(ev,pws,ws),cM=hbCount(ev,ms,Infinity),pM=hbCount(ev,pms,ms),cY=hbCount(ev,ys,Infinity),pY=hbCount(ev,pys,lastYearSameDay.getTime());
+  const D=hbDur(st.cur),bestD=Math.floor(st.best/864e5),curD=st.cur/864e5,next=HB_MS.find(x=>x>curD)||Math.ceil(curD/365+1)*365,prev=[0,...HB_MS].filter(x=>x<=curD).pop()||0,pr=Math.min(1,(curD-prev)/(next-prev));
+  const rM=hbCount(rs,ms,Infinity),win=cM+rM?Math.round(rM/(cM+rM)*100):null;
+  const wk=[];for(let i=11;i>=0;i--){const a=ws-i*7*864e5,b=a+7*864e5;wk.push({l:new Date(a).toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"numeric"}),e:hbCount(ev,a,b),r:hbCount(rs,a,b)})}
+  const mo=[];for(let i=11;i>=0;i--){const a=new Date(now.getFullYear(),now.getMonth()-i,1).getTime(),b=new Date(now.getFullYear(),now.getMonth()-i+1,1).getTime();mo.push({l:MONTHS[new Date(a).getMonth()].slice(0,3),e:hbCount(ev,a,b),r:hbCount(rs,a,b)})}
+  const avg12=(wk.reduce((q,x)=>q+x.e,0)/12);
+  const ring=`<svg viewBox="0 0 120 120" class="hbRing"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="p" stroke-dasharray="${(pr*326.7).toFixed(1)} 326.7"/></svg>`;
+  const hero=ev.length?`<div class="hbHero">${ring}<div class="hbHin"><span>بقالك</span><b class="num">${D.big}</b><span>${D.unit} ${D.rest}</span></div></div>
+     <div class="hbNext">الهدف الجاي: <b>${next} ${next===1?"يوم":"يوم"}</b> · أطول فترة وصلتلها: <b class="num">${bestD}</b> يوم</div>`
+   :`<div class="hbHero empty"><div class="hbHin"><i class="ph-fill ph-plant" style="font-size:40px;color:#2ee6c5"></i><span style="margin-top:6px">ابدأ من النهارده</span></div></div><div class="hbNext">لما تسجّل أول مرة هيبدأ العدّاد من عندها.</div>`;
+  let body="";
+  if(hbTab==="home"){
+    body=`${hero}
+    <div class="hbActs"><button type="button" class="hbAct e" data-hb="add-e"><i class="ph-fill ph-x-circle"></i><b>سجّل مرة</b></button><button type="button" class="hbAct r" data-hb="add-r"><i class="ph-fill ph-shield-check"></i><b>قاومت 💪</b></button></div>
+    <div class="hbGrid">${hbCmp(cW,pW,"الأسبوع ده")}${hbCmp(cM,pM,"الشهر ده")}${hbCmp(cY,pY,"السنة دي")}
+      <div class="hbCmp info"><span>متوسط الأسبوع</span><b class="num">${avg12.toFixed(1)}</b><small>آخر 12 أسبوع</small></div>
+      <div class="hbCmp good"><span>قاومت الشهر ده</span><b class="num">${rM}</b><small>${win==null?"—":"انتصرت في "+win+"% من المرات"}</small></div>
+      <div class="hbCmp info"><span>كل المرات</span><b class="num">${ev.length}</b><small>متسجلة من الأول</small></div></div>
+    ${hbTip(ev,rs)}
+    <div class="hbCard"><h4>المراحل</h4><div class="hbMs">${HB_MS.map(x=>`<span class="${curD>=x?"on":""}">${curD>=x?'<i class="ph-fill ph-check-circle"></i>':""}${x} ${x===1?"يوم":"يوم"}</span>`).join("")}</div></div>`}
+  else if(hbTab==="stats"){
+    body=`<div class="hbCard"><h4>آخر 12 أسبوع</h4>${hbBars(wk)}<div class="hbLeg"><span><i class="e"></i> مرات</span><span><i class="r"></i> قاومت</span></div></div>
+    <div class="hbCard"><h4>آخر 12 شهر</h4>${hbBars(mo)}</div>
+    <div class="hbCard"><h4>التقويم</h4>${hbCal(ev,rs)}</div>
+    ${hbPatterns(ev,rs)}`}
+  else if(hbTab==="log"){
+    const L=[...ev,...rs].sort((a,b)=>b.ts-a.ts).slice(0,60);
+    body=`<div class="hbCard"><h4>السجل</h4>${L.length?L.map(x=>`<div class="hbRow ${x.k}"><i class="ph-fill ${x.k==="e"?"ph-x-circle":"ph-shield-check"}"></i><div><b>${x.k==="e"?"مرة":"قاومت"}</b><small>${esc(new Date(x.ts).toLocaleString("ar-EG-u-nu-latn",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))}${x.why&&x.why.length?" · "+esc(x.why.join("، ")):""}${x.feel?" · "+esc(x.feel):""}</small>${x.note?`<small class="hbNote">${esc(x.note)}</small>`:""}</div><button type="button" class="hbDel" data-hbdel="${esc(x.id)}" aria-label="امسح"><i class="ph ph-trash"></i></button></div>`).join(""):`<p class="hbSub">مفيش حاجة متسجلة لسه.</p>`}</div>`}
+  else if(hbTab==="info"){
+    body=`<div class="hbCard hbInfo"><h4>هل هي مضرة؟</h4>
+     <p>العادة نفسها <b>مش بتعمل ضرر جسدي</b> بالطريقة اللي بيتقال عليها: مش بتضعف النظر، ولا بتوقع الشعر، ولا بتأثر على الخلفة، ولا بتعمل ضعف عام. دي معلومات غلط.</p>
+     <p>المشكلة بتبقى لما تتحول لحاجة <b>مش قادر تتحكم فيها</b>:</p>
+     <ul><li>بتاكل من وقت نومك أو تركيزك أو شغلك.</li><li>بتسيبك بإحساس ذنب أو ضيق بعدها.</li><li>بتبقى طريقتك الوحيدة للهروب من الزهق أو الضغط.</li><li>لو مرتبطة بفرجة على مواد إباحية: بتحتاج حاجة أقوى كل مرة، وده بيأثر بعدين على العلاقة الحقيقية.</li></ul>
+     <h4 style="margin-top:14px">إزاي تتعافى</h4>
+     <ul><li>اعرف وقتك الخطر من «إحصائيات» وغيّر روتينك فيه.</li><li>الموبايل بره أوضة النوم بالليل، أو قفّل السوشيال بعد الساعة 12.</li><li>لما الرغبة تيجي: قوم من مكانك، اتمشى، خد شاور، كلّم حد — الرغبة بتعدي في 10 لـ 20 دقيقة.</li><li>سجّل «قاومت» كل مرة — دي اللي بتبني الثقة.</li><li>لو رجعت مرة: ماتجلدش نفسك. سجّلها وكمّل، المهم الاتجاه العام ينزل.</li></ul>
+     <p class="hbWarn"><i class="ph-fill ph-heart"></i> لو حاولت كتير ومش قادر، أو حاسس إنها بتأثر على حياتك جامد، الكلام مع دكتور نفسي أو معالج حاجة عادية ومفيدة جدًا.</p></div>
+    <div class="hbCard"><h4>الإعدادات</h4><button type="button" class="hbBtn ghost" data-hb="chg"><i class="ph ph-key"></i> غيّر الرقم السري</button><button type="button" class="hbBtn ghost" data-hb="lock"><i class="ph ph-lock-simple"></i> اقفل دلوقتي</button>
+     <p class="hbSub" style="margin-top:8px;line-height:1.7">الصفحة دي بتتفتح بالضغط المطوّل على «مصروفي» فوق. مش بتظهر في الصفحة الرئيسية ولا التقارير ولا الإكسل.</p></div>`}
+  return `<div class="hbTop"><button type="button" class="hbX" data-hb="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3>رحلتي</h3><button type="button" class="hbX" data-hb="lock" aria-label="اقفل"><i class="ph ph-lock-simple"></i></button></div>
+   <div class="hbTabs">${[["home","الرئيسية"],["stats","إحصائيات"],["log","السجل"],["info","معلومات"]].map(([k,l])=>`<button type="button" class="${hbTab===k?"on":""}" data-hbt="${k}">${l}</button>`).join("")}</div>
+   <div class="hbBody">${body}</div>`}
+function hbTip(ev,rs){const L=ev.filter(x=>x.ts>Date.now()-60*864e5);if(L.length<2)return `<div class="hbTipC"><i class="ph-fill ph-lightbulb"></i><span>كل ما تسجّل السبب والوقت، هتظهرلك هنا نصيحة على مقاسك.</span></div>`;
+  const wc={};L.forEach(x=>(x.why||[]).forEach(w=>wc[w]=(wc[w]||0)+1));const top=Object.entries(wc).sort((a,b)=>b[1]-a[1])[0];
+  const night=L.filter(x=>{const h=new Date(x.ts).getHours();return h>=23||h<4}).length;
+  const T={"زهق":"أغلب المرات من الزهق. جهّز لنفسك حاجة تعملها أول ما تزهق: مشي، رياضة، مكالمة.","وحدة":"أغلب المرات وإنت لوحدك. حاول تقعد في مكان فيه ناس أو تكلّم حد لما تحس بكده.","سهر":"السهر هو أكبر سبب. نام بدري ولو ساعة، هتفرق جدًا.","موبايل بالليل":"الموبايل بالليل هو أكبر سبب. سيبه بره الأوضة قبل النوم.","ضغط وتوتر":"الضغط هو أكبر سبب. جرّب تنفس عميق 5 دقايق أو مشي لما تتوتر.","فراغ":"الفراغ هو أكبر سبب. املا الوقت ده بحاجة ثابتة كل يوم.","سوشيال ميديا":"السوشيال هي أكبر سبب. قفّل التطبيقات دي بعد وقت معين أو امسحها من الموبايل فترة."};
+  const t=night>=L.length/2?"أكتر من نص المرات بين 11 بالليل و4 الفجر — ده وقتك الخطر، خلّي فيه روتين نوم ثابت.":top&&T[top[0]]?T[top[0]]:"استمر في التسجيل، الصورة هتوضح أكتر.";
+  return `<div class="hbTipC"><i class="ph-fill ph-lightbulb"></i><span>${esc(t)}</span></div>`}
+function hbPatterns(ev,rs){if(!ev.length)return "";
+  const H=[["بعد نص الليل (12–4)",0,4],["الفجر والصبح (4–12)",4,12],["الضهر (12–5)",12,17],["المغرب (5–9)",17,21],["بالليل (9–12)",21,24]];
+  const hc=H.map(([l,a,b])=>[l,ev.filter(x=>{const h=new Date(x.ts).getHours();return h>=a&&h<b}).length]);const hm=Math.max(1,...hc.map(x=>x[1]));
+  const DN=["الحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"],dc=DN.map((l,i)=>[l,ev.filter(x=>new Date(x.ts).getDay()===i).length]),dm=Math.max(1,...dc.map(x=>x[1]));
+  const wc={};ev.forEach(x=>(x.why||[]).forEach(w=>wc[w]=(wc[w]||0)+1));const W=Object.entries(wc).sort((a,b)=>b[1]-a[1]);
+  const line=(l,n,m)=>`<div class="hbPl"><span>${esc(l)}</span><div><b style="width:${n/m*100}%"></b></div><em class="num">${n}</em></div>`;
+  return `<div class="hbCard"><h4>أكتر وقت بتحصل فيه</h4>${hc.map(([l,n])=>line(l,n,hm)).join("")}</div>
+   <div class="hbCard"><h4>أيام الأسبوع</h4>${dc.map(([l,n])=>line(l,n,dm)).join("")}</div>
+   ${W.length?`<div class="hbCard"><h4>أكتر الأسباب</h4>${W.map(([l,n])=>line(l,n,W[0][1])).join("")}</div>`:""}`}
+function hbCal(ev,rs){const y=hbCalM.getFullYear(),m=hbCalM.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),off=(first.getDay()+1)%7,today=hbDay(Date.now()),firstEv=ev.length?Math.min(...ev.map(x=>x.ts)):Date.now();
+  const cell=d=>{const t=new Date(y,m,d).getTime(),e=hbCount(ev,t,t+864e5),r=hbCount(rs,t,t+864e5),fut=t>today,cls=fut?"fut":e?"e":t<hbDay(firstEv)?"na":"ok";return `<div class="hbD ${cls}${t===today?" today":""}"><span>${d}</span>${e>1?`<em>${e}</em>`:""}${r?'<i class="rdot"></i>':""}</div>`};
+  return `<div class="hbCalH"><button type="button" data-hbm="1" aria-label="الشهر اللي قبله"><i class="ph ph-caret-right"></i></button><b>${MONTHS[m]} ${y}</b><button type="button" data-hbm="-1" aria-label="الشهر اللي بعده"><i class="ph ph-caret-left"></i></button></div>
+   <div class="hbCal">${["س","ح","ن","ث","ر","خ","ج"].map(x=>`<div class="hbDw">${x}</div>`).join("")}${"<div></div>".repeat(off)}${Array.from({length:days},(_,i)=>cell(i+1)).join("")}</div>
+   <div class="hbLeg"><span><i class="ok"></i> يوم نضيف</span><span><i class="e"></i> حصلت</span><span><i class="rd"></i> قاومت</span></div>`}
+function hbAddForm(k){const v=$("hbView"),now=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  v.innerHTML=`<div class="hbTop"><button type="button" class="hbX" data-hb="back" aria-label="رجوع"><i class="ph ph-arrow-right"></i></button><h3>${k==="e"?"سجّل مرة":"قاومت 💪"}</h3><span style="width:40px"></span></div>
+   <div class="hbBody"><div class="hbCard"><label class="hbL">إمتى؟<input type="datetime-local" id="hbT" class="fld" value="${now}" max="${now}"></label>
+   <div class="hbL">إيه السبب؟ <small>(اختياري — اختار أكتر من واحد لو عايز)</small></div><div class="hbChips" id="hbWhy">${HB_WHY.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+   <div class="hbL">كنت حاسس بإيه؟ <small>(اختياري)</small></div><div class="hbChips one" id="hbFeel">${HB_FEEL.map(w=>`<button type="button" data-f="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+   <label class="hbL">ملحوظة <small>(اختياري)</small><input id="hbN" class="fld" maxlength="120" placeholder="أي حاجة عايز تفتكرها"></label>
+   <button type="button" class="hbBtn ${k==="e"?"bad":"good"}" data-hbsave="${k}">💾 حفظ</button></div></div>`}
+async function hbSave(k){const tv=$("hbT").value,ts=tv?new Date(tv).getTime():Date.now();if(!(ts>0)||ts>Date.now()+6e4)return toast("الوقت ده مش صح");
+  const why=[...$("hbWhy").querySelectorAll(".on")].map(b=>b.dataset.w),fe=$("hbFeel").querySelector(".on"),note=$("hbN").value.trim().slice(0,120);
+  const o={id:uid(),k,ts};if(why.length)o.why=why;if(fe)o.feel=fe.dataset.f;if(note)o.note=note;
+  await put("nt",o);hbTab="home";hbDraw();toast(k==="e"?"اتسجّلت. ماتجلدش نفسك — كمّل":"عاش! 💪 اتسجّلت");if(k==="r")snd("in")}
+async function hbClick(e){const t=e.target;let b;
+  if(b=t.closest("[data-hk]"))return hbKey(b.dataset.hk);
+  if(b=t.closest("[data-hbt]")){hbTab=b.dataset.hbt;return hbDraw()}
+  if(b=t.closest("[data-hbm]")){hbCalM=new Date(hbCalM.getFullYear(),hbCalM.getMonth()-(+b.dataset.hbm),1);return hbDraw()}
+  if(b=t.closest("#hbWhy [data-w]")){b.classList.toggle("on");return}
+  if(b=t.closest("#hbFeel [data-f]")){const on=b.classList.contains("on");$("hbFeel").querySelectorAll(".on").forEach(x=>x.classList.remove("on"));if(!on)b.classList.add("on");return}
+  if(b=t.closest("[data-hbsave]"))return hbSave(b.dataset.hbsave);
+  if(b=t.closest("[data-hbdel]")){const x=S.nt.find(y=>y.id===b.dataset.hbdel);if(!x)return;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.classList.add("sure");b.innerHTML="متأكد؟";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.classList.remove("sure");b.innerHTML='<i class="ph ph-trash"></i>'}},3000);return}
+    await del("nt",x.id);toast("اتمسحت");return hbDraw()}
+  if(!(b=t.closest("[data-hb]")))return;const a=b.dataset.hb;
+  if(a==="close")return hbClose();
+  if(a==="lock"){hbOk=false;return hbClose()}
+  if(a==="add-e"||a==="add-r")return hbAddForm(a==="add-e"?"e":"r");
+  if(a==="back"){if(!hbCfg()){hbStage="new1"}else if(!hbOk){hbStage="enter"}hbPin="";return hbDraw()}
+  if(a==="chg"){hbStage="chg";hbPin="";return hbDraw()}
+  if(a==="wipe1"){b.dataset.hb="wipe2";b.textContent="متأكد؟ دوس تاني للمسح";return}
+  if(a==="wipe2")return hbWipe()}
+function hbChange(){}
+addEventListener("keydown",e=>{if(!document.body.classList.contains("hbOn"))return;if(e.key==="Escape")hbClose();else if(hbStage&&/^[0-9]$/.test(e.key))hbKey(e.key);else if(hbStage&&e.key==="Backspace")hbKey("back")});
 /* ---------- what's new ---------- */
 const APPV="2026.12.12c",NEWS=["المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
@@ -1233,14 +1478,14 @@ async function sbFlush(){if(sbBusy||!sbUser)return;sbBusy=true;const u=sbUser.id
   finally{sbBusy=false}}
 async function sbPull(){if(qGet().length)await sbFlush();if(qGet().length)return;
   const all=[];for(let off=0;;off+=1000){const p=await SBA.rest(`items?select=col,id,data&user_id=${eq(sbUser.id)}&order=col.asc,id.asc&limit=1000&offset=${off}`);all.push(...p);if(p.length<1000)break}
-  const N={txs:[],assets:[],bills:[],goals:[],debts:[]};let prof={};
+  const N={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[]};let prof={};
   all.forEach(r=>{if(r.col==="profile")prof=r.data||{};else if(N[r.col])N[r.col].push(r.data)});
   return{N,prof,count:all.length}}
 let sbHooked=false;
 async function sbReady(u){sbUser=u;mode="sb";document.getElementById("auth")?.remove();
   window.LKU="masrouf-u-"+u.id;loadLocal();document.body.classList.remove("loading");fillSelects();render();setSync("cloud","بيتزامن…");
   try{const r=await sbPull();
-    if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
+    if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
      else{S={...r.N,...norm(r.prof)};saveLocal();fillSelects();render()}}
     setSync("cloud-check","محفوظ في حسابك")}catch(e){setSync("cloud-slash","مفيش نت، شغال من آخر نسخة");authLost(e)}
   if(sbHooked)return;sbHooked=true;
@@ -1756,7 +2001,7 @@ async function payBill(id){const b=S.bills.find(x=>x.id===id);if(!b||mode==="loa
   celebrate("out");lastNew=t.id;setTimeout(()=>{lastNew=null},1500);await put("bills",{...b,lastPaid:inf.key});await put("txs",t);
   const k=catOf("out",b.cat);okCard({title:"تم دفع الفاتورة",icon:k[1],color:k[2],cat:b.name,amount:+b.amount,secLbl:"تراجع",sec:async()=>{await del("txs",t.id);await put("bills",b);toast("اتلغى الدفع")}})}
 const GICONS=["piggy-bank","car-profile","airplane-tilt","house-line","device-mobile","laptop","heart","graduation-cap","first-aid-kit","gift","ring","baby"];
-const BCOLS=["txs","assets","bills","goals","debts"];
+const BCOLS=["txs","assets","bills","goals","debts","nt"];
 function bakJSON(){const o={app:"masrouf",v:1,at:new Date().toISOString()};BCOLS.forEach(c=>o[c]=S[c]);["starts","budgets","roll","cats","cycle","accNames"].forEach(k=>o[k]=S[k]);return JSON.stringify(o)}
 function openRestore(){let txt="",sure=0;
   openG("استرجع نسخة احتياطية",`<div class="gf"><div class="hint"><i class="ph ph-warning"></i><span>الاسترجاع هيبدّل كل البيانات اللي في التطبيق دلوقتي بالبيانات اللي في النسخة.</span></div>
@@ -1895,7 +2140,7 @@ function openSettings(){
   $("sAddCat").onclick=()=>openCat("out",false);
   if($("sOut"))$("sOut").onclick=async()=>{hide();try{await sbFlush()}catch(e){}await SBA.signOut();location.reload()};
   let rs=0;$("sReset").onclick=async()=>{if(mode==="loading")return;if(!rs){rs=1;$("sReset").innerHTML='<i class="ph ph-warning"></i> متأكد؟ دوس تاني عشان تمسح كل حاجة';setTimeout(()=>{rs=0;const b=$("sReset");if(b)b.innerHTML='<i class="ph ph-broom"></i> امسح كل البيانات وابدأ من جديد'},4000);return}
-    hide();toast("بيتم المسح…");const cols=["txs","assets","bills","goals","debts"];
+    hide();toast("بيتم المسح…");const cols=["txs","assets","bills","goals","debts","nt"];
     if(mode==="db"){for(const c of cols){for(const x of [...S[c]]){try{await base.collection(c).doc(x.id).delete()}catch(e){}}}try{await base.set({starts:{cash:0,bank:0,wallet:0},budgets:{},roll:false,cats:S.cats,cycle:S.cycle,accNames:S.accNames})}catch(e){}}
     else{cols.forEach(c=>S[c]=[]);S.starts={cash:0,bank:0,wallet:0};S.budgets={};S.roll=false;saveLocal();render();if(mode==="sb")sbQ({all:1})}
     toast("اتمسح كل حاجة. ابدأ بأرقامك الحقيقية")};
