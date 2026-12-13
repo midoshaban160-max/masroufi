@@ -73,6 +73,7 @@ body.hide .priv{filter:blur(9px);transition:filter .2s}
 <header class="top" id="top"><div class="wrap row">
   <div class="brandT" id="brandT"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><h1 id="pgT">مصروفي</h1><div class="sub" id="pgS"></div></div></div>
   <div class="tools"><span class="sync" id="sync" title="جاري التحميل"><i class="ph ph-cloud"></i></span>
+    <button class="ib rp" id="prB" aria-label="الصلاة" title="الصلاة"><i class="ph ph-mosque"></i></button>
     <button class="ib rp" id="fbB" aria-label="الكورة" title="الكورة"><i class="ph ph-soccer-ball"></i></button>
     <button class="ib rp" id="eyeB" aria-label="إخفاء المبالغ" title="إخفاء المبالغ"><i class="ph ph-eye"></i></button>
     <button class="ib rp" id="setB" aria-label="الإعدادات" title="الإعدادات"><i class="ph ph-gear-six"></i></button></div>
@@ -1328,6 +1329,67 @@ body.hbOn{overflow:hidden}
 .hbInfo details summary{cursor:pointer;list-style:none;padding:2px 0}.hbInfo ol{padding-inline-start:20px;line-height:1.9;font-size:13.5px}
 @media (prefers-reduced-motion:reduce){.hbBc2{animation:none!important}}
 </style>
+<style>
+@media (max-width:420px){.top .tools{gap:5px}.top .tools .sync,.top .tools .ib{width:38px;height:38px;font-size:19px}.top .sub{white-space:nowrap}}
+@media (max-width:340px){.top .tools{gap:3px}.top .tools .sync,.top .tools .ib{width:34px;height:34px;font-size:17px}.top h1{font-size:20px}}
+</style>
+<style>
+#prView{position:fixed;inset:0;z-index:290;background:radial-gradient(80vw 55vh at 85% -5%,rgba(245,200,107,.16),transparent 70%),radial-gradient(70vw 50vh at 0% 100%,rgba(46,230,197,.08),transparent 70%),#06071a;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 24px);color:#fff}
+#prView .hbTop h3{display:flex;align-items:center;gap:8px}#prView .hbTop h3 i{color:#f5c86b}
+.prGhost{visibility:hidden}
+.prTabs button{position:relative}.prBadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff5d73;color:#fff;font-size:11px;margin-inline-start:3px}
+.prHero{text-align:center;background:linear-gradient(160deg,#2a2660,#1a1c4d 60%,#14334a);border-color:rgba(245,200,107,.28)}
+.prHijri{font-size:21px;font-weight:800;color:#f5c86b}
+.prGreg{font-size:13px;opacity:.75;margin-top:3px}
+.prNext{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07)}
+.prNext span{font-size:14px;font-weight:700}.prNext b{font-size:15px;color:#2ee6c5}
+.prNav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prNav b{font-size:15px;text-align:center;flex:1}.prNav .hbX:disabled{opacity:.25}
+.prCnt{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:9px;background:rgba(46,230,197,.15);color:#2ee6c5;font-size:12px}
+.prList{display:grid;gap:8px}
+.prRow{border-radius:16px;background:linear-gradient(180deg,#1f2258,#181a49);border:1px solid rgba(160,170,255,.17);overflow:hidden;transition:border-color .2s,background .2s}
+.prRowH{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.prRowH:active{transform:scale(.985)}.prRowH:disabled{cursor:default}
+.prIc{font-size:24px;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(245,200,107,.12);color:#f5c86b;flex:none}
+.prNm{display:flex;flex-direction:column;flex:1;min-width:0}.prNm b{font-size:16px}.prNm small{font-size:13px;opacity:.7}
+.prSt{font-size:13px;font-weight:700;text-align:end;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.prSt small{font-weight:500;opacity:.7;font-size:11px}
+.prRow.s-ok{border-color:rgba(46,230,197,.45)}.prRow.s-ok .prSt{color:#2ee6c5}.prRow.s-ok .prIc{background:rgba(46,230,197,.14);color:#2ee6c5}
+.prRow.s-q{border-color:rgba(245,200,107,.45)}.prRow.s-q .prSt{color:#f5c86b}
+.prRow.s-miss{border-color:rgba(255,93,115,.45)}.prRow.s-miss .prSt{color:#ff8597}.prRow.s-miss .prIc{background:rgba(255,93,115,.13);color:#ff8597}
+.prRow.s-now{border-color:#f5c86b;box-shadow:0 0 0 1px rgba(245,200,107,.35),0 8px 26px -12px rgba(245,200,107,.6)}.prRow.s-now .prSt{color:#f5c86b}
+.prRow.s-soon .prSt,.prRow.s-off .prSt{opacity:.5;font-weight:500}.prRow.s-off{opacity:.6}
+.prAct{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;animation:prIn .2s ease}
+@keyframes prIn{from{opacity:0;transform:translateY(-4px)}}
+.prB{flex:1 1 calc(50% - 4px);min-height:42px;border-radius:12px;border:1px solid rgba(160,170,255,.25);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:6px 10px;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+.prB:active{transform:scale(.96)}.prB.good{background:linear-gradient(180deg,#22c8ad,#18a890);border-color:transparent;color:#03261f}.prB.bad{color:#ff8597}.prB:disabled{opacity:.35}
+.prHint{padding:0 14px 12px;margin:0}
+.prSun{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12.5px;opacity:.6;padding:2px 0}.prSun .num{font-weight:700}
+.prMini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px;text-align:center}.prMini span{display:flex;flex-direction:column;gap:2px;padding:8px 2px;border-radius:12px;background:rgba(255,255,255,.06)}.prMini small{font-size:11.5px;opacity:.75}.prMini b{font-size:13px}
+.prQTot{text-align:center;display:flex;flex-direction:column;gap:2px}.prQTot>b{font-size:40px;color:#f5c86b;line-height:1.1}.prQTot span{font-size:15px;font-weight:700}.prQTot small{opacity:.7}
+.prQDay{padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}.prQDay:first-of-type{border-top:0}.prQDay>small{opacity:.75;font-size:12.5px}
+.prQKs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.prQ{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,93,115,.35);background:rgba(255,93,115,.08);color:#fff;font:inherit;font-weight:700;font-size:13.5px;transition:transform .12s}
+.prQ:active{transform:scale(.95)}.prQ i{font-style:normal;font-size:12px;color:#2ee6c5}
+.prOldC summary{list-style:none;cursor:pointer}.prOldC summary::-webkit-details-marker{display:none}.prOldC summary h4{margin:0}.prOldC summary h4::after{content:" ▾";opacity:.6}
+.prOld{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;margin-top:8px}.prOld .fld{min-height:42px;text-align:center;padding:6px}.prOld .prB{flex:none;min-width:104px}
+.prSeg{grid-template-columns:1fr 1fr!important}
+.prBig{display:flex;align-items:center;gap:16px}
+.prRing{--p:0;flex:none;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(closest-side,#1c1e50 78%,transparent 80% 100%),conic-gradient(#2ee6c5 calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.prRing b{font-size:24px}.prRing small{font-size:11px;opacity:.7}
+.prBigT{flex:1;display:grid;gap:6px;min-width:0}.prBigT>div{display:flex;justify-content:space-between;gap:6px;font-size:13px}.prBigT span{opacity:.75}
+.prDl{justify-content:flex-start!important;font-size:12px!important}.prDl.up{color:#2ee6c5}.prDl.down{color:#ff8597}
+.prStk{display:grid;grid-template-columns:1fr 1fr;text-align:center}.prStk>div{display:flex;flex-direction:column}.prStk b{font-size:30px;color:#f5c86b}.prStk span{font-size:12.5px;opacity:.75}.prStk>div+div{border-inline-start:1px solid rgba(255,255,255,.1)}
+.prCal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.prCal>b{font-size:11px;opacity:.55;padding-bottom:2px}
+.prCal button{aspect-ratio:1;border-radius:10px;border:0;background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:13px;font-weight:700;transition:transform .12s}
+.prCal button:active{transform:scale(.9)}.prCal button:disabled{opacity:.3}
+.prCal .g{background:rgba(46,230,197,.75);color:#03261f}.prCal .y{background:rgba(245,200,107,.8);color:#2b1d00}.prCal .r{background:rgba(255,93,115,.75)}.prCal .p{background:rgba(255,255,255,.14)}.prCal .t{outline:2px solid #fff;outline-offset:1px}
+.prLeg{display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:11.5px;opacity:.8}.prLeg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}.prLeg .g::before{background:#2ee6c5}.prLeg .y::before{background:#f5c86b}.prLeg .r::before{background:#ff5d73}
+.prBars{display:grid;gap:8px;margin-top:8px}.prBar{display:grid;grid-template-columns:56px 1fr 26px;gap:8px;align-items:center;font-size:13px}.prBar i{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.prBar em{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff5d73,#f5c86b);transition:width .4s}.prBar b{text-align:end}
+.prWk{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:90px;align-items:end;margin-top:10px;direction:ltr}.prWk>div{height:100%;display:flex;align-items:flex-end;border-radius:6px;background:rgba(255,255,255,.04)}.prWk i{display:block;width:100%;border-radius:6px;background:rgba(255,255,255,.2)}.prWk .g{background:#2ee6c5}.prWk .y{background:#f5c86b}.prWk .r{background:#ff5d73}
+.prWkL{display:flex;justify-content:space-between;font-size:11px;opacity:.6;margin-top:4px}
+.prOpt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px}.prOpt .fld{max-width:170px;min-height:42px}.prOpt input[type=checkbox]{width:22px;height:22px;accent-color:#2ee6c5;flex:none}
+.prSeg2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.prSeg2 button{min-height:42px;border-radius:12px;border:1px solid rgba(160,170,255,.25);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:700;font-size:13px}.prSeg2 .on{background:#f5c86b;color:#2b1d00;border-color:transparent}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1359,7 +1421,7 @@ const tint=c=>`--ic:${c};background:linear-gradient(145deg,${c},color-mix(in srg
 const ico=(icon,col,fill=1)=>`<span class="ico" style="${tint(col)}"><i class="${fill?"ph-fill":"ph"} ph-${esc(icon)}"></i></span>`;
 
 /* ---------- state ---------- */
-let S={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],fav:[],budgets:{},roll:false,cats:{out:[],in:[]},cycle:1,accNames:{},starts:{cash:0,bank:0,wallet:0}},mode="loading",base=null,lastNew=null;
+let S={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],fav:[],pr:[],budgets:{},roll:false,cats:{out:[],in:[]},cycle:1,accNames:{},starts:{cash:0,bank:0,wallet:0}},mode="loading",base=null,lastNew=null;
 const outCats=()=>{const o=BOUT.filter(c=>c[0]!=="أخرى");return [...o,...(S.cats.out||[]),BOUT[BOUT.length-1]]};
 const inCats=()=>{const o=BIN.filter(c=>c[0]!=="أخرى");return [...o,...(S.cats.in||[]),BIN[BIN.length-1]]};
 const catOf=(t,c)=>(t==="in"?inCats():outCats()).find(x=>x[0]===c)||[c||"أخرى","dots-three-outline",C.gray];
@@ -1369,7 +1431,7 @@ const accOf=k=>accs().find(a=>a[0]===k)||accs()[0];
 /* ---------- storage ---------- */
 const LK="masrouf-v1";
 function norm(v){return{budgets:v.budgets||{},roll:!!v.roll,cats:{out:(v.cats&&v.cats.out)||[],in:(v.cats&&v.cats.in)||[]},cycle:Math.min(28,Math.max(1,+v.cycle||1)),accNames:v.accNames||{},starts:v.starts?{cash:+v.starts.cash||0,bank:+v.starts.bank||0,wallet:+v.starts.wallet||0}:{cash:+v.start||0,bank:0,wallet:0}}}
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(window.LKU||LK)||"null");if(j)S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],...norm(j)}}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(window.LKU||LK)||"null");if(j)S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],pr:j.pr||[],...norm(j)}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(window.LKU||LK,JSON.stringify(S))}catch(e){}}
 async function put(col,obj){
   if(mode==="sb"){const a=S[col],i=a.findIndex(x=>x.id===obj.id);i<0?a.push(obj):a[i]=obj;saveLocal();render();return sbQ({col,id:obj.id,data:obj})}
@@ -1398,11 +1460,11 @@ const timer=setTimeout(()=>goLocal("محفوظ على الجهاز ده بس"),1
     const id=u&&await u.id();
     if(!d||!id){clearTimeout(timer);return goLocal("محفوظ على الجهاز ده بس")}
     base=d.doc("data/users/"+id+"/profile");
-    let got=0;const ready=()=>{if(++got>=8&&mode==="loading"){clearTimeout(timer);mode="db";setSync("cloud-check","محفوظ في حسابك");document.body.classList.remove("loading");fillSelects();render()}};
+    let got=0;const ready=()=>{if(++got>=9&&mode==="loading"){clearTimeout(timer);mode="db";setSync("cloud-check","محفوظ في حسابك");document.body.classList.remove("loading");fillSelects();render()}};
     const fail=()=>{if(mode==="local")return;clearTimeout(timer);mode="loading";goLocal("مش قادر يوصل للحفظ، شغال على الجهاز ده")};
-    const f=[0,0,0,0,0,0,0,0],go=i=>{f[i]++?(fillSelects(),render()):ready()};
+    const f=[0,0,0,0,0,0,0,0,0],go=i=>{f[i]++?(fillSelects(),render()):ready()};
     base.onSnapshot(s=>{Object.assign(S,norm(s.exists?s.data():{}));go(0)},fail);
-    ["txs","assets","bills","goals","debts","nt","fav"].forEach((c,i)=>base.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>x.data());go(i+1)},fail));
+    ["txs","assets","bills","goals","debts","nt","fav","pr"].forEach((c,i)=>base.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>x.data());go(i+1)},fail));
   }catch(e){clearTimeout(timer);goLocal("محفوظ على الجهاز ده بس")}
 })();
 
@@ -1684,20 +1746,20 @@ const fbTime=t=>new Date(t).toLocaleTimeString("ar-EG-u-nu-latn",{hour:"numeric"
 const fbDate=t=>new Date(t).toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
 function fbLeft(t){const m=Math.round((t-Date.now())/6e4);if(m<=0)return "";if(m<60)return `بعد ${m} دقيقة`;const h=Math.floor(m/60);if(h<24)return `بعد ${h} ساعة${m%60?" و "+m%60+" دقيقة":""}`;const d=Math.floor(h/24);return `بعد ${d===1?"يوم":d===2?"يومين":d+" أيام"}`}
 async function fbDayMatches(off){const base=new Date();base.setHours(12,0,0,0);base.setDate(base.getDate()+off);const prev=new Date(base);prev.setDate(prev.getDate()-1);const want=fbYmd(base);
-  const ttl=off===0?90e3:off<0?6e5:18e5;const out=[];
+  const ttl=off===0?90e3:off<0?6e5:18e5;const out=[],btP=fbYk(base).catch(()=>[]);
   await Promise.all(FB_LEAGUES.map(async([slug,ar],li)=>{for(const d of [prev,base]){try{const j=await fbGet(FB_ESPN+slug+"/scoreboard?dates="+fbYmd(d),"e:"+slug+":"+fbYmd(d),ttl);
       (j.events||[]).forEach(e=>{const t=Date.parse(e.date);if(fbYmd(new Date(t))!==want)return;const c=(e.competitions||[])[0]||{},cp=c.competitors||[],h=cp.find(x=>x.homeAway==="home")||cp[0]||{},a=cp.find(x=>x.homeAway==="away")||cp[1]||{},st=(e.status||{}).type||{};
         out.push({id:e.id,src:"espn",slug,t,li,league:ar,h:{n:(h.team||{}).displayName,l:(h.team||{}).logo,s:h.score},a:{n:(a.team||{}).displayName,l:(a.team||{}).logo,s:a.score},state:st.state,done:st.completed,clock:(e.status||{}).displayClock,detail:st.shortDetail})})}catch(er){}}}));
   try{const tz=Math.round(-new Date().getTimezoneOffset()/60),j=await fbSrv("a=day&d="+want+"&tz="+tz,"eg:"+want,ttl);
     (j.ev||[]).forEach(e=>{const lg=fbLg(e.lg,e.cn);out.push({id:"ls"+e.id,lsid:e.id,src:"ls",t:e.t,li:-1-(lg==="الدوري المصري"?1:0),league:lg,h:{n:e.h.n,l:e.h.i,s:e.hs},a:{n:e.a.n,l:e.a.i,s:e.as},state:e.state==="off"?"pre":e.state,done:e.state==="post",clock:e.state==="in"?(/^\d/.test(e.st)?e.st:e.st==="HT"?"استراحة":"مباشر"):"",detail:e.st,off:e.state==="off"})})}catch(er){}
-  const seen=new Set();return out.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((x,y)=>x.li-y.li||x.t-y.t)}
+  const seen=new Set(),R=out.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((x,y)=>x.li-y.li||x.t-y.t);try{await fbYkMerge(R,base,await btP)}catch(e){}return R}
 /* Yallakora: Arabic team names + TV channel for Egyptian matches */
 const fbArN=s=>String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/^منتخب /,"").replace(/\s+/g,"").replace(/^ال/,"");
 const fbHM=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
-async function fbYk(d){const k=(d.getMonth()+1)+"/"+d.getDate()+"/"+d.getFullYear();return (await fbSrv("a=yk&d="+k,"yk:"+k,10*6e4)).ev||[]}
+async function fbYk(d){const k=String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0")+"."+d.getFullYear();return (await fbSrv("a=bt&d="+k,"bt:"+k,20*6e4)).ev||[]}
 function fbYkFind(L,h,a,t){const H=fbArN(fbName(h)),A=fbArN(fbName(a)),tm=fbHM(t),same=(x,y)=>x&&y&&(x===y||(x.length>3&&y.length>3&&(x.includes(y)||y.includes(x))));
   return L.find(y=>same(fbArN(y.h),H)&&same(fbArN(y.a),A))||L.find(y=>y.time===tm&&(same(fbArN(y.h),H)||same(fbArN(y.a),A)))||null}
-async function fbYkMerge(ms,d){const L=await fbYk(d);ms.forEach(m=>{const y=fbYkFind(L,m.h.n,m.a.n,m.t);if(y){m.ch=y.ch;m.h.ar=y.h;m.a.ar=y.a}})}
+async function fbYkMerge(ms,d,L){L=L||await fbYk(d).catch(()=>[]);ms.forEach(m=>{const y=fbYkFind(L,m.h.n,m.a.n,m.t);if(y){if(y.ch)m.ch=y.ch+(y.cm?" · "+y.cm:"");m.h.ar=y.h;m.a.ar=y.a}})}
 async function fbSrv(q,key,ttl){return fbGet(FB_SRV+"?"+q,key,ttl)}
 const fbMapEv=e=>e&&{id:e.id,t:e.t,h:e.h.n,a:e.a.n,hs:e.hs,as:e.as,league:fbLg(e.lg,e.cn),hl:e.h.i,al:e.a.i,state:e.state};
 /* old favourites were saved with the old source's id: find the same team on the server once and remember it */
@@ -1728,7 +1790,7 @@ async function fbDraw(soft){const v=$("fbView");if(!v)return;
   if(fbTab==="add"){v.innerHTML=fbShell(fbAddHtml());return}
   if(fbTab==="table")return fbTableDraw(soft);
   if(fbTab==="mine"){if(!soft)v.innerHTML=fbShell(S.fav.length?fbLoading:fbMineEmpty());if(!S.fav.length)return;
-    const fresh=soft===2,rows=await Promise.all(S.fav.map(async f=>({f,i:await fbTeamInfo(f,fresh).catch(()=>null)})));if(!$("fbView")||fbTab!=="mine")return;
+    const fresh=soft===2,rows=await Promise.all(S.fav.map(async f=>{const i=await fbTeamInfo(f,fresh).catch(()=>null),n=i&&i.next;if(n&&n.t-Date.now()<3*864e5&&n.t>Date.now()-3*36e5){const m={h:{n:n.h},a:{n:n.a},t:n.t};try{await fbYkMerge([m],new Date(n.t));if(m.ch)n.ch=m.ch}catch(e){}}return{f,i}}));if(!$("fbView")||fbTab!=="mine")return;
     $("fbBody").innerHTML=fbPushCard()+rows.map(({f,i})=>fbTeamCard(f,i)).join("")+`<p class="hbSub" style="text-align:center;line-height:1.7">المواعيد من LiveScore. لو ماتش اتأجل والميعاد لسه مااتحدّثش، دوس «✏️ الميعاد اتغيّر؟» وصحّحه، والتنبيه هيمشي على ميعادك.</p>`;fbPushRefresh();return}
   if(!soft)v.innerHTML=fbShell(fbDayTabs()+fbLoading);
   if(fbBusy)return;fbBusy=true;let L;try{L=await fbDayMatches(fbDay)}catch(e){L=null}finally{fbBusy=false}
@@ -1879,6 +1941,151 @@ function fbNearDraw(){try{const v=$("v-home"),hero=v&&v.querySelector(".hero");i
 function fbNearRefresh(){if(!S.fav||!S.fav.some(f=>f.ls))return Promise.resolve();const k="masrouf-fbn",last=+localStorage.getItem(k)||0;if(Date.now()-last<3*36e5){fbNearDraw();return Promise.resolve()}
   localStorage.setItem(k,Date.now());return Promise.all(S.fav.filter(f=>f.ls).map(f=>fbSrv("a=team&id="+f.ls,"lt:"+f.ls,1).catch(()=>null))).then(fbNearDraw)}
 $("fbB").onclick=()=>fbOpen();
+/* ================= الصلاة: مواقيت (الهيئة المصرية العامة للمساحة، القاهرة) + تسجيل + قضاء + تقارير ================= */
+/* nothing here runs at startup: the code only works when the 🕌 button is tapped */
+function prCalc(y,mo,d,lat,lng){const R=Math.PI/180,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R),tan=x=>Math.tan(x*R),asin=x=>Math.asin(x)/R,acos=x=>Math.acos(Math.max(-1,Math.min(1,x)))/R,atan2=(a,b)=>Math.atan2(a,b)/R,fx=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+  const Y=y,M=mo;if(mo<=2){y-=1;mo+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4),jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(mo+1))+d+B-1524.5-lng/(15*24);
+  const sun=t=>{const D=jd+t-2451545,g=fx(357.529+.98560028*D,360),q=fx(280.459+.98564736*D,360),L=fx(q+1.915*sin(g)+.02*sin(2*g),360),e=23.439-.00000036*D,RA=fx(atan2(cos(e)*sin(L),cos(L))/15,24);return{dec:asin(sin(e)*sin(L)),eqt:q/15-RA}};
+  const mid=t=>fx(12-sun(t).eqt,24),ang=(a,t,ccw)=>{const s=sun(t),n=mid(t),dt=acos((-sin(a)-sin(s.dec)*sin(lat))/(cos(s.dec)*cos(lat)))/15;return n+(ccw?-dt:dt)};
+  const asr=t=>{const s=sun(t);return ang(-Math.atan(1/(1+tan(Math.abs(lat-s.dec))))/R,t)};
+  let T=[5,6,12,13,18,18].map(h=>h/24);for(let k=0;k<2;k++)T=[ang(19.5,T[0],1),ang(.833,T[1],1),mid(T[2]),asr(T[3]),ang(.833,T[4]),ang(17.5,T[5])].map(h=>h/24);
+  const base=Date.UTC(Y,M-1,d);return T.map(t=>Math.round((base+(t*24-lng/15)*36e5)/6e4)*6e4)}
+const PR_LAT=30.0444,PR_LNG=31.2357,PR_K=["f","d","a","m","i"],PR_N={f:"الفجر",d:"الضهر",a:"العصر",m:"المغرب",i:"العشا"},PR_IX={f:0,d:2,a:3,m:4,i:5},PR_IC={f:"cloud-moon",d:"sun",a:"sun-horizon",m:"moon",i:"moon-stars"};
+const prFmtD=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"});
+const prDayOf=t=>prFmtD.format(new Date(t));                      /* Cairo calendar day "YYYY-MM-DD" */
+const prAdd=(day,n)=>{const d=new Date(day+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const prDiff=(a,b)=>Math.round((Date.parse(a+"T12:00:00Z")-Date.parse(b+"T12:00:00Z"))/864e5);
+const prTC={};function prTimes(day){if(!prTC[day]){const [y,m,d]=day.split("-").map(Number);prTC[day]=prCalc(y,m,d,PR_LAT,PR_LNG)}return prTC[day]}
+const prName=(k,day)=>k==="d"&&new Date(day+"T12:00:00Z").getUTCDay()===5?"الجمعة":PR_N[k];
+const prStart=(day,k)=>prTimes(day)[PR_IX[k]];
+const prEnd=(day,k)=>k==="f"?prTimes(day)[1]:k==="d"?prTimes(day)[3]:k==="a"?prTimes(day)[4]:k==="m"?prTimes(day)[5]:prTimes(prAdd(day,1))[0];
+const prHM=t=>new Date(t).toLocaleTimeString("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",hour:"numeric",minute:"2-digit"});
+const prDN=day=>new Date(day+"T12:00:00Z").toLocaleDateString("ar-EG-u-nu-latn",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});
+function prHijri(day,opt){const c=prCfg(),d=new Date(day+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+(+c.hadj||0));
+  for(const ca of ["islamic-umalqura","islamic"]){try{return new Intl.DateTimeFormat("ar-EG-u-ca-"+ca+"-nu-latn",{timeZone:"UTC",...(opt||{day:"numeric",month:"long",year:"numeric"})}).format(d)}catch(e){}}return ""}
+const prCfg=()=>S.pr.find(x=>x.id==="cfg")||{};
+const prRec=day=>S.pr.find(x=>x.id==="d"+day);
+const prOld=()=>S.pr.find(x=>x.id==="old")||{id:"old",n:{},done:0};
+/* status of one prayer: ok (في وقتها) · q (قضاها) · miss (فاتت ولسه) · now (وقتها دلوقتي) · soon (لسه) · off (قبل ما يبدأ التتبع) */
+function prSt(day,k,now){const r=prRec(day),x=r&&r.p&&r.p[k];if(x&&x.s)return x.s;const c=prCfg();now=now||Date.now();
+  if(!c.start||day<c.start||(c.at&&prEnd(day,k)<=c.at))return "off";if(now>=prEnd(day,k))return "miss";if(now>=prStart(day,k))return "now";return "soon"}
+let prTab="today",prDay=null,prOpenK=null,prTm=null,prRepP="w";
+function prOpen(){let v=$("prView");if(!v){v=document.createElement("div");v.id="prView";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);v.addEventListener("click",prClick);v.addEventListener("change",prChange)}
+  document.body.classList.add("hbOn");prDay=prDayOf(Date.now());prOpenK=null;prDraw();clearInterval(prTm);prTm=setInterval(()=>{if(!$("prView"))return clearInterval(prTm);if(prTab==="today")prDraw()},30000)}
+function prClose(){clearInterval(prTm);const v=$("prView");if(v)v.remove();if(!$("hbView")&&!$("fbView"))document.body.classList.remove("hbOn")}
+function prQada(){const c=prCfg(),out=[];if(!c.start)return out;const now=Date.now(),today=prDayOf(now);
+  for(let day=today;day>=c.start;day=prAdd(day,-1)){for(const k of PR_K)if(prSt(day,k,now)==="miss")out.push({day,k});if(out.length>2000)break}return out}
+function prOldLeft(){const o=prOld().n||{};return PR_K.reduce((s,k)=>s+Math.max(0,+o[k]||0),0)}
+function prShell(body){const q=prCfg().start?prQada().length+prOldLeft():0;
+  return `<div class="hbTop"><button type="button" class="hbX" data-pr="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3><i class="ph-fill ph-mosque"></i> صلاتي</h3><span class="hbX prGhost"></span></div>
+  <div class="hbTabs prTabs">${[["today","النهارده"],["qada","القضاء"+(q?` <b class="prBadge num">${q}</b>`:"")],["rep","التقارير"],["set","الإعدادات"]].map(([k,l])=>`<button type="button" class="${prTab===k?"on":""}" data-prt="${k}">${l}</button>`).join("")}</div><div class="hbBody" id="prBody">${body}</div>`}
+function prDraw(){const v=$("prView");if(!v)return;const c=prCfg();let b;
+  if(!c.start)b=prWelcome();else b=prTab==="qada"?prQadaHtml():prTab==="rep"?prRepHtml():prTab==="set"?prSetHtml():prTodayHtml();
+  const y=v.scrollTop;v.innerHTML=prShell(b);v.scrollTop=y}
+function prWelcome(){const day=prDayOf(Date.now()),T=prTimes(day);
+  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>
+  <div class="hbCard"><h4>🕌 تابع صلاتك</h4><p class="hbSub" style="line-height:1.8">سجّل كل صلاة صليتها بدوسة. الصلاة اللي يجي وقت اللي بعدها وانت ماسجلتهاش بتتحسب <b>فاتتك</b> لوحدها وتنزل في قايمة القضاء، ولما تقضيها تعلّم عليها. المواعيد على القاهرة بطريقة الهيئة المصرية العامة للمساحة.</p>
+  <div class="prMini">${PR_K.map(k=>`<span><small>${prName(k,day)}</small><b class="num">${prHM(T[PR_IX[k]])}</b></span>`).join("")}</div>
+  <button type="button" class="hbBtn good" data-pr="start">ابدأ من النهارده</button><p class="hbSub" style="text-align:center">الصلوات اللي وقتها خلص قبل ما تبدأ مش هتتحسب عليك.</p></div>`}
+function prHeadHtml(day){const now=Date.now(),today=prDayOf(now);let nx=null;
+  if(day===today){for(const k of PR_K){const t=prStart(today,k);if(t>now){nx={k,t,day:today};break}}if(!nx)nx={k:"f",t:prStart(prAdd(today,1),"f"),day:prAdd(today,1)}}
+  const left=nx?Math.max(0,Math.round((nx.t-now)/6e4)):0;
+  return `<div class="prHijri">${esc(prHijri(day))}</div><div class="prGreg">${esc(prDN(day))}${day===today?" · النهارده":""}</div>
+   ${nx?`<div class="prNext"><span>${esc(prName(nx.k,nx.day))} ${esc(prHM(nx.t))}</span><b class="num">بعد ${left>=60?Math.floor(left/60)+" س ":""}${left%60} د</b></div>`:""}`}
+const PR_STL={ok:["✅","في وقتها","ok"],q:["🔁","قضيتها","q"],miss:["❌","فاتتك","miss"],now:["⏳","وقتها دلوقتي","now"],soon:["","لسه","soon"],off:["—","مش متحسوبة","off"]};
+function prTodayHtml(){const day=prDay||prDayOf(Date.now()),today=prDayOf(Date.now()),c=prCfg(),T=prTimes(day),r=prRec(day)||{p:{}},now=Date.now();
+  const rows=PR_K.map(k=>{const st=prSt(day,k,now),x=(r.p||{})[k]||{},L=PR_STL[st],open=prOpenK===k&&st!=="soon"&&st!=="off";
+    const w=x.w==="j"?"في جماعة":x.w==="a"?"لوحدك":"";
+    let act="";
+    if(open){if(st==="ok"||st==="q")act=`<div class="prAct"><button type="button" class="prB" data-prw="j" data-k="${k}">👥 في جماعة</button><button type="button" class="prB" data-prw="a" data-k="${k}">🧍 لوحدي</button>${st==="ok"?`<button type="button" class="prB" data-prs="q" data-k="${k}">🔁 خليها قضاء</button>`:`<button type="button" class="prB" data-prs="ok" data-k="${k}">✅ كانت في وقتها</button>`}<button type="button" class="prB bad" data-prs="" data-k="${k}">↩️ شيل التسجيل</button></div>`;
+      else if(st==="now")act=`<div class="prAct"><button type="button" class="prB good" data-prs="ok" data-w="j" data-k="${k}">👥 صليتها في جماعة</button><button type="button" class="prB good" data-prs="ok" data-w="a" data-k="${k}">🧍 صليتها لوحدي</button></div>`;
+      else if(st==="miss")act=`<div class="prAct"><button type="button" class="prB good" data-prs="ok" data-w="j" data-k="${k}">✅ صليتها في وقتها (جماعة)</button><button type="button" class="prB good" data-prs="ok" data-w="a" data-k="${k}">✅ صليتها في وقتها (لوحدي)</button><button type="button" class="prB" data-prs="q" data-k="${k}">🔁 قضيتها</button></div><p class="hbSub prHint">لو كنت صليتها ونسيت تسجّل، اختار «في وقتها».</p>`}
+    return `<div class="prRow s-${L[2]}${open?" open":""}"><button type="button" class="prRowH" data-prk="${k}" ${st==="soon"||st==="off"?"disabled":""}><i class="ph-fill ph-${PR_IC[k]} prIc"></i><span class="prNm"><b>${esc(prName(k,day))}</b><small class="num">${esc(prHM(T[PR_IX[k]]))}</small></span><span class="prSt">${L[0]?L[0]+" ":""}${L[1]}${w?`<small>${w}</small>`:""}</span></button>${act}</div>`});
+  rows.splice(1,0,`<div class="prSun"><i class="ph ph-sun-horizon"></i> الشروق <span class="num">${esc(prHM(T[1]))}</span></div>`);
+  const done=PR_K.filter(k=>{const s=prSt(day,k,now);return s==="ok"||s==="q"}).length,cnt=PR_K.filter(k=>prSt(day,k,now)!=="off").length;
+  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>
+  <div class="prNav"><button type="button" class="hbX" data-prd="-1" ${day<=c.start?"disabled":""} aria-label="اليوم اللي قبله"><i class="ph ph-caret-right"></i></button><b>${day===today?"صلوات النهارده":esc(prDN(day))}${cnt?` <span class="num prCnt">${done}/${cnt}</span>`:""}</b><button type="button" class="hbX" data-prd="1" ${day>=today?"disabled":""} aria-label="اليوم اللي بعده"><i class="ph ph-caret-left"></i></button></div>
+  <div class="prList">${rows.join("")}</div>
+  ${day!==today?`<button type="button" class="hbBtn ghost" data-prd="0">رجوع للنهارده</button>`:`<p class="hbSub" style="text-align:center">دوس على الصلاة عشان تسجّلها. تقدر ترجع لأي يوم قبل كده وتعدّل.</p>`}`}
+function prQadaHtml(){const L=prQada(),o=prOld(),on=o.n||{},oldN=prOldLeft();
+  const by={};L.forEach(x=>{(by[x.day]=by[x.day]||[]).push(x.k)});const days=Object.keys(by).sort().reverse().slice(0,60);
+  return `<div class="hbCard prQTot"><b class="num">${L.length+oldN}</b><span>${L.length+oldN?"صلاة عليك قضاء":"مفيش عليك قضاء — ربنا يتقبّل 🤍"}</span>${oldN?`<small>منهم ${oldN} من قبل التطبيق</small>`:""}</div>
+  ${days.length?`<div class="hbCard"><h4>فاتتك من وقت ما بدأت</h4>${days.map(d=>`<div class="prQDay"><small>${esc(prDN(d))} · ${esc(prHijri(d,{day:"numeric",month:"long"}))}</small><div class="prQKs">${by[d].map(k=>`<button type="button" class="prQ" data-prq="${d}|${k}"><span>${esc(prName(k,d))}</span><i>🔁 قضيتها</i></button>`).join("")}</div></div>`).join("")}${Object.keys(by).length>60?`<p class="hbSub">بيظهر آخر 60 يوم بس.</p>`:""}</div>`:""}
+  <details class="hbCard prOldC"${oldN?" open":""}><summary><h4>صلوات فايتة من قبل التطبيق</h4></summary><p class="hbSub">اكتب عدد اللي فاتك قديم من كل صلاة (اختياري)، ولما تقضي واحدة دوس «قضيت واحدة».</p>
+   ${PR_K.map(k=>`<div class="prOld"><b>${PR_N[k]}</b><input type="number" inputmode="numeric" min="0" class="fld num" data-prold="${k}" value="${Math.max(0,+on[k]||0)}"><button type="button" class="prB good" data-proldq="${k}" ${(+on[k]||0)>0?"":"disabled"}>قضيت واحدة</button></div>`).join("")}
+   ${o.done?`<p class="hbSub">قضيت <b class="num">${o.done}</b> صلاة قديمة لحد دلوقتي 👏</p>`:""}</details>`}
+/* ---- reports ---- */
+function prRange(from,to){const now=Date.now(),R={tot:0,ok:0,q:0,miss:0,j:0,pend:0,per:{}};PR_K.forEach(k=>R.per[k]={tot:0,bad:0});
+  for(let d=from;d<=to;d=prAdd(d,1)){const r=prRec(d)||{p:{}};for(const k of PR_K){const s=prSt(d,k,now);if(s==="off"||s==="soon"||s==="now")continue;R.tot++;R.per[k].tot++;
+    if(s==="ok"){R.ok++;if(((r.p||{})[k]||{}).w==="j")R.j++}else{R.per[k].bad++;s==="q"?R.q++:R.miss++}}}return R}
+const prPct=(a,b)=>b?Math.round(a/b*100):0;
+function prDayFull(d,now){return PR_K.every(k=>prSt(d,k,now)==="ok")}
+function prStreaks(){const c=prCfg(),now=Date.now(),today=prDayOf(now);let cur=0,best=0,run=0;
+  for(let d=c.start;d<=today;d=prAdd(d,1)){const sts=PR_K.map(k=>prSt(d,k,now));if(sts.some(s=>s==="off"))continue;
+    if(sts.every(s=>s==="ok"))run++;else if(d===today&&sts.every(s=>s==="ok"||s==="now"||s==="soon"))continue;else run=0;best=Math.max(best,run)}
+  cur=run;return{cur,best}}
+function prRepHtml(){const c=prCfg(),today=prDayOf(Date.now()),wd=new Date(today+"T12:00:00Z").getUTCDay(),ws=prAdd(today,-((wd+1)%7));
+  const ms=today.slice(0,8)+"01",pm=prAdd(ms,-1).slice(0,8)+"01",pme=prAdd(ms,-1);
+  const [f,t,pf,pt]=prRepP==="w"?[ws,today,prAdd(ws,-7),prAdd(ws,-1)]:[ms,today,pm,pme];const R=prRange(f,t),P=prRange(pf,pt),s=prStreaks();
+  const pc=prPct(R.ok,R.tot),pp=prPct(P.ok,P.tot),dlt=pc-pp;
+  const bars=PR_K.map(k=>({k,b:R.per[k].bad,t:R.per[k].tot})),mx=Math.max(1,...bars.map(x=>x.b)),worst=bars.filter(x=>x.b).sort((a,b)=>b.b-a.b)[0];
+  const wk=[];for(let i=11;i>=0;i--){const a=prAdd(ws,-7*i),b=i?prAdd(a,6):today,x=prRange(a<c.start?c.start:a,b);wk.push({a,p:x.tot?prPct(x.ok,x.tot):null})}
+  return `<div class="hbTabs prSeg"><button type="button" class="${prRepP==="w"?"on":""}" data-prp="w">الأسبوع ده</button><button type="button" class="${prRepP==="m"?"on":""}" data-prp="m">الشهر ده</button></div>
+  <div class="hbCard prBig"><div class="prRing" style="--p:${pc}"><b class="num">${pc}%</b><small>في وقتها</small></div><div class="prBigT">
+    <div><span>صليت في وقتها</span><b class="num">${R.ok} من ${R.tot}</b></div><div><span>في جماعة</span><b class="num">${prPct(R.j,R.ok)}%</b></div>
+    <div><span>قضيتها</span><b class="num">${R.q}</b></div><div><span>لسه فايتة</span><b class="num">${R.miss}</b></div>
+    ${P.tot?`<div class="prDl ${dlt>=0?"up":"down"}">${dlt>=0?"▲":"▼"} <span class="num">${Math.abs(dlt)}%</span> عن ${prRepP==="w"?"الأسبوع":"الشهر"} اللي فات</div>`:""}</div></div>
+  <div class="hbCard prStk"><div><b class="num">${s.cur}</b><span>أيام كاملة ورا بعض</span></div><div><b class="num">${s.best}</b><span>أطول سلسلة</span></div></div>
+  <div class="hbCard"><h4>تقويم الشهر</h4>${prCalHtml(ms,today)}<div class="prLeg"><span class="g">كله في وقته</span><span class="y">فيه قضاء</span><span class="r">فيه فايت</span></div></div>
+  <div class="hbCard"><h4>أكتر صلاة بتفوتك</h4>${worst?`<p class="hbSub">${esc(PR_N[worst.k])} فاتت وقتها ${worst.b} ${worst.b===1?"مرة":"مرات"} ${prRepP==="w"?"الأسبوع ده":"الشهر ده"}</p>`:`<p class="hbSub">مفيش صلاة فاتت وقتها ${prRepP==="w"?"الأسبوع ده":"الشهر ده"} 👏</p>`}
+    <div class="prBars">${bars.map(x=>`<div class="prBar"><span>${PR_N[x.k]}</span><i><em style="width:${x.b/mx*100}%"></em></i><b class="num">${x.b}</b></div>`).join("")}</div></div>
+  <div class="hbCard"><h4>آخر 12 أسبوع (في وقتها)</h4><div class="prWk">${wk.map(x=>`<div title="${x.p==null?"":x.p+"%"}"><i style="height:${x.p==null?0:Math.max(4,x.p)}%" class="${x.p==null?"":x.p>=80?"g":x.p>=50?"y":"r"}"></i></div>`).join("")}</div><div class="prWkL"><span>من 12 أسبوع</span><span>الأسبوع ده</span></div></div>`}
+function prCalHtml(ms,today){const now=Date.now(),c=prCfg(),first=new Date(ms+"T12:00:00Z"),pad=(first.getUTCDay()+1)%7,n=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+  let h=["س","ح","ن","ث","ر","خ","ج"].map(x=>`<b>${x}</b>`).join("")+"<i></i>".repeat(pad);
+  for(let i=1;i<=n;i++){const d=ms.slice(0,8)+String(i).padStart(2,"0");let cl="";
+    if(d<=today&&d>=c.start){const sts=PR_K.map(k=>prSt(d,k,now)).filter(s=>s!=="off");if(sts.length){if(sts.includes("miss"))cl="r";else if(sts.includes("q"))cl="y";else if(sts.every(s=>s==="ok"))cl="g";else cl="p"}}
+    h+=`<button type="button" class="num ${cl}${d===today?" t":""}" data-prgo="${d}" ${d>today||d<c.start?"disabled":""}>${i}</button>`}
+  return `<div class="prCal">${h}</div>`}
+/* ---- settings + notifications (same push subscription as football) ---- */
+function prSetHtml(){const c=prCfg(),env=fbPushEnv(),subOn=env==="ok"&&typeof Notification!=="undefined"&&Notification.permission==="granted"&&localStorage.getItem(fbPushLS),on=!!c.ntf&&subOn;
+  const note=env==="ok"?"":env==="login"?"الإشعارات محتاجة تسجّل دخول في تطبيق مصروفي اللي على الشاشة الرئيسية.":env==="home"?"افتح مصروفي من أيقونته على الشاشة الرئيسية عشان الإشعارات تشتغل.":env==="denied"?"الإشعارات مقفولة لمصروفي من إعدادات الموبايل.":"الجهاز ده مش بيدعم الإشعارات.";
+  return `<div class="hbCard"><h4>🔔 إشعار الصلاة</h4><p class="hbSub" style="line-height:1.7">هيوصلك إشعار مع كل صلاة حتى والتطبيق مقفول. الآيفون مش بيسمح بصوت أذان كامل، الإشعار بيرن بصوت الإشعارات العادي.</p>
+   ${env==="ok"?`<button type="button" class="hbBtn ${on?"ghost":"good"}" data-pr="${on?"ntf-off":"ntf-on"}">${on?"🔕 وقّف إشعارات الصلاة":"🔔 شغّل إشعارات الصلاة"}</button>`:`<p class="hbSub">${esc(note)}</p>`}
+   ${on?`<label class="prOpt"><span>تذكير قبل الصلاة</span><select class="fld" data-prc="pre">${[[0,"لأ"],[5,"قبلها بـ 5 دقايق"],[10,"قبلها بـ 10 دقايق"],[15,"قبلها بربع ساعة"],[30,"قبلها بنص ساعة"]].map(([v,l])=>`<option value="${v}" ${(+c.pre||0)===v?"selected":""}>${l}</option>`).join("")}</select></label>
+   <label class="prOpt"><span>لو مسجلتش الصلاة، فكّرني قبل وقتها ما يخلص بثلث ساعة</span><input type="checkbox" data-prc="late" ${c.late!==false?"checked":""}></label>`:""}</div>
+  <div class="hbCard"><h4>🌙 التاريخ الهجري</h4><p class="hbSub">النهارده ${esc(prHijri(prDayOf(Date.now())))}. لو مختلف عن الإعلان الرسمي بيوم، عدّله:</p>
+   <div class="prSeg2">${[[-1,"يوم ناقص"],[0,"زي ما هو"],[1,"يوم زيادة"]].map(([v,l])=>`<button type="button" class="${(+c.hadj||0)===v?"on":""}" data-prh="${v}">${l}</button>`).join("")}</div></div>
+  <div class="hbCard"><h4>📍 المواعيد</h4><p class="hbSub" style="line-height:1.7">على القاهرة بطريقة الهيئة المصرية العامة للمساحة (الفجر 19.5° والعشا 17.5°). بدأت تتابع من ${esc(prDN(c.start))}.</p></div>`}
+async function prSave(o){await put("pr",o);prDraw()}
+async function prSetP(day,k,s,w){const r=prRec(day)||{id:"d"+day,day,p:{}},p={...(r.p||{})};
+  if(!s)delete p[k];else p[k]={...(p[k]||{}),s,...(w?{w}:{}),at:Date.now()};await prSave({...r,id:"d"+day,day,p})}
+async function prClick(e){const t=e.target;let b;
+  if(b=t.closest("[data-pr]")){const a=b.dataset.pr;
+    if(a==="close")return prClose();
+    if(a==="start"){await prSave({id:"cfg",start:prDayOf(Date.now()),at:Date.now(),late:true,pre:0,hadj:0});snd("in");return toast("🕌 بدأنا — ربنا يتقبّل")}
+    if(a==="ntf-on")return prNtfOn();
+    if(a==="ntf-off"){await prSave({...prCfg(),id:"cfg",ntf:false});return toast("🔕 إشعارات الصلاة اتقفلت")}
+    return}
+  if(b=t.closest("[data-prt]")){prTab=b.dataset.prt;prOpenK=null;const v=$("prView");prDraw();if(v)v.scrollTop=0;return}
+  if(b=t.closest("[data-prd]")){const n=+b.dataset.prd,today=prDayOf(Date.now());prDay=n?prAdd(prDay||today,n):today;if(prDay>today)prDay=today;if(prDay<prCfg().start)prDay=prCfg().start;prOpenK=null;return prDraw()}
+  if(b=t.closest("[data-prgo]")){prDay=b.dataset.prgo;prTab="today";prOpenK=null;prDraw();const v=$("prView");if(v)v.scrollTop=0;return}
+  if(b=t.closest("[data-prk]")){prOpenK=prOpenK===b.dataset.prk?null:b.dataset.prk;return prDraw()}
+  if(b=t.closest("[data-prs]")){const k=b.dataset.k,s=b.dataset.prs;await prSetP(prDay,k,s,b.dataset.w||"");prOpenK=null;prDraw();if(s){snd("in");toast(s==="q"?"🔁 اتسجّلت قضاء — ربنا يتقبّل":"✅ اتسجّلت — ربنا يتقبّل")}else toast("اتشال التسجيل");return}
+  if(b=t.closest("[data-prw]")){const k=b.dataset.k,r=prRec(prDay),x=r&&r.p&&r.p[k];if(!x)return;await prSetP(prDay,k,x.s,b.dataset.prw);prOpenK=null;prDraw();return toast("اتعدّلت")}
+  if(b=t.closest("[data-prq]")){const [d,k]=b.dataset.prq.split("|");await prSetP(d,k,"q");snd("in");return toast("🔁 "+prName(k,d)+" اتقضت — ربنا يتقبّل")}
+  if(b=t.closest("[data-proldq]")){const k=b.dataset.proldq,o=prOld(),n={...(o.n||{})};if(!((+n[k]||0)>0))return;n[k]=(+n[k])-1;await prSave({...o,id:"old",n,done:(+o.done||0)+1});snd("in");return toast("🔁 اتسجّلت — ربنا يتقبّل")}
+  if(b=t.closest("[data-prp]")){prRepP=b.dataset.prp;return prDraw()}
+  if(b=t.closest("[data-prh]")){return prSave({...prCfg(),id:"cfg",hadj:+b.dataset.prh})}}
+async function prChange(e){const t=e.target;
+  if(t.dataset.prold){const o=prOld(),n={...(o.n||{})};n[t.dataset.prold]=Math.max(0,Math.min(99999,Math.round(+t.value||0)));return prSave({...o,id:"old",n,done:+o.done||0})}
+  if(t.dataset.prc==="pre")return prSave({...prCfg(),id:"cfg",pre:+t.value||0});
+  if(t.dataset.prc==="late")return prSave({...prCfg(),id:"cfg",late:t.checked})}
+async function prNtfOn(){if(fbPushEnv()!=="ok")return toast("الإشعارات محتاجة التطبيق اللي على الشاشة الرئيسية");
+  try{if(Notification.permission!=="granted"){const p=await Notification.requestPermission();if(p!=="granted")return toast("لازم توافق على الإشعارات")}if(!localStorage.getItem(fbPushLS))await fbPushSub();
+    await prSave({...prCfg(),id:"cfg",ntf:true});snd("in");toast("🔔 إشعارات الصلاة اشتغلت")}catch(e){toast("مقدرتش أشغّلها دلوقتي، اتأكد من النت وجرّب تاني")}}
+$("prB").onclick=()=>prOpen();
+if(location.hash==="#pr")setTimeout(()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}prOpen()},900);
+
 /* ---------- real notifications while the app is closed (Web Push from our Supabase function) ---------- */
 const fbPushLS="masrouf-push";
 function fbPushEnv(){if(mode!=="sb"||!sbUser)return "login";if(!("serviceWorker"in navigator)||!("PushManager"in window)||!("Notification"in window))return /iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone?"home":"nosupport";if(Notification.permission==="denied")return "denied";return "ok"}
@@ -1908,7 +2115,7 @@ async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.13e",NEWS=["⚽ دوس على أي ماتش تشوف الأهداف، وفي الدوريات الكبيرة الإحصائيات والتشكيل والتعليق","🔔 إشعار مع كل جون لفرقك وهو بيحصل","دوس على اسم فريقك في «فِرَقي»: الماتشات الجاية وآخر النتايج ومركزه في الدوري والأخبار","🏆 الهدافين وصناعة الأهداف في تاب الترتيب","📊 ترتيب الدوريات في عالم الكورة: المصري والإنجليزي والإسباني والإيطالي والألماني والفرنسي والسعودي وأبطال أوروبا وأفريقيا والكونفدرالية — بيتحدّث لوحده","🔔 تنبيهات الكورة بقت توصلك والتطبيق مقفول: قبل الماتش بنص ساعة، ولما يبدأ، وبالنتيجة — شغّلها من «فِرَقي»","مواعيد ونتايج الكورة بقت من مصدر أدق، والدوري المصري بقى بيظهر في ماتشات النهارده","لو ماتش اتأجل، دوس «✏️ الميعاد اتغيّر؟» وصحّحه والتنبيه يمشي عليه","⚽ أيقونة الكورة فوق: ماتشات النهارده وبكرة في البطولات الكبيرة، والنتايج وهي شغالة","ضيف الأندية والمنتخبات اللي بتحبها، وهتلاقي ماتشها الجاي وآخر نتيجة، والتطبيق ينبهك قبل الماتش","المصروف اللي بسلفة بقى سطر واحد بس في العمليات، وعليه علامة حمرا «سلف» — دوس على السهم تشوف تفاصيل السلفة","زرار «↩️ رجّعها» بقى فوق جنب ✕ لما تفتح أي عملية قديمة","تقدر تحوّل مصروف قديم لسلفة: افتحه ودوس «سلفة» واكتب من مين — الفلوس بترجع للحساب","زرار «سلفة» أحمر وإنت بتسجّل مصروف: اكتب من مين، وتتسجل في الديون تحت «السلف»","تقدر ترجّع أي عملية كأنك ماعملتهاش، بعد رسالة تأكيد","الأصوات بقت تشتغل على الآيفون حتى والموبايل صامت (تقدر تقفلها من الإعدادات)","الشريط اللي تحت بقى في نفس المكان في كل الصفحات","العنوان اللي فوق نزل شوية بعيد عن الظل اللي فوق الشاشة","الشريط اللي فوق واللي تحت بقوا ثابتين","وإنت بتسجّل: الرقم فوق والأزرار تحت ثابتين، والبنود في النص بتتحرك","«مصروف النهارده» بقى على اليمين، والكروت متوسطة","كاش والبنك والمحفظة بقوا تحت أزرار التسجيل، وزرار المصروف ملوّن","أسماء البنود بقت ثابتة ومش بتنط لما تختار بند، والكلام أوضح","خانة التاريخ بقت جوه الشاشة ومترتبة جنب الملاحظة","كارت جديد: «النهارده» جنب دخل الشهر عشان تعرف صرفت قد إيه في اليوم","وإنت بتسجّل: الرقم أبيض وواضح، وفي تنبيه ملوّن بتدفع من كاش ولا بنك ولا محفظة","الكروت بقت أوضح على الخلفية والمسافات اترتبت","نسخة احتياطية واسترجاع من الإعدادات","تصليح أرقام الديون والفواتير لما تمسح عملية"];
+const APPV="2026.12.13f",NEWS=["🕌 جديد: «صلاتي» — أيقونة المسجد فوق. سجّل كل صلاة بدوسة (في جماعة أو لوحدك)","❌ الصلاة اللي يجي وقت اللي بعدها وانت ماسجلتهاش بتنزل في «القضاء» لوحدها، ولما تقضيها علّم عليها","📊 تقارير الصلاة: النسبة، تقويم الشهر، أطول سلسلة، وأكتر صلاة بتفوتك","🌙 التاريخ الهجري + إشعار مع كل صلاة والتطبيق مقفول","📺 القناة الناقلة والمعلّق ظهروا تاني في الماتشات"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -1951,14 +2158,14 @@ async function sbFlush(){if(sbBusy||!sbUser)return;sbBusy=true;const u=sbUser.id
   finally{sbBusy=false}}
 async function sbPull(){if(qGet().length)await sbFlush();if(qGet().length)return;
   const all=[];for(let off=0;;off+=1000){const p=await SBA.rest(`items?select=col,id,data&user_id=${eq(sbUser.id)}&order=col.asc,id.asc&limit=1000&offset=${off}`);all.push(...p);if(p.length<1000)break}
-  const N={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],fav:[]};let prof={};
+  const N={txs:[],assets:[],bills:[],goals:[],debts:[],nt:[],fav:[],pr:[]};let prof={};
   all.forEach(r=>{if(r.col==="profile")prof=r.data||{};else if(N[r.col])N[r.col].push(r.data)});
   return{N,prof,count:all.length}}
 let sbHooked=false;
 async function sbReady(u){sbUser=u;mode="sb";document.getElementById("auth")?.remove();
   window.LKU="masrouf-u-"+u.id;loadLocal();document.body.classList.remove("loading");fillSelects();render();setSync("cloud","بيتزامن…");
   try{const r=await sbPull();
-    if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
+    if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],pr:j.pr||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
      else{S={...r.N,...norm(r.prof)};saveLocal();fillSelects();render()}}
     setSync("cloud-check","محفوظ في حسابك")}catch(e){setSync("cloud-slash","مفيش نت، شغال من آخر نسخة");authLost(e)}
   if(sbHooked)return;sbHooked=true;
@@ -2474,7 +2681,7 @@ async function payBill(id){const b=S.bills.find(x=>x.id===id);if(!b||mode==="loa
   celebrate("out");lastNew=t.id;setTimeout(()=>{lastNew=null},1500);await put("bills",{...b,lastPaid:inf.key});await put("txs",t);
   const k=catOf("out",b.cat);okCard({title:"تم دفع الفاتورة",icon:k[1],color:k[2],cat:b.name,amount:+b.amount,secLbl:"تراجع",sec:async()=>{await del("txs",t.id);await put("bills",b);toast("اتلغى الدفع")}})}
 const GICONS=["piggy-bank","car-profile","airplane-tilt","house-line","device-mobile","laptop","heart","graduation-cap","first-aid-kit","gift","ring","baby"];
-const BCOLS=["txs","assets","bills","goals","debts","nt","fav"];
+const BCOLS=["txs","assets","bills","goals","debts","nt","fav","pr"];
 function bakJSON(){const o={app:"masrouf",v:1,at:new Date().toISOString()};BCOLS.forEach(c=>o[c]=S[c]);["starts","budgets","roll","cats","cycle","accNames"].forEach(k=>o[k]=S[k]);return JSON.stringify(o)}
 function openRestore(){let txt="",sure=0;
   openG("استرجع نسخة احتياطية",`<div class="gf"><div class="hint"><i class="ph ph-warning"></i><span>الاسترجاع هيبدّل كل البيانات اللي في التطبيق دلوقتي بالبيانات اللي في النسخة.</span></div>
@@ -2613,7 +2820,7 @@ function openSettings(){
   $("sAddCat").onclick=()=>openCat("out",false);
   if($("sOut"))$("sOut").onclick=async()=>{hide();try{await sbFlush()}catch(e){}await SBA.signOut();location.reload()};
   let rs=0;$("sReset").onclick=async()=>{if(mode==="loading")return;if(!rs){rs=1;$("sReset").innerHTML='<i class="ph ph-warning"></i> متأكد؟ دوس تاني عشان تمسح كل حاجة';setTimeout(()=>{rs=0;const b=$("sReset");if(b)b.innerHTML='<i class="ph ph-broom"></i> امسح كل البيانات وابدأ من جديد'},4000);return}
-    hide();toast("بيتم المسح…");const cols=["txs","assets","bills","goals","debts","nt","fav"];
+    hide();toast("بيتم المسح…");const cols=["txs","assets","bills","goals","debts","nt","fav","pr"];
     if(mode==="db"){for(const c of cols){for(const x of [...S[c]]){try{await base.collection(c).doc(x.id).delete()}catch(e){}}}try{await base.set({starts:{cash:0,bank:0,wallet:0},budgets:{},roll:false,cats:S.cats,cycle:S.cycle,accNames:S.accNames})}catch(e){}}
     else{cols.forEach(c=>S[c]=[]);S.starts={cash:0,bank:0,wallet:0};S.budgets={};S.roll=false;saveLocal();render();if(mode==="sb")sbQ({all:1})}
     toast("اتمسح كل حاجة. ابدأ بأرقامك الحقيقية")};
