@@ -1429,9 +1429,10 @@ body.hbOn{overflow:hidden}
 .prSbBtn b{font-size:56px;line-height:1}.prSbBtn small{font-size:13px;opacity:.75;max-width:80%}
 .prSbRing{position:absolute;inset:-6px;border-radius:50%;--p:0;background:conic-gradient(#2ee6c5 calc(var(--p)*1%),rgba(255,255,255,.07) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));pointer-events:none;transition:background .2s}
 .prSbF{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px}.prSbF .prB{flex:none}
-.prQb{text-align:center}.prDial{position:relative;width:min(72vw,260px);aspect-ratio:1;margin:12px auto 14px;border-radius:50%;background:radial-gradient(circle,#1d2058 60%,#14163f);box-shadow:inset 0 0 0 2px rgba(245,200,107,.35),0 14px 40px -18px rgba(0,0,0,.8);transition:transform .25s ease-out,box-shadow .3s}
+.prQb{text-align:center}.prDialW{position:relative;padding-top:14px}.prDialTop{position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-inline:11px solid transparent;border-top:16px solid #2ee6c5;z-index:2}
+.prDial{position:relative;width:min(72vw,260px);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,#1d2058 60%,#14163f);box-shadow:inset 0 0 0 2px rgba(245,200,107,.35),0 14px 40px -18px rgba(0,0,0,.8);transition:box-shadow .3s}
 .prDial.ok{box-shadow:inset 0 0 0 3px #2ee6c5,0 0 40px -6px rgba(46,230,197,.7)}
-.prDial>span{position:absolute;font-weight:800;font-size:14px;opacity:.7}.prDial .n{top:8px;left:50%;transform:translateX(-50%);color:#ff8597;opacity:1}.prDial .s{bottom:8px;left:50%;transform:translateX(-50%)}.prDial .e{right:10px;top:50%;transform:translateY(-50%)}.prDial .w{left:10px;top:50%;transform:translateY(-50%)}
+.prDial>span{position:absolute;font-weight:800;font-size:14px;opacity:.7}.prDial .n{top:8px;left:50%;transform:translateX(-50%) rotate(calc(var(--r,0deg)*-1));color:#ff8597;opacity:1}.prDial .s{bottom:8px;left:50%;transform:translateX(-50%) rotate(calc(var(--r,0deg)*-1))}.prDial .e{right:10px;top:50%;transform:translateY(-50%) rotate(calc(var(--r,0deg)*-1))}.prDial .w{left:10px;top:50%;transform:translateY(-50%) rotate(calc(var(--r,0deg)*-1))}
 .prKaaba{position:absolute;inset:0;display:block}.prKaaba::before{content:"";position:absolute;left:50%;top:14%;bottom:50%;width:4px;margin-left:-2px;border-radius:3px;background:linear-gradient(#f5c86b,rgba(245,200,107,.2))}.prKaaba b{position:absolute;left:50%;top:6%;transform:translateX(-50%);font-size:26px}
 .prQbT{font-size:16px;font-weight:700;min-height:24px}
 .prRing.sm{width:92px;height:92px}.prRing.sm b{font-size:20px}
@@ -2063,7 +2064,7 @@ function prDraw(){const v=$("prView");if(!v)return;const c=prCfg();let b;
   if(!c.start&&!["dk","du","safar","sb","qibla","month"].includes(prTab))b=prWelcome();else b=(F[prTab]||prTodayHtml)();
   const y=v.scrollTop;v.innerHTML=prShell(b);v.scrollTop=y}
 function prWelcome(){const day=prDayOf(Date.now()),T=prTimes(day);
-  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>
+  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>${prQuickHtml(day)}
   <div class="hbCard"><h4>🕌 تابع صلاتك</h4><p class="hbSub" style="line-height:1.8">سجّل كل صلاة صليتها بدوسة. الصلاة اللي يجي وقت اللي بعدها وانت ماسجلتهاش بتتحسب <b>فاتتك</b> لوحدها وتنزل في قايمة القضاء، ولما تقضيها تعلّم عليها. المواعيد على القاهرة بطريقة الهيئة المصرية العامة للمساحة.</p>
   <div class="prMini">${PR_K.map(k=>`<span><small>${prName(k,day)}</small><b class="num">${prHM(T[PR_IX[k]])}</b></span>`).join("")}</div>
   <button type="button" class="hbBtn good" data-pr="start">ابدأ من النهارده</button><p class="hbSub" style="text-align:center">الصلوات اللي وقتها خلص قبل ما تبدأ مش هتتحسب عليك.</p></div>`}
@@ -2322,16 +2323,26 @@ function prSbTap(){prSbN++;prSbPend++;const e=$("prSbN");if(e)e.textContent=prSb
 async function prSbFlush(){if(!prSbPend)return;const day=prDayOf(Date.now()),R=prIt("t"+day)||{id:"t"+day,day,n:0},n=prSbPend;prSbPend=0;await put("pr",{...R,id:"t"+day,day,n:(R.n||0)+n})}
 /* ---------- القبلة ---------- */
 const PR_QIBLA=(()=>{const R=Math.PI/180,a=30.0444*R,b=21.4225*R,dl=(39.8262-31.2357)*R;return(Math.atan2(Math.sin(dl),Math.cos(a)*Math.tan(b)-Math.sin(a)*Math.cos(dl))/R+360)%360})();
-let prQH=null,prQOn=0;
-function prQiblaHtml(){const has=typeof DeviceOrientationEvent!=="undefined";
-  return `${prBackHtml()}<div class="hbCard prQb"><div class="prDial" id="prDial"><span class="n">ش</span><span class="e">ق</span><span class="s">ج</span><span class="w">غ</span><i class="prKaaba" style="transform:rotate(${Math.round(PR_QIBLA)}deg)"><b>🕋</b></i></div>
-   <p class="prQbT" id="prQbT">${prQOn?"لف الموبايل لحد ما السهم يبقى فوق":"القبلة من القاهرة ناحية <b class=\"num\">"+Math.round(PR_QIBLA)+"°</b> من الشمال (جنوب شرق)"}</p>
-   ${has&&!prQOn?`<button type="button" class="hbBtn good" data-pr="qibla-on">🧭 شغّل البوصلة</button>`:""}<p class="hbSub">حط الموبايل مفرود وبعيد عن أي حديد أو مغناطيس عشان البوصلة تبقى دقيقة.</p></div>`}
-function prQibla(e){let h=e.webkitCompassHeading;if(h==null&&e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;prQH=h;const d=$("prDial");if(!d)return prQOff();
-  d.style.transform=`rotate(${-h}deg)`;const diff=((PR_QIBLA-h+540)%360)-180,ok=Math.abs(diff)<6,t=$("prQbT");d.classList.toggle("ok",ok);
-  if(t)t.innerHTML=ok?"✅ إنت في اتجاه القبلة":(diff>0?"لف يمين ":"لف شمال ")+`<b class="num">${Math.round(Math.abs(diff))}°</b>`}
+let prQH=null,prQOn=0,prQS=null,prQRot=0,prQAcc=null;
+/* the dial is a map (north up when the phone faces north). Phone heading comes from iOS webkitCompassHeading (degrees clockwise from true north,
+   for the top edge of the phone); smoothed on the circle and rotated by the SHORTEST way, so crossing north (359°→1°) never spins the dial backwards */
+function prQiblaHtml(){const has=typeof DeviceOrientationEvent!=="undefined",Q=Math.round(PR_QIBLA);
+  return `${prBackHtml()}<div class="hbCard prQb"><div class="prDialW"><i class="prDialTop" aria-hidden="true"></i><div class="prDial" id="prDial" style="transform:rotate(${prQRot}deg);--r:${prQRot}deg"><span class="n">ش</span><span class="e">ق</span><span class="s">ج</span><span class="w">غ</span><i class="prKaaba" style="transform:rotate(${PR_QIBLA}deg)"><b>🕋</b></i></div></div>
+   <p class="prQbT" id="prQbT">${prQOn?"لف بجسمك ببطء لحد ما الكعبة 🕋 تيجي فوق عند العلامة":"القبلة من القاهرة: <b class=\"num\">"+Q+"°</b> من الشمال، يعني ناحية الجنوب الشرقي"}</p>
+   <p class="hbSub num" id="prQbN">${prQOn&&prQS!=null?"موبايلك متوجه "+Math.round(prQS)+"° · القبلة "+Q+"°":""}</p>
+   ${has&&!prQOn?`<button type="button" class="hbBtn good" data-pr="qibla-on">🧭 شغّل البوصلة</button>`:""}
+   <p class="hbSub" style="line-height:1.7">امسك الموبايل مفرود قدامك (موازي للأرض) وبعيد عن الحديد والمغناطيس وجراب الموبايل اللي فيه مغناطيس. لو الأرقام بتتنطط، حرّك الموبايل في الهوا على شكل رقم 8 عشان يتظبط.<br>تقدر تتأكد: افتح تطبيق «البوصلة» في الآيفون ولف لحد ما يكتب <b class="num">${Q}°</b> جنوب شرق.</p></div>`}
+function prQibla(e){let h=e.webkitCompassHeading;if(h==null||isNaN(h)){if(e.absolute&&e.alpha!=null)h=360-e.alpha;else return}
+  const so=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0);h=((h+so)%360+360)%360;prQH=h;
+  if(typeof e.webkitCompassAccuracy==="number")prQAcc=e.webkitCompassAccuracy;
+  prQS=prQS==null?h:(prQS+(((h-prQS+540)%360)-180)*.25+360)%360;
+  const d=$("prDial");if(!d)return prQOff();const want=-prQS;prQRot+=((want-prQRot)%360+540)%360-180;d.style.transform=`rotate(${prQRot}deg)`;d.style.setProperty("--r",prQRot+"deg");
+  const diff=((PR_QIBLA-prQS+540)%360)-180,ok=Math.abs(diff)<5,t=$("prQbT"),n=$("prQbN");d.classList.toggle("ok",ok);
+  if(t)t.innerHTML=ok?"✅ إنت متوجه للقبلة":(diff>0?"↪️ لف يمين":"↩️ لف شمال")+` <b class="num">${Math.round(Math.abs(diff))}°</b>`;
+  if(n)n.textContent="موبايلك متوجه "+Math.round(prQS)+"° · القبلة "+Math.round(PR_QIBLA)+"°"+(prQAcc!=null&&(prQAcc<0||prQAcc>20)?" · ⚠️ البوصلة مش دقيقة دلوقتي، حرّك الموبايل على شكل 8":"")}
 async function prQOnF(){try{if(typeof DeviceOrientationEvent.requestPermission==="function"){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted")return toast("لازم توافق على الحساس عشان البوصلة")}
-  prQOn=1;addEventListener("deviceorientationabsolute",prQibla);addEventListener("deviceorientation",prQibla);prDraw();setTimeout(()=>{if(prQH==null){const t=$("prQbT");if(t)t.textContent="الجهاز ده مفيهوش بوصلة — استخدم الاتجاه المكتوب"}},2500)}catch(e){toast("البوصلة مش متاحة على الجهاز ده")}}
+  prQOn=1;prQS=null;if("ondeviceorientationabsolute"in window)addEventListener("deviceorientationabsolute",prQibla);else addEventListener("deviceorientation",prQibla);prDraw();
+  setTimeout(()=>{if(prQH==null){const t=$("prQbT");if(t)t.textContent="الجهاز ده مفيهوش بوصلة — استخدم الاتجاه المكتوب ("+Math.round(PR_QIBLA)+"° جنوب شرق)"}},2500)}catch(e){toast("البوصلة مش متاحة على الجهاز ده")}}
 function prQOff(){prQOn=0;removeEventListener("deviceorientationabsolute",prQibla);removeEventListener("deviceorientation",prQibla)}
 /* ---------- الورد + الكهف ---------- */
 const prWird=()=>prIt("wird")||{id:"wird",goal:2,page:0,khatma:0};
@@ -2455,7 +2466,7 @@ async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.14b",NEWS=["🕌 «صلاتي» كبرت: الأذكار بعدّاد، السبحة، القبلة، الورد، الصيام والمناسبات","🤲 «أدعيتي»: اكتب دعاء بتواظب عليه ويجيلك تذكير في الوقت اللي تختاره","🚗 صفحة أدعية السفر وركوب العربية","⭐ علامة «أول الوقت» والسنن والشارات وهدف الشهر في التقارير","📅 جدول مواقيت الشهر وتقدر تحفظه PDF"];
+const APPV="2026.12.14c",NEWS=["🧭 البوصلة اتصلحت: بقت بتلف في الاتجاه الصح ومن غير ما تقفز عند الشمال","🧭 علامة ثابتة فوق: لف بجسمك لحد ما الكعبة تيجي عندها، ومعاها اتجاه موبايلك بالدرجة عشان تتأكد"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
