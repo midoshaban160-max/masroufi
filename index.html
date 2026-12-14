@@ -1390,6 +1390,20 @@ body.hbOn{overflow:hidden}
 .prOpt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px}.prOpt .fld{max-width:170px;min-height:42px}.prOpt input[type=checkbox]{width:22px;height:22px;accent-color:#2ee6c5;flex:none}
 .prSeg2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.prSeg2 button{min-height:42px;border-radius:12px;border:1px solid rgba(160,170,255,.25);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:700;font-size:13px}.prSeg2 .on{background:#f5c86b;color:#2b1d00;border-color:transparent}
 </style>
+<style>
+.toast{z-index:1000!important}
+#okFx{position:fixed;inset:0;z-index:1001;display:grid;place-items:center;pointer-events:none}
+#okFx .okC{min-width:200px;max-width:78vw;padding:22px 22px 18px;border-radius:24px;text-align:center;background:rgba(20,22,58,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);animation:okIn .32s cubic-bezier(.2,1.4,.4,1) both}
+#okFx.out .okC{animation:okOut .25s ease both}
+#okFx .okI{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:rgba(46,230,197,.16);box-shadow:0 0 0 0 rgba(46,230,197,.5);animation:okRing 1s ease-out .1s}
+#okFx.q .okI{background:rgba(245,200,107,.18)}#okFx.bad .okI{background:rgba(255,93,115,.16)}
+#okFx .okI svg{width:36px;height:36px}#okFx .okI path{stroke:#2ee6c5;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:okDraw .45s ease .15s forwards}
+#okFx b{display:block;font-size:17px;color:#fff}#okFx small{display:block;margin-top:4px;font-size:13px;opacity:.75;color:#fff;line-height:1.6}
+@keyframes okIn{from{opacity:0;transform:scale(.7)}}@keyframes okOut{to{opacity:0;transform:scale(.9)}}@keyframes okDraw{to{stroke-dashoffset:0}}@keyframes okRing{to{box-shadow:0 0 0 22px rgba(46,230,197,0)}}
+@media (prefers-reduced-motion:reduce){#okFx .okC,#okFx .okI,#okFx .okI path{animation:none!important;stroke-dashoffset:0}}
+.isBusy{opacity:.55;pointer-events:none}
+.hbDup{border-color:rgba(245,200,107,.45)!important}.hbDup p{margin:0 0 10px;font-size:14px;line-height:1.7}
+</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1566,8 +1580,8 @@ function hbMain(){
     ${hbPatterns(ev,rs)}`}
   else if(hbTab==="plan"){body=hbPlanHtml()}
   else if(hbTab==="log"){
-    const L=[...ev,...rs].sort((a,b)=>b.ts-a.ts).slice(0,60);
-    body=`<div class="hbCard"><h4>السجل</h4>${L.length?L.map(x=>`<div class="hbRow ${x.k}"><i class="ph-fill ${x.k==="e"?"ph-x-circle":"ph-shield-check"}"></i><div><b>${x.k==="e"?"مرة":"قاومت"}</b><small>${esc(new Date(x.ts).toLocaleString("ar-EG-u-nu-latn",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))}${x.why&&x.why.length?" · "+esc(x.why.join("، ")):""}${x.feel?" · "+esc(x.feel):""}</small>${x.note?`<small class="hbNote">${esc(x.note)}</small>`:""}</div><button type="button" class="hbDel" data-hbdel="${esc(x.id)}" aria-label="امسح"><i class="ph ph-trash"></i></button></div>`).join(""):`<p class="hbSub">مفيش حاجة متسجلة لسه.</p>`}</div>`}
+    const L=[...ev,...rs].sort((a,b)=>b.ts-a.ts).slice(0,60),dup=hbDups();
+    body=`${dup.length?`<div class="hbCard hbDup"><p>⚠️ فيه <b class="num">${dup.length}</b> ${dup.length===1?"تسجيل شكله اتكرر":"تسجيلات شكلها اتكررت"} (اتسجّلت ورا بعض في نفس الدقايق من دوس أكتر من مرة).</p><button type="button" class="hbBtn ghost" data-hb="dedup">🧹 امسح المكرر وسيب واحدة</button></div>`:""}<div class="hbCard"><h4>السجل</h4>${L.length?L.map(x=>`<div class="hbRow ${x.k}"><i class="ph-fill ${x.k==="e"?"ph-x-circle":"ph-shield-check"}"></i><div><b>${x.k==="e"?"مرة":"قاومت"}</b><small>${esc(new Date(x.ts).toLocaleString("ar-EG-u-nu-latn",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))}${x.why&&x.why.length?" · "+esc(x.why.join("، ")):""}${x.feel?" · "+esc(x.feel):""}</small>${x.note?`<small class="hbNote">${esc(x.note)}</small>`:""}</div><button type="button" class="hbDel" data-hbdel="${esc(x.id)}" aria-label="امسح"><i class="ph ph-trash"></i></button></div>`).join(""):`<p class="hbSub">مفيش حاجة متسجلة لسه.</p>`}</div>`}
   else if(hbTab==="info"){
     body=`<div class="hbCard hbInfo"><h4>هل هي مضرة؟</h4>
      <p>العادة نفسها <b>مش بتعمل ضرر جسدي</b> بالطريقة اللي بيتقال عليها: مش بتضعف النظر، ولا بتوقع الشعر، ولا بتأثر على الخلفة، ولا بتعمل ضعف عام. دي معلومات غلط.</p>
@@ -1631,6 +1645,9 @@ function hbSos(){hbSosStop();const v=$("hbView");if(!v)return;const why=hbList("
     const iv=setInterval(()=>{left--;if(!$("hbBn")||left<=0)return clearInterval(iv);$("hbBn").textContent=left},1000);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}k++;hbPanicT.b=setTimeout(step,n*1000)};
   hbPanicT={i:setInterval(()=>{const r=Math.max(0,end-Date.now()),el=$("hbTm");if(!el)return hbSosStop();el.textContent=Math.floor(r/6e4)+":"+String(Math.floor(r%6e4/1e3)).padStart(2,"0");if(!r){el.textContent="عدّيت 💪";el.classList.add("done")}},1000),b:0};step()}
 
+/* ---------- entries logged twice by repeated taps (same kind, created within 10 minutes) ---------- */
+function hbDups(){const L=S.nt.filter(x=>x.k==="e"||x.k==="r").sort((a,b)=>(a.ts-b.ts)||String(a.id).localeCompare(String(b.id))),out=[],last={};
+  for(const x of L){const p=last[x.k];if(p&&x.ts-p.ts<10*6e4&&!(x.note&&p.note&&x.note!==p.note))out.push(x);else last[x.k]=x}return out}
 /* ---------- after a slip: kind words + the real picture ---------- */
 function hbSlipCard(prevStreak){const ev=hbEv(),st=hbStreaks(ev),first=ev.length?Math.min(...ev.map(x=>x.ts)):Date.now();
   const days=Math.max(0,Math.floor((Date.now()-first)/864e5)),bad=new Set(ev.map(x=>hbDay(x.ts))).size,clean=Math.max(0,days+1-bad);
@@ -1676,12 +1693,14 @@ function hbAddForm(k){const v=$("hbView"),now=new Date(Date.now()-new Date().get
    <div class="hbL">كنت حاسس بإيه؟ <small>(اختياري)</small></div><div class="hbChips one" id="hbFeel">${HB_FEEL.map(w=>`<button type="button" data-f="${esc(w)}">${esc(w)}</button>`).join("")}</div>
    <label class="hbL">ملحوظة <small>(اختياري)</small><input id="hbN" class="fld" maxlength="120" placeholder="أي حاجة عايز تفتكرها"></label>
    <button type="button" class="hbBtn ${k==="e"?"bad":"good"}" data-hbsave="${k}">💾 حفظ</button></div></div>`}
-async function hbSave(k){const tv=$("hbT").value,ts=tv?new Date(tv).getTime():Date.now();if(!(ts>0)||ts>Date.now()+6e4)return toast("الوقت ده مش صح");
+let hbSaving=0;async function hbSave(k){if(hbSaving)return;hbSaving=1;const sb=document.querySelector("[data-hbsave]");if(sb){sb.classList.add("isBusy");sb.textContent="⏳ بيتسجّل…"}try{await hbSave2(k)}finally{hbSaving=0}}
+async function hbSave2(k){const tv=$("hbT").value,ts=tv?new Date(tv).getTime():Date.now();if(!(ts>0)||ts>Date.now()+6e4)return toast("الوقت ده مش صح");
   const why=[...$("hbWhy").querySelectorAll(".on")].map(b=>b.dataset.w),fe=$("hbFeel").querySelector(".on"),note=$("hbN").value.trim().slice(0,120);
   const o={id:uid(),k,ts};if(why.length)o.why=why;if(fe)o.feel=fe.dataset.f;if(note)o.note=note;
   const prev=k==="e"?hbStreaks(hbEv().filter(x=>x.ts<ts)).cur-(Date.now()-ts):0;
-  await put("nt",o);hbTab="home";if(k==="e"&&Math.abs(Date.now()-ts)<864e5)return hbSlipCard(Math.max(0,prev));hbDraw();toast(k==="e"?"اتسجّلت. ماتجلدش نفسك — كمّل":"عاش! 💪 اتسجّلت");if(k==="r")snd("in")}
+  await put("nt",o);hbTab="home";okFx(k==="e"?"اتسجّلت ✔":"عاش! اتسجّلت 💪",k==="e"?"مرة واحدة بس — ماتدوسش تاني":"",k==="e"?"q":"");if(k==="e"&&Math.abs(Date.now()-ts)<864e5)return hbSlipCard(Math.max(0,prev));hbDraw();if(k==="r")snd("in")}
 async function hbClick(e){const t=e.target;let b;
+  if(t.closest('[data-hb="dedup"]')){const D=hbDups();if(!D.length)return;const keep=D.map(x=>({...x}));for(const x of D)await del("nt",x.id);hbDraw();okFx("اتمسح المكرر","اتشال "+D.length+(D.length===1?" تسجيل":" تسجيلات"));return toast("اتمسح المكرر",async()=>{for(const x of keep)await put("nt",x);hbDraw()})}
   if(b=t.closest("[data-hk]"))return hbKey(b.dataset.hk);
   if(b=t.closest("[data-hbt]")){hbSosStop();hbTab=b.dataset.hbt;return hbDraw()}
   if(b=t.closest("#hbMood [data-mood]")){$("hbMood").querySelectorAll(".on").forEach(x=>x.classList.remove("on"));b.classList.add("on");return}
@@ -1742,8 +1761,10 @@ async function fbGet(url,key,ttl){const c=fbCacheGet(key,ttl);if(c)return c;cons
   try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();fbCacheSet(key,j);return j}finally{clearTimeout(tm)}}
 const fbYmd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
 const fbTs=s=>{if(!s)return NaN;return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+"Z")};
-const fbTime=t=>new Date(t).toLocaleTimeString("ar-EG-u-nu-latn",{hour:"numeric",minute:"2-digit"});
-const fbDate=t=>new Date(t).toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
+/* a kickoff exactly at 00:00 UTC more than 2 days away is a placeholder (time not announced yet) */
+const fbTbd=t=>{const d=new Date(t);return d.getUTCHours()===0&&d.getUTCMinutes()===0&&t-Date.now()>2*864e5};
+const fbTime=t=>fbTbd(t)?"لسه متحددش":new Date(t).toLocaleTimeString("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",hour:"numeric",minute:"2-digit"});
+const fbDate=t=>new Date(t).toLocaleDateString("ar-EG-u-nu-latn",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long"});
 function fbLeft(t){const m=Math.round((t-Date.now())/6e4);if(m<=0)return "";if(m<60)return `بعد ${m} دقيقة`;const h=Math.floor(m/60);if(h<24)return `بعد ${h} ساعة${m%60?" و "+m%60+" دقيقة":""}`;const d=Math.floor(h/24);return `بعد ${d===1?"يوم":d===2?"يومين":d+" أيام"}`}
 async function fbDayMatches(off){const base=new Date();base.setHours(12,0,0,0);base.setDate(base.getDate()+off);const prev=new Date(base);prev.setDate(prev.getDate()-1);const want=fbYmd(base);
   const ttl=off===0?90e3:off<0?6e5:18e5;const out=[],btP=fbYk(base).catch(()=>[]);
@@ -1755,11 +1776,16 @@ async function fbDayMatches(off){const base=new Date();base.setHours(12,0,0,0);b
   const seen=new Set(),R=out.filter(m=>!seen.has(m.id)&&seen.add(m.id)).sort((x,y)=>x.li-y.li||x.t-y.t);try{await fbYkMerge(R,base,await btP)}catch(e){}return R}
 /* Yallakora: Arabic team names + TV channel for Egyptian matches */
 const fbArN=s=>String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/^منتخب /,"").replace(/\s+/g,"").replace(/^ال/,"");
-const fbHM=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const fbHM=t=>new Date(t).toLocaleTimeString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 async function fbYk(d){const k=String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0")+"."+d.getFullYear();return (await fbSrv("a=bt&d="+k,"bt:"+k,20*6e4)).ev||[]}
 function fbYkFind(L,h,a,t){const H=fbArN(fbName(h)),A=fbArN(fbName(a)),tm=fbHM(t),same=(x,y)=>x&&y&&(x===y||(x.length>3&&y.length>3&&(x.includes(y)||y.includes(x))));
   return L.find(y=>same(fbArN(y.h),H)&&same(fbArN(y.a),A))||L.find(y=>y.time===tm&&(same(fbArN(y.h),H)||same(fbArN(y.a),A)))||null}
-async function fbYkMerge(ms,d,L){L=L||await fbYk(d).catch(()=>[]);ms.forEach(m=>{const y=fbYkFind(L,m.h.n,m.a.n,m.t);if(y){if(y.ch)m.ch=y.ch+(y.cm?" · "+y.cm:"");m.h.ar=y.h;m.a.ar=y.a}})}
+async function fbYkMerge(ms,d,L){L=L||await fbYk(d).catch(()=>[]);ms.forEach(m=>{const y=fbYkFind(L,m.h.n,m.a.n,m.t);if(y){if(y.ch)m.ch=y.ch+(y.cm?" · "+y.cm:"");m.h.ar=y.h;m.a.ar=y.a;fbBtTime(m,y)}})}
+/* Btolat (Egyptian site, Cairo time) disagrees with LiveScore by 10+ minutes on the same day → show Btolat's time and say so */
+if(location.protocol==="file:")window.__T={fbTime,fbHM,fbTbd};
+function fbBtTime(m,y){if(!y.time||!m.t||m.state&&m.state!=="pre")return;const [H,M]=y.time.split(":").map(Number),day=new Date(m.t).toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+  const off=new Date(m.t).toLocaleString("en-US",{timeZone:"Africa/Cairo",timeZoneName:"shortOffset"}).match(/GMT([+-]\d+)/),oh=off?+off[1]:2;
+  const t=Date.UTC(+day.slice(0,4),+day.slice(5,7)-1,+day.slice(8,10),H-oh,M);if(Math.abs(t-m.t)>=10*6e4&&Math.abs(t-m.t)<12*36e5){m.t0=m.t;m.t=t;m.tsrc="بطولات"}}
 async function fbSrv(q,key,ttl){return fbGet(FB_SRV+"?"+q,key,ttl)}
 const fbMapEv=e=>e&&{id:e.id,t:e.t,h:e.h.n,a:e.a.n,hs:e.hs,as:e.as,league:fbLg(e.lg,e.cn),hl:e.h.i,al:e.a.i,state:e.state};
 /* old favourites were saved with the old source's id: find the same team on the server once and remember it */
@@ -1775,14 +1801,14 @@ async function fbTeamInfo(f,fresh){try{f=await fbLink(f);if(f.ls){const j=await 
   return{next:m(((n&&n.events)||[])[0]),last:m(((l&&(l.results||l.events))||[])[0]),src:"tsdb"}}
 function fbOpen(){let v=$("fbView");if(!v){v=document.createElement("div");v.id="fbView";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");document.body.appendChild(v);v.addEventListener("click",fbClick);v.addEventListener("input",fbInput)}
   document.body.classList.add("hbOn");if(!S.fav.length&&fbTab==="today")fbTab="today";fbDraw();clearInterval(fbTm);fbTm=setInterval(()=>{if(!$("fbView"))return;if(fbMatch){if(fbMatch.live)fbDraw(2);return}if(fbTeamV)return;if(fbTab==="today"&&fbDay===0)fbDraw(true);else if(fbTab==="table"&&Date.now()-fbTblAt>5*6e4)fbDraw(true)},60000)}
-function fbClose(){clearInterval(fbTm);fbMatch=null;fbTeamV=null;const v=$("fbView");if(v)v.remove();if(!$("hbView"))document.body.classList.remove("hbOn")}
+function fbClose(){clearInterval(fbTm);fbMatch=null;fbTeamV=null;const v=$("fbView");if(v)v.remove();if(!$("hbView")&&!$("prView"))document.body.classList.remove("hbOn")}
 function fbShell(body){return `<div class="hbTop"><button type="button" class="hbX" data-fb="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3><i class="ph-fill ph-soccer-ball"></i> عالم الكورة</h3><button type="button" class="hbX" data-fb="refresh" aria-label="تحديث"><i class="ph ph-arrows-clockwise"></i></button></div>
   <div class="hbTabs fbTabs">${[["today","الماتشات"],["mine","فِرَقي"+(S.fav.length?" ("+S.fav.length+")":"")],["table","الترتيب"],["add","➕ ضيف"]].map(([k,l])=>`<button type="button" class="${fbTab===k?"on":""}" data-fbt="${k}">${l}</button>`).join("")}</div><div class="hbBody" id="fbBody">${body}</div>`}
 const fbLoading=`<div class="fbLoad"><i class="ph ph-soccer-ball"></i><span>بيجيب الماتشات…</span></div>`;
 const fbErr=`<div class="hbCard fbEmpty"><i class="ph ph-wifi-slash"></i><b>مش قادر يجيب الماتشات دلوقتي</b><span>اتأكد إن النت شغال وجرّب تاني.</span><button type="button" class="hbBtn ghost" data-fb="refresh">🔄 جرّب تاني</button></div>`;
 function fbLogo(u){return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i class="ph ph-shield"></i>`}
 function fbMatchRow(m){const fav=fbIsFav(m.h.n)||fbIsFav(m.a.n),live=m.state==="in",post=m.state==="post";fbMx[m.id]=m;
-  const mid=live||post?`<b class="fbSc num"><span>${esc(m.h.s||"0")}</span><i>-</i><span>${esc(m.a.s||"0")}</span></b><small class="${live?"live":""}">${live?esc(m.clock||"مباشر"):"انتهت"}</small>`:m.off?`<b class="fbT">اتأجل</b><small>${esc(m.detail||"")}</small>`:`<b class="fbT num">${esc(fbTime(m.t))}</b><small>${esc(fbLeft(m.t))}</small>`;
+  const mid=live||post?`<b class="fbSc num"><span>${esc(m.h.s||"0")}</span><i>-</i><span>${esc(m.a.s||"0")}</span></b><small class="${live?"live":""}">${live?esc(m.clock||"مباشر"):"انتهت"}</small>`:m.off?`<b class="fbT">اتأجل</b><small>${esc(m.detail||"")}</small>`:`<b class="fbT num">${esc(fbTime(m.t))}</b><small>${esc(fbLeft(m.t))}</small>${m.tsrc?`<small class="fbCh" title="LiveScore: ${esc(fbTime(m.t0))}">🕒 الميعاد حسب «بطولات»</small>`:""}`;
   return `<div class="fbM tap${fav?" fav":""}${live?" isLive":""}" data-fbm="${esc(m.id)}" role="button"><div class="fbTm">${fbLogo(m.h.l)}<span>${esc(m.h.ar||fbName(m.h.n))}</span></div><div class="fbMid">${mid}${m.ch?`<small class="fbCh">📺 ${esc(m.ch)}</small>`:""}</div><div class="fbTm">${fbLogo(m.a.l)}<span>${esc(m.a.ar||fbName(m.a.n))}</span></div>${fav?'<i class="ph-fill ph-star fbStar"></i>':""}</div>`}
 async function fbDraw(soft){const v=$("fbView");if(!v)return;
   if(fbMatch)return fbMatchDraw(soft);
@@ -1790,7 +1816,7 @@ async function fbDraw(soft){const v=$("fbView");if(!v)return;
   if(fbTab==="add"){v.innerHTML=fbShell(fbAddHtml());return}
   if(fbTab==="table")return fbTableDraw(soft);
   if(fbTab==="mine"){if(!soft)v.innerHTML=fbShell(S.fav.length?fbLoading:fbMineEmpty());if(!S.fav.length)return;
-    const fresh=soft===2,rows=await Promise.all(S.fav.map(async f=>{const i=await fbTeamInfo(f,fresh).catch(()=>null),n=i&&i.next;if(n&&n.t-Date.now()<3*864e5&&n.t>Date.now()-3*36e5){const m={h:{n:n.h},a:{n:n.a},t:n.t};try{await fbYkMerge([m],new Date(n.t));if(m.ch)n.ch=m.ch}catch(e){}}return{f,i}}));if(!$("fbView")||fbTab!=="mine")return;
+    const fresh=soft===2,rows=await Promise.all(S.fav.map(async f=>{const i=await fbTeamInfo(f,fresh).catch(()=>null),n=i&&i.next;if(n&&n.t-Date.now()<3*864e5&&n.t>Date.now()-3*36e5){const m={h:{n:n.h},a:{n:n.a},t:n.t};try{await fbYkMerge([m],new Date(n.t));if(m.ch)n.ch=m.ch;if(m.tsrc){n.t=m.t;n.tsrc=m.tsrc}}catch(e){}}return{f,i}}));if(!$("fbView")||fbTab!=="mine")return;
     $("fbBody").innerHTML=fbPushCard()+rows.map(({f,i})=>fbTeamCard(f,i)).join("")+`<p class="hbSub" style="text-align:center;line-height:1.7">المواعيد من LiveScore. لو ماتش اتأجل والميعاد لسه مااتحدّثش، دوس «✏️ الميعاد اتغيّر؟» وصحّحه، والتنبيه هيمشي على ميعادك.</p>`;fbPushRefresh();return}
   if(!soft)v.innerHTML=fbShell(fbDayTabs()+fbLoading);
   if(fbBusy)return;fbBusy=true;let L;try{L=await fbDayMatches(fbDay)}catch(e){L=null}finally{fbBusy=false}
@@ -1824,7 +1850,7 @@ function fbMineEmpty(){return `<div class="hbCard fbEmpty"><i class="ph ph-star"
 function fbTeamCard(f,i){const n=i&&i.next,l=i&&i.last,me=fbNorm(f.name);
   const side=(h)=>fbNorm(h)===me;
   const nx=n&&n.t>Date.now()-3*36e5?`<div class="fbNx"><div class="fbNxH"><span>${esc(n.league||"")}</span><b>${esc(n.state==="in"?"شغال دلوقتي":fbLeft(n.t)||"دلوقتي")}</b></div>
-     <div class="fbM${i.src==="ls"?" tap":""}" ${i.src==="ls"?`data-fbm="ls${esc(n.id)}" role="button"`:""}><div class="fbTm">${fbLogo(n.hl)}<span>${esc(fbName(n.h))}</span></div><div class="fbMid"><b class="fbT num">${esc(fbTime(n.t))}</b><small>${esc(fbDate(n.t))}</small>${n.ch?`<small class="fbCh">📺 ${esc(n.ch)}</small>`:""}</div><div class="fbTm">${fbLogo(n.al)}<span>${esc(fbName(n.a))}</span></div></div>
+     <div class="fbM${i.src==="ls"?" tap":""}" ${i.src==="ls"?`data-fbm="ls${esc(n.id)}" role="button"`:""}><div class="fbTm">${fbLogo(n.hl)}<span>${esc(fbName(n.h))}</span></div><div class="fbMid"><b class="fbT num">${esc(fbTime(n.t))}</b><small>${esc(fbDate(n.t))}</small>${n.tsrc?`<small class="fbCh">🕒 الميعاد حسب «بطولات»</small>`:""}${n.ch?`<small class="fbCh">📺 ${esc(n.ch)}</small>`:""}</div><div class="fbTm">${fbLogo(n.al)}<span>${esc(fbName(n.a))}</span></div></div>
      ${n.fixed?`<div class="fbFixed"><i class="ph-fill ph-pencil-simple"></i> ميعاد صحّحته بإيدك · المصدر كان بيقول ${esc(fbDate(n.src))} ${esc(fbTime(n.src))} <button type="button" data-fbunfix="${esc(f.id)}">رجّع ميعاد المصدر</button></div>`:""}
      <div class="fbBtns"><button type="button" class="fbCal rp" data-fbcal="${esc(f.id)}"><i class="ph ph-calendar-plus"></i> ضيفه للتقويم</button>${n.id&&i.src==="ls"?`<button type="button" class="fbFixB rp" data-fbfix="${esc(f.id)}" data-eid="${esc(n.id)}" data-t="${n.t}"><i class="ph ph-pencil-simple"></i> الميعاد اتغيّر؟</button>`:""}</div><div class="fbFixF" id="fbfx-${esc(f.id)}" hidden></div></div>`:`<div class="hbSub" style="padding:8px 0">${i?"مفيش ماتش جاي متسجل دلوقتي":"مش قادر يجيب المواعيد دلوقتي"}</div>`;
   const ls=l&&l.hs!=null&&l.hs!==""?(()=>{const my=side(l.h)?+l.hs:+l.as,ot=side(l.h)?+l.as:+l.hs,r=my>ot?"فاز":my<ot?"خسر":"تعادل",c=my>ot?"w":my<ot?"l":"d";return `<div class="fbLast ${c}${i.src==="ls"?" tap":""}" ${i.src==="ls"?`data-fbm="ls${esc(l.id)}" role="button"`:""}><span>آخر ماتش: ${esc(fbName(l.h))} <b class="num">${esc(l.hs)} - ${esc(l.as)}</b> ${esc(fbName(l.a))}</span><em>${r}</em></div>`})():"";
@@ -2059,7 +2085,8 @@ function prSetHtml(){const c=prCfg(),env=fbPushEnv(),subOn=env==="ok"&&typeof No
 async function prSave(o){await put("pr",o);prDraw()}
 async function prSetP(day,k,s,w){const r=prRec(day)||{id:"d"+day,day,p:{}},p={...(r.p||{})};
   if(!s)delete p[k];else p[k]={...(p[k]||{}),s,...(w?{w}:{}),at:Date.now()};await prSave({...r,id:"d"+day,day,p})}
-async function prClick(e){const t=e.target;let b;
+let prBusy=0;async function prClick(e){if(prBusy)return;prBusy=1;try{await prClick2(e)}finally{prBusy=0}}
+async function prClick2(e){const t=e.target;let b;
   if(b=t.closest("[data-pr]")){const a=b.dataset.pr;
     if(a==="close")return prClose();
     if(a==="start"){await prSave({id:"cfg",start:prDayOf(Date.now()),at:Date.now(),late:true,pre:0,hadj:0});snd("in");return toast("🕌 بدأنا — ربنا يتقبّل")}
@@ -2070,10 +2097,10 @@ async function prClick(e){const t=e.target;let b;
   if(b=t.closest("[data-prd]")){const n=+b.dataset.prd,today=prDayOf(Date.now());prDay=n?prAdd(prDay||today,n):today;if(prDay>today)prDay=today;if(prDay<prCfg().start)prDay=prCfg().start;prOpenK=null;return prDraw()}
   if(b=t.closest("[data-prgo]")){prDay=b.dataset.prgo;prTab="today";prOpenK=null;prDraw();const v=$("prView");if(v)v.scrollTop=0;return}
   if(b=t.closest("[data-prk]")){prOpenK=prOpenK===b.dataset.prk?null:b.dataset.prk;return prDraw()}
-  if(b=t.closest("[data-prs]")){const k=b.dataset.k,s=b.dataset.prs;await prSetP(prDay,k,s,b.dataset.w||"");prOpenK=null;prDraw();if(s){snd("in");toast(s==="q"?"🔁 اتسجّلت قضاء — ربنا يتقبّل":"✅ اتسجّلت — ربنا يتقبّل")}else toast("اتشال التسجيل");return}
-  if(b=t.closest("[data-prw]")){const k=b.dataset.k,r=prRec(prDay),x=r&&r.p&&r.p[k];if(!x)return;await prSetP(prDay,k,x.s,b.dataset.prw);prOpenK=null;prDraw();return toast("اتعدّلت")}
-  if(b=t.closest("[data-prq]")){const [d,k]=b.dataset.prq.split("|");await prSetP(d,k,"q");snd("in");return toast("🔁 "+prName(k,d)+" اتقضت — ربنا يتقبّل")}
-  if(b=t.closest("[data-proldq]")){const k=b.dataset.proldq,o=prOld(),n={...(o.n||{})};if(!((+n[k]||0)>0))return;n[k]=(+n[k])-1;await prSave({...o,id:"old",n,done:(+o.done||0)+1});snd("in");return toast("🔁 اتسجّلت — ربنا يتقبّل")}
+  if(b=t.closest("[data-prs]")){const k=b.dataset.k,s=b.dataset.prs;await prSetP(prDay,k,s,b.dataset.w||"");prOpenK=null;prDraw();if(s){snd("in");const w=b.dataset.w;okFx(s==="q"?"اتسجّلت قضاء 🔁":"تمام، صليت "+prName(k,prDay),s==="q"?"ربنا يتقبّل":(w==="j"?"في جماعة":w==="a"?"لوحدك":"")+" — ربنا يتقبّل",s==="q"?"q":"")}else okFx("اتشال التسجيل","","bad","↩️");return}
+  if(b=t.closest("[data-prw]")){const k=b.dataset.k,r=prRec(prDay),x=r&&r.p&&r.p[k];if(!x)return;await prSetP(prDay,k,x.s,b.dataset.prw);prOpenK=null;prDraw();return okFx("اتعدّلت",b.dataset.prw==="j"?"في جماعة":"لوحدك")}
+  if(b=t.closest("[data-prq]")){const [d,k]=b.dataset.prq.split("|");await prSetP(d,k,"q");snd("in");return okFx(prName(k,d)+" اتقضت 🔁","ربنا يتقبّل","q")}
+  if(b=t.closest("[data-proldq]")){const k=b.dataset.proldq,o=prOld(),n={...(o.n||{})};if(!((+n[k]||0)>0))return;n[k]=(+n[k])-1;await prSave({...o,id:"old",n,done:(+o.done||0)+1});snd("in");return okFx("قضيت "+PR_N[k]+" 🔁","فاضل "+n[k],"q")}
   if(b=t.closest("[data-prp]")){prRepP=b.dataset.prp;return prDraw()}
   if(b=t.closest("[data-prh]")){return prSave({...prCfg(),id:"cfg",hadj:+b.dataset.prh})}}
 async function prChange(e){const t=e.target;
@@ -2084,7 +2111,7 @@ async function prNtfOn(){if(fbPushEnv()!=="ok")return toast("الإشعارات 
   try{if(Notification.permission!=="granted"){const p=await Notification.requestPermission();if(p!=="granted")return toast("لازم توافق على الإشعارات")}if(!localStorage.getItem(fbPushLS))await fbPushSub();
     await prSave({...prCfg(),id:"cfg",ntf:true});snd("in");toast("🔔 إشعارات الصلاة اشتغلت")}catch(e){toast("مقدرتش أشغّلها دلوقتي، اتأكد من النت وجرّب تاني")}}
 $("prB").onclick=()=>prOpen();
-if(location.hash==="#pr")setTimeout(()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}prOpen()},900);
+
 
 /* ---------- real notifications while the app is closed (Web Push from our Supabase function) ---------- */
 const fbPushLS="masrouf-push";
@@ -2106,7 +2133,7 @@ async function fbPushOff(){try{const reg=await navigator.serviceWorker.ready,sub
 async function fbPushTest(quiet){try{const j=await fbPushPost("test",{endpoint:localStorage.getItem(fbPushLS)});if(!(j.sent||[]).some(x=>x>=200&&x<300))throw 0;if(!quiet)toast("اتبعت — هيوصلك إشعار دلوقتي")}catch(e){if(!quiet)toast("الإشعار مااتبعتش، دوس «إيقاف» وشغّلها تاني")}}
 /* keep the server's copy fresh (new token on the phone, reinstall…) */
 async function fbPushRefresh(){try{if(fbPushEnv()!=="ok"||Notification.permission!=="granted"||!localStorage.getItem(fbPushLS))return;const last=+localStorage.getItem(fbPushLS+"-t")||0;if(Date.now()-last<864e5)return;await fbPushSub()}catch(e){}}
-if(location.hash==="#fb")setTimeout(()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}fbTab="mine";fbOpen()},900);
+if(/^#(pr|fb|du|fbm=\d+)$/.test(location.hash))deepLink(location.hash);
 /* in-app reminders for favourite teams (while the app is open) */
 async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="visible")return;fbNearDraw();if(localStorage.getItem(fbPushLS))return;
   for(const f of S.fav){if(f.alert===false)continue;let i;try{i=await fbTeamInfo(f)}catch(e){continue}const n=i&&i.next;if(!n||!(n.t>0))continue;const m=(n.t-Date.now())/6e4;
@@ -2115,7 +2142,7 @@ async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.13f",NEWS=["🕌 جديد: «صلاتي» — أيقونة المسجد فوق. سجّل كل صلاة بدوسة (في جماعة أو لوحدك)","❌ الصلاة اللي يجي وقت اللي بعدها وانت ماسجلتهاش بتنزل في «القضاء» لوحدها، ولما تقضيها علّم عليها","📊 تقارير الصلاة: النسبة، تقويم الشهر، أطول سلسلة، وأكتر صلاة بتفوتك","🌙 التاريخ الهجري + إشعار مع كل صلاة والتطبيق مقفول","📺 القناة الناقلة والمعلّق ظهروا تاني في الماتشات"];
+const APPV="2026.12.14a",NEWS=["✅ لما تسجّل صلاة أو أي حاجة يظهرلك تأكيد واضح إنها اتسجّلت","🔔 الضغط على الإشعار بيفتحلك صفحته على طول: الصلاة أو الماتش نفسه","🕒 مواعيد الماتشات بتوقيت القاهرة دايمًا، ولو المصادر مختلفة بيقولك","📅 الماتشات اللي ميعادها لسه متحددش بقت مكتوبة «لسه متحددش» بدل 2 الفجر"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -2450,6 +2477,9 @@ function renderPlan(){
 
 /* ---------- toast & feedback ---------- */
 let tt,undoFn=null;
+let okT=0;function okFx(title,sub,kind,emoji){let o=$("okFx");if(!o){o=document.createElement("div");o.id="okFx";o.setAttribute("role","status");o.setAttribute("aria-live","polite");document.body.appendChild(o)}
+  o.className=kind||"";o.innerHTML=`<div class="okC"><div class="okI">${emoji?`<span>${emoji}</span>`:`<svg viewBox="0 0 36 36"><path d="M9 18.5l6 6 12-13"/></svg>`}</div><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>`;
+  clearTimeout(okT);okT=setTimeout(()=>{o.classList.add("out");okT=setTimeout(()=>o.remove(),260)},1500)}
 function toast(msg,undo){$("toastMsg").textContent=msg;undoFn=undo||null;$("toastBtn").hidden=!undo;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),undo?6000:2600)}
 $("toastBtn").onclick=()=>{undoFn&&undoFn();undoFn=null;$("toast").classList.remove("on")};
 let AC=null,soundOn=true;try{soundOn=localStorage.getItem("masrouf-sound")!=="0"}catch(e){}
@@ -2977,7 +3007,17 @@ let ly=0;addEventListener("scroll",()=>{const y=scrollY;$("top").classList.toggl
 
 const TITLES={home:"",log:"المعاملات",plan:"خطتي",report:"التقارير",assets:"ثروتي"};
 function greet(){const h=new Date().getHours();return h<12?"صباح الخير":h<18?"أهلًا بيك":"مساء الخير"}
-function route(){const v=(location.hash||"#home").slice(1),ok=v in TITLES?v:"home";
+/* links from notifications: #pr (prayer), #fb (football), #fbm=<LiveScore id> (that match), #du (my duas) */
+function deepLink(h){h=String(h||"").replace(/^.*#/,"");if(!/^(pr|fb|du|fbm=\d+)$/.test(h))return false;
+  try{history.replaceState(null,"",location.pathname+location.search+"#home")}catch(e){}
+  setTimeout(async()=>{try{
+    if($("hbView")&&typeof hbClose==="function")hbClose();if($("prView")&&h.startsWith("fb"))prClose();if($("fbView")&&!h.startsWith("fb"))fbClose();
+    if(h==="pr")return prOpen();if(h==="du"){prTab="du";return prOpen()}
+    fbTab="mine";if(!$("fbView"))fbOpen();if(h==="fb")return;
+    const id=h.slice(4),j=await fbSrv("a=match&id="+id,"lm:"+id,1),m={id:"ls"+id,lsid:id,src:"ls",t:j.t,league:fbLg(j.lg,j.cn),state:j.state,h:{n:j.h.n,l:j.h.i,s:j.hs},a:{n:j.a.n,l:j.a.i,s:j.as}};
+    fbMx[m.id]=m;fbMatch={m,tab:"ev"};fbDraw()}catch(e){}},mode==="loading"?900:60);return true}
+if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.type==="open"&&d.url)deepLink(d.url)});
+function route(){const v=(location.hash||"#home").slice(1);if(deepLink(v))return;const ok=v in TITLES?v:"home";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+ok));
   document.querySelectorAll("nav.tabs a").forEach(a=>{const on=a.dataset.v===ok||(ok==="plan"&&a.dataset.v==="report");a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");const i=a.querySelector("i"),n=[...i.classList].find(c=>c.startsWith("ph-")&&c!=="ph-fill");i.className=(on?"ph-fill":"ph")+" "+n});
   $("pgT").textContent=ok==="home"?"مصروفي":TITLES[ok];$("pgS").textContent=ok==="home"?new Date().toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"}):"";
