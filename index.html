@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>مصروفي</title>
 <meta name="theme-color" content="#06071a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1411,7 +1411,7 @@ body.hbOn{overflow:hidden}
 .prQuick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .prQuick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:16px;border:1px solid rgba(160,170,255,.18);background:linear-gradient(180deg,#1f2258,#181a49);color:#fff;font:inherit;font-size:12.5px;font-weight:700;transition:transform .12s}
 .prQuick button:active{transform:scale(.94)}.prQuick i{font-size:24px;color:#f5c86b}
-.prXT{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px;text-align:center}.prXT span{display:flex;flex-direction:column;padding:7px 2px;border-radius:12px;background:rgba(255,255,255,.04)}.prXT small{font-size:11px;opacity:.65}.prXT b{font-size:12.5px}
+.prXT{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px;text-align:center}.prXT span{display:flex;flex-direction:column;padding:7px 2px;border-radius:12px;background:rgba(255,255,255,.04)}.prXT small{font-size:11px;opacity:.65}.prXT b{font-size:12.5px}
 .prSunR{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}.prSunX .prSunR{padding:0}
 .prChip{min-height:34px;padding:4px 12px;border-radius:11px;border:1px dashed rgba(160,170,255,.35);background:transparent;color:rgba(255,255,255,.8);font:inherit;font-size:12.5px;font-weight:600;transition:transform .12s,background .2s}
 .prChip.on{border-style:solid;border-color:rgba(46,230,197,.5);background:rgba(46,230,197,.13);color:#2ee6c5}.prChip:active{transform:scale(.94)}
@@ -1457,13 +1457,30 @@ body.hbOn{overflow:hidden}
 @media print{body.prPrint>*{display:none!important}body.prPrint #prView{display:block!important;position:static;background:#fff;color:#000;padding:0}body.prPrint #prView>*:not(.hbBody){display:none!important}
  body.prPrint .prBack,body.prPrint .noPrint{display:none!important}body.prPrint .hbCard{background:none!important;border:0!important;box-shadow:none!important}body.prPrint .prTbl td,body.prPrint .prTbl th{color:#000;border-top:1px solid #ccc;opacity:1}body.prPrint .prTblW{overflow:visible}}
 </style>
+<style>
+.prRmd{display:flex;gap:14px;align-items:center;border-color:rgba(245,200,107,.4)!important;background:linear-gradient(160deg,#2b2350,#191b4a)!important}.prRmd h4{margin:0 0 4px}.prRmd .hbSub{margin:2px 0}
+.prRmdN{flex:none;width:84px;height:84px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(245,200,107,.14);border:1px solid rgba(245,200,107,.35)}.prRmdN b{font-size:32px;color:#f5c86b;line-height:1}.prRmdN span{font-size:12px;opacity:.8}
+.prRmd.on{display:block}.prRmdT{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin:10px 0}.prRmdT>div{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.06)}.prRmdT small{font-size:12px;opacity:.75}.prRmdT b{font-size:24px;color:#f5c86b}.prRmdT span{font-size:12.5px;opacity:.85}
+.prNote{font-size:12px!important;opacity:.7;line-height:1.7}
+.prZkH .prZkDue{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(46,230,197,.1)}.prZkDue b{font-size:28px;color:#2ee6c5}
+.prZkG{margin-top:10px}.prZkG>small{display:block;font-size:12.5px;opacity:.75;margin-bottom:4px}.prZkG>small i{font-style:normal;opacity:.8;display:block;font-size:11.5px;line-height:1.6}
+.prZkL{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}.prZkL input{width:22px;height:22px;accent-color:#2ee6c5}.prZkL span{display:flex;flex-direction:column;font-size:14px}.prZkL span small{font-size:11px;opacity:.6}.prZkL.off{opacity:.45}.prZkL.off b{text-decoration:line-through}
+.prZkRow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px}
+.prZkBig{margin:12px 0;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(160deg,rgba(46,230,197,.18),rgba(46,230,197,.06));border:1px solid rgba(46,230,197,.4)}.prZkBig small{display:block;opacity:.8}.prZkBig>b{display:block;font-size:34px;color:#2ee6c5;margin:4px 0}.prZkBig span{font-size:13px}
+.prZkBig.no,.prZkBig.wait{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);font-size:14px;font-weight:700}
+.prSdTop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.prSdTop>div{display:flex;flex-direction:column;padding:10px;border-radius:14px;background:rgba(255,255,255,.05)}.prSdTop small{font-size:12px;opacity:.7}.prSdTop b{font-size:20px}
+.prSdF{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:10px}.prSdF .fld{min-height:44px}
+.prSdL{margin-top:10px}.prSdL>div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px}.prSdL span{display:flex;flex-direction:column}.prSdL small{font-size:11px;opacity:.6}
+.prNear i{color:#f5c86b}
+</style>
+<style>html,body{touch-action:pan-x pan-y}</style>
 <script>
 {
 /* ---------- constants ---------- */
 const C={red:"#ff5b6e",orange:"#ff9f43",amber:"#ffc940",green:"#2fd38a",teal:"#2ee6c5",blue:"#4d8bff",indigo:"#6d72ff",purple:"#a66bff",cyan:"#22d3ee",violet:"#8b5cf6",magenta:"#e05bd8",pink:"#d6409f",brown:"#ad7f58",gray:"#80838d"};
 const SW=[C.red,C.orange,C.amber,C.green,C.teal,C.cyan,C.blue,C.indigo,C.purple,C.magenta,C.pink,C.brown,C.gray];
-const BOUT=[["أكل وشرب","hamburger",C.orange],["مصاريف المصنع","factory","#38bdf8"],["بيت وسوبر ماركت","shopping-cart-simple",C.purple],["مواصلات","bus",C.blue],["بنزين وعربية","car-profile",C.violet],["فواتير","lightning",C.amber],["شحن موبايل ونت","wifi-high",C.cyan],["خروج وكافيهات","coffee",C.brown],["اشتراكات","television-simple",C.magenta],["صحة","heartbeat",C.red],["لبس","t-shirt",C.pink],["تعليم","graduation-cap",C.indigo],["هدايا ومناسبات","gift",C.purple],["أخرى","dots-three-outline",C.gray]];
-const SUBS={"مصاريف المصنع":["رواتب عمال","إيجار المصنع","صيانة","كهربا ومياه","خامات","نقل وشحن","أدوات ومستلزمات","أخرى"]};
+const BOUT=[["أكل وشرب","hamburger",C.orange],["مصاريف المصنع","factory","#38bdf8"],["بيت وسوبر ماركت","shopping-cart-simple",C.purple],["مواصلات","bus",C.blue],["بنزين وعربية","car-profile",C.violet],["فواتير","lightning",C.amber],["شحن موبايل ونت","wifi-high",C.cyan],["خروج وكافيهات","coffee",C.brown],["اشتراكات","television-simple",C.magenta],["صحة","heartbeat",C.red],["لبس","t-shirt",C.pink],["تعليم","graduation-cap",C.indigo],["هدايا ومناسبات","gift",C.purple],["صدقة وزكاة","hand-heart",C.green],["أخرى","dots-three-outline",C.gray]];
+const SUBS={"صدقة وزكاة":["صدقة","زكاة المال","زكاة الفطر","كفارة أو نذر"],"مصاريف المصنع":["رواتب عمال","إيجار المصنع","صيانة","كهربا ومياه","خامات","نقل وشحن","أدوات ومستلزمات","أخرى"]};
 const BIN=[["مرتب","briefcase",C.teal],["الماكينة","factory",C.orange],["شغل حر","laptop",C.blue],["مكافأة","trophy",C.amber],["إيجار","house-line",C.purple],["جمعية","users-three",C.green],["هدية","gift",C.pink],["أخرى","dots-three-outline",C.gray]];
 const BACC=[["cash","كاش","money"],["bank","البنك","bank"],["wallet","المحفظة","device-mobile"]];
 const AT=[["ماكينة","gear-six","#38bdf8","ماكينة / معدات"],["شقة أو عقار","buildings",C.purple,"عقار / مبنى"],["قطعة أرض","tree-evergreen",C.green,"أرض"],["عربية","car-profile",C.blue,"عربية"],["أثاث","armchair",C.brown,"أثاث"],["كمبيوتر أو جهاز","desktop",C.cyan,"كمبيوتر / جهاز"],["عدد وأدوات","wrench",C.orange,"عدد وأدوات"],["دهب","coins",C.amber,"دهب"],["فلوس في البنك","bank",C.teal,"فلوس في البنك"],["شهادات أو أسهم","chart-line-up",C.indigo,"شهادات أو أسهم"],["أخرى","package",C.gray,"أصل تاني"]];
@@ -2057,14 +2074,14 @@ function prQada(){const c=prCfg(),out=[];if(!c.start)return out;const now=Date.n
 function prOldLeft(){const o=prOld().n||{};return PR_K.reduce((s,k)=>s+Math.max(0,+o[k]||0),0)}
 function prShell(body){const q=prCfg().start?prQada().length+prOldLeft():0;
   return `<div class="hbTop"><button type="button" class="hbX" data-pr="close" aria-label="قفل"><i class="ph ph-x"></i></button><h3><i class="ph-fill ph-mosque"></i> صلاتي</h3><span class="hbX prGhost"></span></div>
-  <div class="prTabs">${[["today","النهارده"],["qada","القضاء"+(q?` <b class="prBadge num">${q}</b>`:"")],["dk","الأذكار"],["qs","القرآن والصيام"],["rep","التقارير"],["set","الإعدادات"]].map(([k,l])=>`<button type="button" class="${prTab===k?"on":""}" data-prt="${k}">${l}</button>`).join("")}</div><div class="hbBody" id="prBody">${body}</div>`}
+  <div class="prTabs">${[["today","النهارده"],["qada","القضاء"+(q?` <b class="prBadge num">${q}</b>`:"")],["dk","الأذكار"],["qs","القرآن والصيام"],["zk","الزكاة والصدقة"],["rep","التقارير"],["set","الإعدادات"]].map(([k,l])=>`<button type="button" class="${prTab===k?"on":""}" data-prt="${k}">${l}</button>`).join("")}</div><div class="hbBody" id="prBody">${body}</div>`}
 function prDraw(){const v=$("prView");if(!v)return;const c=prCfg();let b;
   if(prTab!=="qibla"&&prQOn)prQOff();if(prTab!=="sb")prSbFlush();
-  const F={qada:prQadaHtml,rep:prRepHtml,set:prSetHtml,dk:prDkHtml,qs:()=>prWirdHtml()+prFastHtml(),du:prDuHtml,safar:prSafarHtml,sb:prSbHtml,qibla:prQiblaHtml,month:prMonthHtml};
-  if(!c.start&&!["dk","du","safar","sb","qibla","month"].includes(prTab))b=prWelcome();else b=(F[prTab]||prTodayHtml)();
+  const F={qada:prQadaHtml,rep:prRepHtml,set:prSetHtml,dk:prDkHtml,qs:()=>prWirdHtml()+prFastHtml(),du:prDuHtml,safar:prSafarHtml,sb:prSbHtml,qibla:prQiblaHtml,month:prMonthHtml,zk:prZkHtml,imsak:prImsakHtml};
+  if(!c.start&&!["dk","du","safar","sb","qibla","month","zk","imsak"].includes(prTab))b=prWelcome();else b=(F[prTab]||prTodayHtml)();
   const y=v.scrollTop;v.innerHTML=prShell(b);v.scrollTop=y}
 function prWelcome(){const day=prDayOf(Date.now()),T=prTimes(day);
-  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>${prQuickHtml(day)}
+  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>${prRamadanHtml()}${prQuickHtml(day)}
   <div class="hbCard"><h4>🕌 تابع صلاتك</h4><p class="hbSub" style="line-height:1.8">سجّل كل صلاة صليتها بدوسة. الصلاة اللي يجي وقت اللي بعدها وانت ماسجلتهاش بتتحسب <b>فاتتك</b> لوحدها وتنزل في قايمة القضاء، ولما تقضيها تعلّم عليها. المواعيد على القاهرة بطريقة الهيئة المصرية العامة للمساحة.</p>
   <div class="prMini">${PR_K.map(k=>`<span><small>${prName(k,day)}</small><b class="num">${prHM(T[PR_IX[k]])}</b></span>`).join("")}</div>
   <button type="button" class="hbBtn good" data-pr="start">ابدأ من النهارده</button><p class="hbSub" style="text-align:center">الصلوات اللي وقتها خلص قبل ما تبدأ مش هتتحسب عليك.</p></div>`}
@@ -2084,7 +2101,7 @@ function prTodayHtml(){const day=prDay||prDayOf(Date.now()),today=prDayOf(Date.n
     return `<div class="prRow s-${L[2]}${open?" open":""}"><button type="button" class="prRowH" data-prk="${k}" ${st==="soon"||st==="off"?"disabled":""}><i class="ph-fill ph-${PR_IC[k]} prIc"></i><span class="prNm"><b>${esc(prName(k,day))}</b><small class="num">${esc(prHM(T[PR_IX[k]]))}</small></span><span class="prSt">${L[0]?L[0]+" ":""}${L[1]}${x.e&&st==="ok"?" ⭐":""}${w?`<small>${w}${x.e&&st==="ok"?" · أول الوقت":""}</small>`:""}</span></button>${act}${st!=="off"?prSunRow(day,k):""}</div>`});
   rows.splice(1,0,`<div class="prSun"><i class="ph ph-sun-horizon"></i> الشروق <span class="num">${esc(prHM(T[1]))}</span></div>`);
   const done=PR_K.filter(k=>{const s=prSt(day,k,now);return s==="ok"||s==="q"}).length,cnt=PR_K.filter(k=>prSt(day,k,now)!=="off").length;
-  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>${prQuickHtml(day)}
+  return `<div class="hbCard prHero">${prHeadHtml(day)}</div>${day===today?prRamadanHtml():""}${prQuickHtml(day)}
   <div class="prNav"><button type="button" class="hbX" data-prd="-1" ${day<=c.start?"disabled":""} aria-label="اليوم اللي قبله"><i class="ph ph-caret-right"></i></button><b>${day===today?"صلوات النهارده":esc(prDN(day))}${cnt?` <span class="num prCnt">${done}/${cnt}</span>`:""}</b><button type="button" class="hbX" data-prd="1" ${day>=today?"disabled":""} aria-label="اليوم اللي بعده"><i class="ph ph-caret-left"></i></button></div>
   <div class="prList">${rows.join("")}</div>${prSunXHtml(day)}
   ${day!==today?`<button type="button" class="hbBtn ghost" data-prd="0">رجوع للنهارده</button>`:`<p class="hbSub" style="text-align:center">دوس على الصلاة عشان تسجّلها. تقدر ترجع لأي يوم قبل كده وتعدّل.</p>`}`}
@@ -2140,7 +2157,8 @@ function prSetHtml(){const c=prCfg(),env=fbPushEnv(),subOn=env==="ok"&&typeof No
    <div class="prOpt"><span>📿 أذكار المسا</span><span class="prTmR">${tm("rm.et",rm.et||"17:30")}<input type="checkbox" data-prc="rm.e" ${rm.e?"checked":""} aria-label="تذكير أذكار المسا"></span></div>
    ${sw("rm.kahf","🕌 سورة الكهف يوم الجمعة (10 الصبح)",rm.kahf!==false)}
    ${sw("rm.fast","🌙 فكّرني بيوم الصيام بالليل اللي قبله (الإتنين والخميس والبيض وعرفة وعاشوراء)",!!rm.fast)}
-   ${sw("rm.ev","🗓️ فكّرني قبل رمضان والعيدين بيوم",rm.ev!==false)}`:""}</div>
+   ${sw("rm.ev","🗓️ فكّرني قبل رمضان والعيدين بيوم",rm.ev!==false)}
+   ${sw("rm.suhoor","🌙 في رمضان: فكّرني بالسحور قبل الفجر بساعة",rm.suhoor!==false)}`:""}</div>
   <div class="hbCard"><h4>🤲 السنن</h4>${sw("sun","تابع السنن والنوافل في صفحة النهارده",prSunOn())}</div>
   <div class="hbCard"><h4>🎯 هدف الشهر</h4><label class="prOpt"><span>نسبة الصلاة في وقتها</span><select class="fld" data-prc="goal">${[[0,"من غير هدف"],[70,"70%"],[80,"80%"],[90,"90%"],[100,"100%"]].map(([v,l])=>`<option value="${v}" ${(+c.goal||0)===v?"selected":""}>${l}</option>`).join("")}</select></label></div>
   <div class="hbCard"><h4>🌙 التاريخ الهجري</h4><p class="hbSub">النهارده ${esc(prHijri(prDayOf(Date.now())))}. لو مختلف عن الإعلان الرسمي بيوم، عدّله:</p>
@@ -2186,6 +2204,9 @@ async function prClick2(e){const t=e.target;let b;
   if(b=t.closest("[data-prmute]")){const c=prCfg(),mu={...(c.pmute||{})},k=b.dataset.prmute;mu[k]?delete mu[k]:mu[k]=1;return prSave({...c,id:"cfg",pmute:mu})}
   if(b=t.closest("[data-prgo2]")){const el=$("saf-car");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b=t.closest("[data-prdusay]"))return prDuSay(b.dataset.prdusay);
+  if(b=t.closest("[data-prsd]")){const x=await prSdAdd($("sdSc").value,$("sdA").value,$("sdAcc").value);if(x){prDraw();snd("in");okFx("تقبّل الله 🤲",x.sc+" "+money(x.amount))}return}
+  if(b=t.closest("[data-przkx]")){const n=($("zkXn").value||"").trim().slice(0,40),v=toNum($("zkXv").value);if(!(v>0))return toast("اكتب القيمة");const Z=prZk();await prZkSet({extra:[...(Z.extra||[]),{n:n||"فلوس تانية",v}]});return okFx("اتضافت","")}
+  if(b=t.closest("[data-przkpay]")){const x=await prSdAdd("زكاة المال",$("zkPa").value,$("zkAcc").value,"زكاة سنة "+prZkYear().y+" هـ");if(x){prDraw();snd("in");okFx("تقبّل الله 🤲","اتسجّلت زكاة "+money(x.amount))}return}
   if(b=t.closest("[data-prdued]")){prDuEdit=b.dataset.prdued;prDraw();const v=$("prView");if(v)v.scrollTop=0;return}
   if(b=t.closest("[data-prdur]")){$("duT").value=b.dataset.prdur;b.closest("details").open=false;return}
   if(b=t.closest("[data-prwd]")){b.classList.toggle("on");return}
@@ -2200,6 +2221,10 @@ async function prChange(e){const t=e.target;
   if(t.dataset.prc==="pre")return prSave({...prCfg(),id:"cfg",pre:+t.value||0});
   if(t.dataset.prc==="late")return prSave({...prCfg(),id:"cfg",late:t.checked});
   if(t.dataset.prc==="sun")return prSave({...prCfg(),id:"cfg",sun:t.checked});
+  if(t.dataset.przk){const Z=prZk(),off={...(Z.off||{})};off[t.dataset.przk]=!t.checked;return prZkSet({off})}
+  if(t.dataset.prp21){const v=Math.round((toNum(t.value)||0)*100)/100;return prZkSet({p21:v>0?v:0,p21at:Date.now()})}
+  if(t.dataset.przkrm)return prZkSet({rm:t.checked});
+  if(t.dataset.prsdg){const v=Math.max(0,toNum(t.value)||0),o=prIt("sdq")||{id:"sdq"};return prSave({...o,id:"sdq",goal:v})}
   if(t.dataset.prc==="goal")return prSave({...prCfg(),id:"cfg",goal:+t.value||0});
   if(t.dataset.prc&&t.dataset.prc.startsWith("rm.")){const c=prCfg(),rm={...(c.rm||{})},k=t.dataset.prc.slice(3);rm[k]=t.type==="checkbox"?t.checked:t.value;if(rm[k]===true)okFx("هفكّرك","");return prSave({...c,id:"cfg",rm})}
   if(t.dataset.prwg){const W=prWird();return prSave({...W,id:"wird",goal:+t.value||2})}
@@ -2277,7 +2302,7 @@ const prHijriP=day=>{const c=prCfg(),d=new Date(day+"T12:00:00Z");d.setUTCDate(d
   for(const ca of ["islamic-umalqura","islamic"]){try{const P=new Intl.DateTimeFormat("en-u-ca-"+ca+"-nu-latn",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d),g=t=>+((P.find(x=>x.type===t)||{}).value||0);return{y:g("year")||g("relatedYear"),m:g("month"),d:g("day")}}catch(e){}}return{y:0,m:0,d:0}};
 /* extra times */
 function prExtra(day){const T=prTimes(day),N=prTimes(prAdd(day,1)),night=N[0]-T[4];
-  return [["الإمساك",T[0]-10*6e4,"قبل الفجر بـ 10 دقايق"],["الضحى",T[1]+15*6e4,"من بعد الشروق بربع ساعة"],["نص الليل",T[4]+night/2,""],["الثلث الأخير",T[4]+night*2/3,"بيبدأ"]]}
+  return [["الضحى",T[1]+15*6e4,"من بعد الشروق بربع ساعة"],["نص الليل",T[4]+night/2,"بين المغرب والفجر"],["الثلث الأخير",T[4]+night*2/3,"بيبدأ"]]}
 /* sunnah per prayer */
 const PR_SUN={f:[["fb","السنة قبلها"]],d:[["db","قبلها"],["da","بعدها"]],m:[["ma","السنة بعدها"]],i:[["ia","السنة بعدها"]]},PR_SUN_X=[["duha","الضحى"],["witr","الوتر"],["qiyam","قيام الليل"]];
 const prSunOn=()=>prCfg().sun!==false;
@@ -2434,6 +2459,95 @@ function prMonthHtml(){const today=prDayOf(Date.now()),ms=today.slice(0,8)+"01",
    <button type="button" class="hbBtn good noPrint" data-pr="print">🖨️ احفظه PDF أو اطبعه</button></div>`}
 function prPrint(){document.body.classList.add("prPrint");setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove("prPrint"),800)},50)}
 const prBackHtml=to=>`<button type="button" class="prBack" data-prt="${to||"today"}"><i class="ph ph-arrow-right"></i> رجوع</button>`;
+/* ================= v37: رمضان · الزكاة · الصدقات · الصلاة الجاية على الرئيسية ================= */
+/* Gregorian day (Cairo "YYYY-MM-DD") of a Hijri date, using the same calendar as the rest of the app (Umm al-Qura + the user's ±1 day) */
+function prDayOfHijri(y,m,d){const today=prDayOf(Date.now()),T=prHijriP(today),est=Math.round(((y-T.y)*354.367+(m-T.m)*29.53+(d-T.d)));
+  for(let k=0;k<=8;k++)for(const s of k?[1,-1]:[1]){const day=prAdd(today,est+s*k),H=prHijriP(day);if(H.y===y&&H.m===m&&H.d===d)return day}return null}
+const prDaysTo=day=>prDiff(day,prDayOf(Date.now()));
+const prFmtLong=day=>new Date(day+"T12:00:00Z").toLocaleDateString("ar-EG-u-nu-latn",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+/* next Ramadan (or the current one) */
+function prRamadan(){const today=prDayOf(Date.now()),H=prHijriP(today);
+  if(H.m===9){const st=prDayOfHijri(H.y,9,1),end=prDayOfHijri(H.y,10,1);return{now:1,day:H.d,start:st,eid:end,y:H.y}}
+  const y=H.m<9?H.y:H.y+1,st=prDayOfHijri(y,9,1);return{now:0,start:st,left:st?prDaysTo(st):null,y}}
+const prLeftTxt=n=>n===0?"النهارده":n===1?"بكرة":n===2?"بعد يومين":n<=10?"باقي "+n+" أيام":"باقي "+n+" يوم";
+function prRamadanHtml(){const R=prRamadan(),today=prDayOf(Date.now()),T=prTimes(today),now=Date.now();if(!R.start)return "";
+  if(!R.now){if(R.left>120)return "";
+    return `<div class="hbCard prRmd"><div class="prRmdN"><b class="num">${R.left}</b><span>${R.left===1?"يوم":R.left<=10?"أيام":"يوم"}</span></div><div><h4>🌙 باقي على رمضان ${R.y} هـ</h4><p class="hbSub">أول يوم: <b>${esc(prFmtLong(R.start))}</b></p>
+     <p class="hbSub prNote">بالحساب الفلكي، والمعهد القومي للبحوث الفلكية متوقع نفس اليوم. دار الإفتاء بتعلن الرسمي ليلة الرؤية (${esc(prDN(prAdd(R.start,-1)))}).</p></div></div>`}
+  const F=prFast(),fasted=Object.keys(F.days).filter(d=>R.start&&d>=R.start&&d<=today).length,iftar=T[4],suhoor=prTimes(prAdd(today,1))[0],before=now<iftar,left=Math.max(0,Math.round(((before?iftar:suhoor)-now)/6e4));
+  return `<div class="hbCard prRmd on"><h4>🌙 اليوم ${R.day} من رمضان</h4>
+   <div class="prRmdT"><div><small>${before?"الفطار (المغرب)":"السحور لحد أذان الفجر"}</small><b class="num">${esc(prHM(before?iftar:suhoor))}</b><span class="num">بعد ${left>=60?Math.floor(left/60)+" س ":""}${left%60} د</span></div>
+    <div><small>صمت</small><b class="num">${fasted}</b><span>من ${R.day} يوم</span></div></div>
+   <button type="button" class="hbBtn ${F.days[today]?"ghost":"good"}" data-prfast="${today}">${F.days[today]?"✓ صايم النهارده":"✅ أنا صايم النهارده"}</button>
+   <button type="button" class="hbBtn ghost" data-prt="imsak">📅 إمساكية رمضان</button>
+   <p class="hbSub prNote">دار الإفتاء: الإمساك عن الأكل مع أذان الفجر.</p></div>`}
+function prImsakHtml(){const R=prRamadan(),st=R.start;if(!st)return prBackHtml()+`<div class="hbCard"><p class="hbSub">مش قادر أحسب رمضان دلوقتي.</p></div>`;
+  const end=R.eid||prDayOfHijri(R.y,10,1)||prAdd(st,30),rows=[],today=prDayOf(Date.now());
+  for(let d=st,i=1;d<end&&i<=30;d=prAdd(d,1),i++){const T=prTimes(d),fast=Math.round((T[4]-T[0])/6e4);rows.push(`<tr class="${d===today?"t":""}"><td>${i}<small>${esc(new Date(d+"T12:00:00Z").toLocaleDateString("ar-EG-u-nu-latn",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"}))}</small></td><td class="num">${esc(prHM(T[0]).replace(/ [صم]$/,""))}</td><td class="num">${esc(prHM(T[2]).replace(/ [صم]$/,""))}</td><td class="num">${esc(prHM(T[3]).replace(/ [صم]$/,""))}</td><td class="num">${esc(prHM(T[4]).replace(/ [صم]$/,""))}</td><td class="num">${esc(prHM(T[5]).replace(/ [صم]$/,""))}</td><td class="num">${Math.floor(fast/60)}:${String(fast%60).padStart(2,"0")}</td></tr>`)}
+  return `${prBackHtml()}<div class="hbCard prMonth"><h4>إمساكية رمضان ${R.y} هـ — القاهرة</h4><p class="hbSub">الإمساك مع أذان الفجر · الفطار مع أذان المغرب. الأيام بالحساب الفلكي ولو دار الإفتاء أعلنت غير كده عدّل من «الإعدادات ← التاريخ الهجري».</p>
+   <div class="prTblW"><table class="prTbl"><thead><tr><th>اليوم</th><th>الفجر</th><th>الضهر</th><th>العصر</th><th>المغرب</th><th>العشا</th><th>ساعات الصيام</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+   <button type="button" class="hbBtn good noPrint" data-pr="print">🖨️ احفظها PDF أو اطبعها</button></div>`}
+/* ---------- الصدقات ---------- */
+const PR_SDK="صدقة وزكاة";
+const prSdTx=()=>S.txs.filter(x=>x.type==="out"&&x.cat===PR_SDK);
+function prSdHtml(){const today=ymd(new Date()),m=today.slice(0,7),L=prSdTx(),mon=L.filter(x=>String(x.date).slice(0,7)===m),sd=mon.filter(x=>x.sc!=="زكاة المال"),sum=a=>a.reduce((s,x)=>s+(+x.amount||0),0);
+  const g=+(prIt("sdq")||{}).goal||0,tot=sum(sd),prev=L.filter(x=>String(x.date).slice(0,7)===ymd(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)).slice(0,7)&&x.sc!=="زكاة المال");
+  return `<div class="hbCard"><h4>🤲 صدقاتي</h4><div class="prSdTop"><div><small>الشهر ده</small><b class="num">${esc(money(tot))}</b></div><div><small>الشهر اللي فات</small><b class="num">${esc(money(sum(prev)))}</b></div></div>
+   ${g?`<i class="prProg big"><em style="width:${Math.min(100,tot/g*100)}%"></em></i><p class="hbSub">هدفك ${esc(money(g))} — ${tot>=g?"✅ وصلت له، ربنا يتقبّل":"فاضل "+esc(money(g-tot))}</p>`:""}
+   <div class="prSdF"><input type="text" inputmode="decimal" autocomplete="off" min="0" class="fld num" id="sdA" placeholder="المبلغ"><select class="fld" id="sdAcc">${accs().map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</select></div>
+   <select class="fld" id="sdSc" style="margin-top:8px">${["صدقة","زكاة الفطر","كفارة أو نذر"].map(x=>`<option>${x}</option>`).join("")}</select>
+   <button type="button" class="hbBtn good" data-prsd="add">🤲 سجّل صدقة</button>
+   <p class="hbSub">بتتسجّل مصروف في قسم «${PR_SDK}» وبتتخصم من الحساب اللي اخترته. أي مصروف تسجّله من الرئيسية في القسم ده بيظهر هنا.</p>
+   <details class="prMore"><summary>هدف شهري</summary><label class="prOpt"><span>هدفي في الشهر</span><input type="text" inputmode="decimal" autocomplete="off" min="0" class="fld num" data-prsdg="1" value="${g?fmtIn(g):""}" placeholder="مثلًا 500"></label></details>
+   ${mon.length?`<div class="prSdL">${mon.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,8).map(x=>`<div><span>${esc(x.sc||"صدقة")}${x.note?" · "+esc(x.note):""}<small>${esc(x.date)}</small></span><b class="num">${esc(money(+x.amount))}</b></div>`).join("")}</div>`:""}</div>`}
+async function prSdAdd(kind,amount,acc,note){const a=Math.round((toNum(amount)||0)*100)/100;if(!(a>0))return toast("اكتب المبلغ الأول");
+  const t={id:uid(),type:"out",amount:a,cat:PR_SDK,acc:acc||"cash",note:(note||"").slice(0,80),date:ymd(new Date()),ts:Date.now(),sc:kind};await put("txs",t);return t}
+/* ---------- الزكاة ---------- */
+const PR_ZK_IN=["دهب","فلوس في البنك","شهادات أو أسهم"];
+const prZk=()=>prIt("zk")||{id:"zk"};
+function prZkYear(){const H=prHijriP(prDayOf(Date.now())),start=prDayOfHijri(H.y,1,1),due=prDayOfHijri(H.y+1,1,1);return{y:H.y,start,due}}
+/* everything the calculation uses, line by line (each line can be switched off by the user) */
+function prZkLines(){const Z=prZk(),off=Z.off||{},L=[];
+  accs().forEach(([k,n])=>L.push({id:"acc:"+k,g:"cash",name:n,v:Math.max(0,bal(k)),sign:1}));
+  S.assets.forEach(a=>L.push({id:"as:"+a.id,g:"asset",name:a.name||a.kind,kind:a.kind,v:Math.max(0,+a.value||0),sign:1,def:PR_ZK_IN.includes(a.kind)}));
+  S.debts.filter(d=>!d.closed&&remOf(d)>0).forEach(d=>L.push({id:"db:"+d.id,g:d.kind==="lent"?"lent":"owe",name:d.name,v:remOf(d),sign:d.kind==="lent"?1:-1,def:true}));
+  (Z.extra||[]).forEach((x,i)=>L.push({id:"ex:"+i,g:"extra",name:x.n||"فلوس تانية",v:Math.max(0,+x.v||0),sign:1,def:true}));
+  L.forEach(x=>{x.on=x.id in off?!off[x.id]:(x.def!==undefined?x.def:true)});return L}
+function prZkCalc(){const Z=prZk(),Y=prZkYear(),L=prZkLines(),p21=+Z.p21||0,nisab=p21>0?Math.round(85*p21*100)/100:0;
+  const paid=prSdTx().filter(x=>x.sc==="زكاة المال"&&Y.start&&x.date>=Y.start&&x.date<(Y.due||"9")).reduce((s,x)=>s+(+x.amount||0),0);
+  const net=L.filter(x=>x.on).reduce((s,x)=>s+x.sign*x.v,0),base=Math.max(0,net+paid);   /* zakat paid early this year left the accounts, so it is added back once */
+  const reached=nisab>0&&base>=nisab,zakat=reached?Math.round(base*0.025*100)/100:0;return{Z,Y,L,p21,nisab,paid,net,base,reached,zakat,left:Math.max(0,Math.round((zakat-paid)*100)/100)}}
+function prZkHtml(){const C=prZkCalc(),{Z,Y,L}=C,dl=Y.due?prDaysTo(Y.due):null;
+  const grp=(g,t,note)=>{const A=L.filter(x=>x.g===g);if(!A.length)return "";return `<div class="prZkG"><small>${t}${note?` <i>${note}</i>`:""}</small>${A.map(x=>`<label class="prZkL${x.on?"":" off"}"><input type="checkbox" data-przk="${esc(x.id)}" ${x.on?"checked":""}><span>${esc(x.name)}${x.kind?`<small>${esc(x.kind)}</small>`:""}</span><b class="num">${x.sign<0?"−":""}${esc(money(x.v))}</b></label>`).join("")}</div>`};
+  return `<div class="hbCard prZkH"><h4>💰 زكاة سنة ${Y.y} هـ</h4>
+   <p class="hbSub">الحول: من <b>1 محرم ${Y.y}</b> (${esc(Y.start?prFmtLong(Y.start):"—")}) لـ <b>1 محرم ${Y.y+1}</b> (${esc(Y.due?prFmtLong(Y.due):"—")}).</p>
+   ${dl!=null?`<div class="prZkDue"><b class="num">${dl}</b><span>${dl===0?"النهارده يوم زكاتك":dl===1?"يوم فاضل على يوم الزكاة":"يوم فاضلين على يوم الزكاة"}</span></div>`:""}</div>
+  <div class="hbCard"><h4>1) سعر جرام الدهب عيار 21 النهارده</h4><label class="prOpt"><span>بالجنيه</span><input type="text" inputmode="decimal" autocomplete="off" min="0" class="fld num" data-prp21="1" value="${C.p21?fmtIn(C.p21):""}" placeholder="مثلًا 3900"></label>
+   ${Z.p21at?`<p class="hbSub">آخر تحديث للسعر: ${esc(new Date(Z.p21at).toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"long"}))} — حدّثه يوم الزكاة.</p>`:""}
+   <p class="hbSub">النصاب = قيمة 85 جرام دهب عيار 21 (دار الإفتاء المصرية)${C.nisab?` = <b class="num">${esc(money(C.nisab))}</b>`:""}.</p></div>
+  <div class="hbCard"><h4>2) فلوسك اللي عليها زكاة</h4><p class="hbSub">من التطبيق نفسه. شيل العلامة من أي حاجة مش عليها زكاة.</p>
+   ${grp("cash","الحسابات")}${grp("asset","الأصول","الدهب والشهادات والفلوس عليها زكاة. البيت والعربية والأجهزة اللي بتستخدمها مش عليها، إلا لو للتجارة.")}${grp("lent","فلوس ليك عند الناس","عليها زكاة لو متوقع ترجع")}${grp("owe","ديون عليك","بتتخصم لو لازم تتسدد")}${grp("extra","حاجات زيادة")}
+   <div class="prSdF"><input class="fld" id="zkXn" placeholder="حاجة تانية (مثلًا دهب في البيت)"><input type="text" inputmode="decimal" autocomplete="off" class="fld num" id="zkXv" placeholder="قيمتها"></div><button type="button" class="prB" data-przkx="add" style="margin-top:8px;width:100%">➕ ضيف</button></div>
+  <div class="hbCard prZkR"><h4>3) زكاتك</h4>
+   <div class="prZkRow"><span>صافي فلوسك</span><b class="num">${esc(money(C.net))}</b></div>
+   ${C.paid?`<div class="prZkRow"><span>+ زكاة دفعتها بدري السنة دي</span><b class="num">${esc(money(C.paid))}</b></div><div class="prZkRow"><span>= المبلغ اللي بتتحسب عليه الزكاة</span><b class="num">${esc(money(C.base))}</b></div>`:""}
+   <div class="prZkRow"><span>النصاب</span><b class="num">${C.nisab?esc(money(C.nisab)):"اكتب سعر الدهب"}</b></div>
+   ${!C.nisab?`<p class="prZkBig wait">اكتب سعر جرام الدهب عيار 21 الأول</p>`:C.reached?`<div class="prZkBig"><small>زكاتك (ربع العشر = 2.5%)</small><b class="num">${esc(money(C.zakat))}</b>${C.paid?`<span>دفعت ${esc(money(C.paid))} · فاضل <b class="num">${esc(money(C.left))}</b></span>`:""}</div>`:`<p class="prZkBig no">فلوسك أقل من النصاب — مفيش زكاة مال عليك دلوقتي</p>`}
+   ${C.reached&&C.left>0?`<div class="prSdF"><input type="text" inputmode="decimal" autocomplete="off" class="fld num" id="zkPa" value="${fmtIn(C.left)}"><select class="fld" id="zkAcc">${accs().map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</select></div><button type="button" class="hbBtn good" data-przkpay="1">💸 دفعت الزكاة</button>`:""}
+   <p class="hbSub prNote">الحساب ده بفلوسك النهارده، وقيمتك الحقيقية هي اللي هتبقى معاك يوم ${Y.due?esc(prFmtLong(Y.due)):"1 محرم"}. افتح الصفحة دي يومها وحدّث سعر الدهب.<br>شرط الحول: تكون فلوسك بالغة النصاب في أول السنة وفي آخرها. لو وصلت للنصاب في نص السنة، حولك بيبدأ من اليوم ده. لو عندك حالة خاصة (تجارة، مال شركة، دين متعثر) اسأل دار الإفتاء على 107.</p></div>
+  <div class="hbCard"><label class="prOpt"><span>🔔 فكّرني يوم الزكاة وقبلها بـ 3 أيام (10 الصبح)</span><input type="checkbox" data-przkrm="1" ${Z.rm!==false?"checked":""}></label>${fbPushEnv()!=="ok"?`<p class="hbSub">التذكير محتاج إشعارات التطبيق تبقى شغالة.</p>`:""}</div>
+  ${prSdHtml()}`}
+async function prZkSet(ch){const Z=prZk();await prSave({...Z,id:"zk",...ch})}
+/* ---------- الصلاة الجاية + رمضان على الرئيسية ---------- */
+function prNearDraw(){try{const v=$("v-home"),hero=v&&v.querySelector(".hero");if(!hero)return;let el=$("prNear");const c=prCfg();if(!c.start){if(el)el.remove();return}
+  const now=Date.now(),today=prDayOf(now);let nx=null;for(const k of PR_K){const t=prStart(today,k);if(t>now){nx={k,t,day:today};break}}if(!nx)nx={k:"f",t:prStart(prAdd(today,1),"f"),day:prAdd(today,1)};
+  const left=Math.max(0,Math.round((nx.t-now)/6e4)),R=prRamadan(),cur=PR_K.slice().reverse().find(k=>now>=prStart(today,k)&&now<prEnd(today,k)),curSt=cur?prSt(today,cur,now):null;
+  if(!el){el=document.createElement("button");el.type="button";el.id="prNear";el.className="fbNear prNear rp";el.onclick=()=>{prTab="today";prOpen()};hero.insertAdjacentElement("afterend",el)}
+  el.innerHTML=`<i class="ph-fill ph-mosque"></i><span>${curSt==="now"?"⏳ "+esc(prName(cur,today))+" لسه ماتسجلتش":esc(prName(nx.k,nx.day))+" "+esc(prHM(nx.t))}</span><b>${curSt==="now"?"سجّلها":"بعد "+(left>=60?Math.floor(left/60)+" س ":"")+(left%60)+" د"}${R.now?" · 🌙 "+R.day+" رمضان":R.start&&R.left!=null&&R.left<=90?" · 🌙 رمضان بعد "+R.left+" يوم":""}</b>`}catch(e){}}
+if(location.protocol==="file:")Object.assign(window.__T||(window.__T={}),{prHijriP,prAdd,prDayOf});
+/* no pinch / double-tap zoom (owner) — iOS ignores user-scalable, so block the gesture itself */
+["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 $("prB").onclick=()=>prOpen();
 
 
@@ -2457,16 +2571,16 @@ async function fbPushOff(){try{const reg=await navigator.serviceWorker.ready,sub
 async function fbPushTest(quiet){try{const j=await fbPushPost("test",{endpoint:localStorage.getItem(fbPushLS)});if(!(j.sent||[]).some(x=>x>=200&&x<300))throw 0;if(!quiet)toast("اتبعت — هيوصلك إشعار دلوقتي")}catch(e){if(!quiet)toast("الإشعار مااتبعتش، دوس «إيقاف» وشغّلها تاني")}}
 /* keep the server's copy fresh (new token on the phone, reinstall…) */
 async function fbPushRefresh(){try{if(fbPushEnv()!=="ok"||Notification.permission!=="granted"||!localStorage.getItem(fbPushLS))return;const last=+localStorage.getItem(fbPushLS+"-t")||0;if(Date.now()-last<864e5)return;await fbPushSub()}catch(e){}}
-if(/^#(pr|fb|du|fbm=\d+)$/.test(location.hash))deepLink(location.hash);
+if(/^#(pr|fb|du|zk|fbm=\d+)$/.test(location.hash))deepLink(location.hash);
 /* in-app reminders for favourite teams (while the app is open) */
-async function fbRemind(){if(!S.fav||!S.fav.length||document.visibilityState!=="visible")return;fbNearDraw();if(localStorage.getItem(fbPushLS))return;
+async function fbRemind(){if(document.visibilityState==="visible")prNearDraw();if(!S.fav||!S.fav.length||document.visibilityState!=="visible")return;fbNearDraw();if(localStorage.getItem(fbPushLS))return;
   for(const f of S.fav){if(f.alert===false)continue;let i;try{i=await fbTeamInfo(f)}catch(e){continue}const n=i&&i.next;if(!n||!(n.t>0))continue;const m=(n.t-Date.now())/6e4;
     for(const [k,lo,hi,txt] of [["30",0.5,35,"بعد حوالي نص ساعة"],["0",-10,0.5,"بدأ دلوقتي"]]){if(m<=hi&&m>lo){const key="fbr:"+n.id+":"+k;if(localStorage.getItem(key))continue;localStorage.setItem(key,"1");
       okCard({title:`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,icon:"soccer-ball",color:"#2ee6c5",cat:`${n.league||""} · ${txt}`,amount:null,secLbl:"شوف الماتشات",sec:()=>{fbTab="today";fbDay=0;fbOpen()}});snd("in");
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.14c",NEWS=["🧭 البوصلة اتصلحت: بقت بتلف في الاتجاه الصح ومن غير ما تقفز عند الشمال","🧭 علامة ثابتة فوق: لف بجسمك لحد ما الكعبة تيجي عندها، ومعاها اتجاه موبايلك بالدرجة عشان تتأكد"];
+const APPV="2026.12.14d",NEWS=["🌙 عدّاد رمضان: أول يوم الإتنين 8 فبراير 2027 (نفس توقّع المعهد القومي للبحوث الفلكية)، وفي رمضان: الفطار والسحور والإمساكية","💰 حاسبة الزكاة: من 1 محرم لـ 1 محرم، النصاب 85 جرام عيار 21، وتذكير يوم الزكاة","🤲 صدقاتي: سجّل صدقاتك وشوف إجمالي الشهر","🕌 الصلاة الجاية بقت على الرئيسية"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -2643,7 +2757,7 @@ function render(){
   anim($("homeDonut"),donut("h",byCat(mT),sum(mT,"out")));
   const all=sorted();
   $("recent").innerHTML=all.length?visTx(all).slice(0,6).map(txRow).join(""):`<div class="empty"><i class="ph ph-receipt"></i>لسه ما سجلتش أي حاجة.<br>ابدأ بأول مصروف، هياخد منك ثانيتين.<div class="cta"><button class="btn rp" data-q="out"><i class="ph ph-plus"></i> سجّل أول مصروف</button></div></div>`;
-  renderLog(all);renderAssets();renderReport();renderHomeX();renderPlan();
+  renderLog(all);renderAssets();renderReport();renderHomeX();renderPlan();prNearDraw();
 }
 function renderWeek(){
   const t=today0(),days=[...Array(7)].map((_,i)=>{const d=new Date(t);d.setDate(t.getDate()-6+i);const k=ymd(d);return{d,v:S.txs.reduce((s,x)=>s+(x.type==="out"&&x.date===k?+x.amount:0),0)}});
@@ -3333,11 +3447,11 @@ let ly=0;addEventListener("scroll",()=>{const y=scrollY;$("top").classList.toggl
 const TITLES={home:"",log:"المعاملات",plan:"خطتي",report:"التقارير",assets:"ثروتي"};
 function greet(){const h=new Date().getHours();return h<12?"صباح الخير":h<18?"أهلًا بيك":"مساء الخير"}
 /* links from notifications: #pr (prayer), #fb (football), #fbm=<LiveScore id> (that match), #du (my duas) */
-function deepLink(h){h=String(h||"").replace(/^.*#/,"");if(!/^(pr|fb|du|fbm=\d+)$/.test(h))return false;
+function deepLink(h){h=String(h||"").replace(/^.*#/,"");if(!/^(pr|fb|du|zk|fbm=\d+)$/.test(h))return false;
   try{history.replaceState(null,"",location.pathname+location.search+"#home")}catch(e){}
   setTimeout(async()=>{try{
     if($("hbView")&&typeof hbClose==="function")hbClose();if($("prView")&&h.startsWith("fb"))prClose();if($("fbView")&&!h.startsWith("fb"))fbClose();
-    if(h==="pr")return prOpen();if(h==="du"){prTab="du";return prOpen()}
+    if(h==="pr")return prOpen();if(h==="du"){prTab="du";return prOpen()}if(h==="zk"){prTab="zk";return prOpen()}
     fbTab="mine";if(!$("fbView"))fbOpen();if(h==="fb")return;
     const id=h.slice(4),j=await fbSrv("a=match&id="+id,"lm:"+id,1),m={id:"ls"+id,lsid:id,src:"ls",t:j.t,league:fbLg(j.lg,j.cn),state:j.state,h:{n:j.h.n,l:j.h.i,s:j.hs},a:{n:j.a.n,l:j.a.i,s:j.as}};
     fbMx[m.id]=m;fbMatch={m,tab:"ev"};fbDraw()}catch(e){}},mode==="loading"?900:60);return true}
