@@ -1474,6 +1474,15 @@ body.hbOn{overflow:hidden}
 .prNear i{color:#f5c86b}
 </style>
 <style>html,body{touch-action:pan-x pan-y}</style>
+<style>
+.prZkV{display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center}.prZkV small{opacity:.7;font-size:12px}.prZkV>b{font-size:19px}.prZkV span{font-size:13.5px;line-height:1.7}.prZkV i{font-style:normal;font-size:12px;opacity:.7;line-height:1.6}
+.prZkV.yes{border-color:rgba(46,230,197,.5)!important;background:linear-gradient(160deg,rgba(46,230,197,.16),rgba(46,230,197,.04))!important}.prZkVn{font-size:36px;font-weight:800;color:#2ee6c5;line-height:1.1}
+.prZkV.no{border-color:rgba(245,200,107,.4)!important}.prZkV.wait>b{font-size:15px;opacity:.8}
+.prZkP{display:flex;align-items:baseline;gap:8px;margin:4px 0}.prZkP b{font-size:30px;color:#f5c86b}.prZkP span{opacity:.7}
+.prZkW summary{list-style:none;cursor:pointer}.prZkW summary::-webkit-details-marker{display:none}.prZkW summary h4{margin:0}.prZkW summary h4::after{content:" ▾";opacity:.6}.prZkW[open] summary h4::after{content:" ▴"}
+.prZkWl{list-style:none;margin:8px 0 0;padding:0}.prZkWl li{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.prZkWl li b{font-size:14px}.prZkWl li small{font-size:12px;opacity:.7;line-height:1.6}.prZkWl li.n b{color:#ff8597}.prZkWl li.y b{color:#2ee6c5}
+</style>
+<style>.prQTilt{margin:8px 0;padding:10px 12px;border-radius:14px;background:rgba(245,200,107,.14);border:1px solid rgba(245,200,107,.4);font-size:13.5px;line-height:1.7;font-weight:700}.prQFix summary{list-style:none;cursor:pointer}.prQFix summary::-webkit-details-marker{display:none}.prQFix summary h4{margin:0}</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -2079,7 +2088,7 @@ function prDraw(){const v=$("prView");if(!v)return;const c=prCfg();let b;
   if(prTab!=="qibla"&&prQOn)prQOff();if(prTab!=="sb")prSbFlush();
   const F={qada:prQadaHtml,rep:prRepHtml,set:prSetHtml,dk:prDkHtml,qs:()=>prWirdHtml()+prFastHtml(),du:prDuHtml,safar:prSafarHtml,sb:prSbHtml,qibla:prQiblaHtml,month:prMonthHtml,zk:prZkHtml,imsak:prImsakHtml};
   if(!c.start&&!["dk","du","safar","sb","qibla","month","zk","imsak"].includes(prTab))b=prWelcome();else b=(F[prTab]||prTodayHtml)();
-  const y=v.scrollTop;v.innerHTML=prShell(b);v.scrollTop=y}
+  const y=v.scrollTop;v.innerHTML=prShell(b);v.scrollTop=y;if(prTab==="zk"&&!prZkBusy)setTimeout(()=>prZkAuto(0),0)}
 function prWelcome(){const day=prDayOf(Date.now()),T=prTimes(day);
   return `<div class="hbCard prHero">${prHeadHtml(day)}</div>${prRamadanHtml()}${prQuickHtml(day)}
   <div class="hbCard"><h4>🕌 تابع صلاتك</h4><p class="hbSub" style="line-height:1.8">سجّل كل صلاة صليتها بدوسة. الصلاة اللي يجي وقت اللي بعدها وانت ماسجلتهاش بتتحسب <b>فاتتك</b> لوحدها وتنزل في قايمة القضاء، ولما تقضيها تعلّم عليها. المواعيد على القاهرة بطريقة الهيئة المصرية العامة للمساحة.</p>
@@ -2206,6 +2215,12 @@ async function prClick2(e){const t=e.target;let b;
   if(b=t.closest("[data-prdusay]"))return prDuSay(b.dataset.prdusay);
   if(b=t.closest("[data-prsd]")){const x=await prSdAdd($("sdSc").value,$("sdA").value,$("sdAcc").value);if(x){prDraw();snd("in");okFx("تقبّل الله 🤲",x.sc+" "+money(x.amount))}return}
   if(b=t.closest("[data-przkx]")){const n=($("zkXn").value||"").trim().slice(0,40),v=toNum($("zkXv").value);if(!(v>0))return toast("اكتب القيمة");const Z=prZk();await prZkSet({extra:[...(Z.extra||[]),{n:n||"فلوس تانية",v}]});return okFx("اتضافت","")}
+  if(b=t.closest("[data-przkauto]"))return prZkAuto(1);
+  if(b=t.closest("[data-prqfix]")){const k=b.dataset.prqfix;
+    if(k==="flip"){prQOffSet(prQOffGet()+180);prDraw();return okFx("البوصلة اتقلبت 180°","لف لحد ما الكعبة تيجي عند العلامة")}
+    if(k==="reset"){prQOffSet(0);prDraw();return okFx("رجعت زي ما كانت","")}
+    if(k==="ref"){const v=toNum($("prQRef").value);if(!(v>=0&&v<=360))return toast("اكتب رقم من 0 لـ 360");if(prQRaw==null)return toast("شغّل البوصلة الأول وامسك الموبايل مفرود");
+      prQOffSet(v-prQRaw);prDraw();return okFx("البوصلة اتظبطت ✅","على الرقم "+Math.round(v)+"°")}}
   if(b=t.closest("[data-przkpay]")){const x=await prSdAdd("زكاة المال",$("zkPa").value,$("zkAcc").value,"زكاة سنة "+prZkYear().y+" هـ");if(x){prDraw();snd("in");okFx("تقبّل الله 🤲","اتسجّلت زكاة "+money(x.amount))}return}
   if(b=t.closest("[data-prdued]")){prDuEdit=b.dataset.prdued;prDraw();const v=$("prView");if(v)v.scrollTop=0;return}
   if(b=t.closest("[data-prdur]")){$("duT").value=b.dataset.prdur;b.closest("details").open=false;return}
@@ -2222,7 +2237,7 @@ async function prChange(e){const t=e.target;
   if(t.dataset.prc==="late")return prSave({...prCfg(),id:"cfg",late:t.checked});
   if(t.dataset.prc==="sun")return prSave({...prCfg(),id:"cfg",sun:t.checked});
   if(t.dataset.przk){const Z=prZk(),off={...(Z.off||{})};off[t.dataset.przk]=!t.checked;return prZkSet({off})}
-  if(t.dataset.prp21){const v=Math.round((toNum(t.value)||0)*100)/100;return prZkSet({p21:v>0?v:0,p21at:Date.now()})}
+  if(t.dataset.prp21){const v=Math.round((toNum(t.value)||0)*100)/100;if(!(v>0))return;return prZkSet({p21:v,p21at:Date.now(),p21src:"manual"})}
   if(t.dataset.przkrm)return prZkSet({rm:t.checked});
   if(t.dataset.prsdg){const v=Math.max(0,toNum(t.value)||0),o=prIt("sdq")||{id:"sdq"};return prSave({...o,id:"sdq",goal:v})}
   if(t.dataset.prc==="goal")return prSave({...prCfg(),id:"cfg",goal:+t.value||0});
@@ -2348,23 +2363,39 @@ function prSbTap(){prSbN++;prSbPend++;const e=$("prSbN");if(e)e.textContent=prSb
 async function prSbFlush(){if(!prSbPend)return;const day=prDayOf(Date.now()),R=prIt("t"+day)||{id:"t"+day,day,n:0},n=prSbPend;prSbPend=0;await put("pr",{...R,id:"t"+day,day,n:(R.n||0)+n})}
 /* ---------- القبلة ---------- */
 const PR_QIBLA=(()=>{const R=Math.PI/180,a=30.0444*R,b=21.4225*R,dl=(39.8262-31.2357)*R;return(Math.atan2(Math.sin(dl),Math.cos(a)*Math.tan(b)-Math.sin(a)*Math.cos(dl))/R+360)%360})();
-let prQH=null,prQOn=0,prQS=null,prQRot=0,prQAcc=null;
+/* the phone compass points to MAGNETIC north; Cairo declination ≈ 4.6° east (WMM 2026) → true = magnetic + 4.6 */
+const PR_DECL=4.6;
+let prQH=null,prQOn=0,prQS=null,prQRot=0,prQAcc=null,prQBeta=null,prQRaw=null;
+/* per-device correction (this phone only — another phone may not need it) */
+const prQOffGet=()=>{const v=+localStorage.getItem("pr-qoff");return isFinite(v)?v:0};
+const prQOffSet=v=>{v=((Math.round(v)%360)+360)%360;if(v)localStorage.setItem("pr-qoff",String(v));else localStorage.removeItem("pr-qoff");prQS=null};
 /* the dial is a map (north up when the phone faces north). Phone heading comes from iOS webkitCompassHeading (degrees clockwise from true north,
    for the top edge of the phone); smoothed on the circle and rotated by the SHORTEST way, so crossing north (359°→1°) never spins the dial backwards */
 function prQiblaHtml(){const has=typeof DeviceOrientationEvent!=="undefined",Q=Math.round(PR_QIBLA);
   return `${prBackHtml()}<div class="hbCard prQb"><div class="prDialW"><i class="prDialTop" aria-hidden="true"></i><div class="prDial" id="prDial" style="transform:rotate(${prQRot}deg);--r:${prQRot}deg"><span class="n">ش</span><span class="e">ق</span><span class="s">ج</span><span class="w">غ</span><i class="prKaaba" style="transform:rotate(${PR_QIBLA}deg)"><b>🕋</b></i></div></div>
    <p class="prQbT" id="prQbT">${prQOn?"لف بجسمك ببطء لحد ما الكعبة 🕋 تيجي فوق عند العلامة":"القبلة من القاهرة: <b class=\"num\">"+Q+"°</b> من الشمال، يعني ناحية الجنوب الشرقي"}</p>
    <p class="hbSub num" id="prQbN">${prQOn&&prQS!=null?"موبايلك متوجه "+Math.round(prQS)+"° · القبلة "+Q+"°":""}</p>
+   <p class="prQTilt" id="prQTilt" hidden>📱 نيّم الموبايل — خليه مفرود على كفّك ووشّه لفوق، مش واقف. البوصلة بتلخبط لما الموبايل يبقى واقف أو مقلوب.</p>
    ${has&&!prQOn?`<button type="button" class="hbBtn good" data-pr="qibla-on">🧭 شغّل البوصلة</button>`:""}
-   <p class="hbSub" style="line-height:1.7">امسك الموبايل مفرود قدامك (موازي للأرض) وبعيد عن الحديد والمغناطيس وجراب الموبايل اللي فيه مغناطيس. لو الأرقام بتتنطط، حرّك الموبايل في الهوا على شكل رقم 8 عشان يتظبط.<br>تقدر تتأكد: افتح تطبيق «البوصلة» في الآيفون ولف لحد ما يكتب <b class="num">${Q}°</b> جنوب شرق.</p></div>`}
+   <p class="hbSub" style="line-height:1.7">امسك الموبايل مفرود قدامك (موازي للأرض) وطرفه اللي فوق ناحيتك بعيد عنك، وبعيد عن الحديد والمغناطيس وجراب الموبايل اللي فيه مغناطيس. لو الأرقام بتتنطط، حرّك الموبايل في الهوا على شكل رقم 8 عشان يتظبط.</p></div>
+  ${prQFixHtml()}`}
+function prQFixHtml(){const off=prQOffGet(),Q=Math.round(PR_QIBLA);
+  return `<details class="hbCard prQFix"${off?" open":""}><summary><h4>🔧 البوصلة طالعة عكس أو مش مظبوطة؟</h4></summary>
+   <p class="hbSub" style="line-height:1.8"><b>1)</b> افتح تطبيق «البوصلة» اللي في الآيفون، وامسك الموبايل مفرود في نفس المكان.<br><b>2)</b> شوف الرقم اللي مكتوب هناك، وارجع هنا بسرعة من غير ما تحرّك الموبايل، واكتبه:</p>
+   <div class="prSdF"><input type="text" inputmode="numeric" autocomplete="off" class="fld num" id="prQRef" placeholder="الرقم من بوصلة الآيفون (مثلًا 136)"><button type="button" class="prB good" data-prqfix="ref">✅ ظبّط عليه</button></div>
+   <p class="hbSub" style="line-height:1.8">لو بوصلة الآيفون نفسها طالعة صح والسهم هنا عكسها بالظبط:</p>
+   <button type="button" class="prB" data-prqfix="flip" style="width:100%">↕️ اقلب البوصلة 180°</button>
+   ${off?`<p class="hbSub">✅ متظبطة على الموبايل ده بـ <b class="num">${off}°</b>. <button type="button" class="prB bad" data-prqfix="reset">↩️ رجّعها زي ما كانت</button></p>`:""}
+   <p class="hbSub prNote">التظبيط ده بيتحفظ على الموبايل ده بس. لو بوصلة الآيفون نفسها غلط: شيل الجراب لو فيه مغناطيس، واتأكد إن «معايرة البوصلة» شغّالة من الإعدادات ← الخصوصية والأمان ← خدمات الموقع ← خدمات النظام.</p></details>`}
 function prQibla(e){let h=e.webkitCompassHeading;if(h==null||isNaN(h)){if(e.absolute&&e.alpha!=null)h=360-e.alpha;else return}
-  const so=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0);h=((h+so)%360+360)%360;prQH=h;
+  const so=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0);prQRaw=((h+so+PR_DECL)%360+360)%360;h=((prQRaw+prQOffGet())%360+360)%360;prQH=h;if(typeof e.beta==="number")prQBeta=e.beta;
   if(typeof e.webkitCompassAccuracy==="number")prQAcc=e.webkitCompassAccuracy;
   prQS=prQS==null?h:(prQS+(((h-prQS+540)%360)-180)*.25+360)%360;
   const d=$("prDial");if(!d)return prQOff();const want=-prQS;prQRot+=((want-prQRot)%360+540)%360-180;d.style.transform=`rotate(${prQRot}deg)`;d.style.setProperty("--r",prQRot+"deg");
   const diff=((PR_QIBLA-prQS+540)%360)-180,ok=Math.abs(diff)<5,t=$("prQbT"),n=$("prQbN");d.classList.toggle("ok",ok);
   if(t)t.innerHTML=ok?"✅ إنت متوجه للقبلة":(diff>0?"↪️ لف يمين":"↩️ لف شمال")+` <b class="num">${Math.round(Math.abs(diff))}°</b>`;
-  if(n)n.textContent="موبايلك متوجه "+Math.round(prQS)+"° · القبلة "+Math.round(PR_QIBLA)+"°"+(prQAcc!=null&&(prQAcc<0||prQAcc>20)?" · ⚠️ البوصلة مش دقيقة دلوقتي، حرّك الموبايل على شكل 8":"")}
+  if(n)n.textContent="موبايلك متوجه "+Math.round(prQS)+"° · القبلة "+Math.round(PR_QIBLA)+"°"+(prQAcc!=null&&(prQAcc<0||prQAcc>20)?" · ⚠️ البوصلة مش دقيقة دلوقتي، حرّك الموبايل على شكل 8":"");
+  const tw=$("prQTilt");if(tw)tw.hidden=!(prQBeta!=null&&Math.abs(prQBeta)>60)}
 async function prQOnF(){try{if(typeof DeviceOrientationEvent.requestPermission==="function"){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted")return toast("لازم توافق على الحساس عشان البوصلة")}
   prQOn=1;prQS=null;if("ondeviceorientationabsolute"in window)addEventListener("deviceorientationabsolute",prQibla);else addEventListener("deviceorientation",prQibla);prDraw();
   setTimeout(()=>{if(prQH==null){const t=$("prQbT");if(t)t.textContent="الجهاز ده مفيهوش بوصلة — استخدم الاتجاه المكتوب ("+Math.round(PR_QIBLA)+"° جنوب شرق)"}},2500)}catch(e){toast("البوصلة مش متاحة على الجهاز ده")}}
@@ -2504,12 +2535,13 @@ async function prSdAdd(kind,amount,acc,note){const a=Math.round((toNum(amount)||
   const t={id:uid(),type:"out",amount:a,cat:PR_SDK,acc:acc||"cash",note:(note||"").slice(0,80),date:ymd(new Date()),ts:Date.now(),sc:kind};await put("txs",t);return t}
 /* ---------- الزكاة ---------- */
 const PR_ZK_IN=["دهب","فلوس في البنك","شهادات أو أسهم"];
+const PR_ZK_WHY={"دهب":"عليه زكاة لو ادخار — لو دهب زينة بيتلبس شيل العلامة","فلوس في البنك":"عليها زكاة","شهادات أو أسهم":"عليها زكاة بقيمتها","شقة أو عقار":"مش عليها زكاة — إلا لو شاريها عشان تبيعها (تجارة)","قطعة أرض":"مش عليها زكاة — إلا لو شاريها عشان تبيعها (تجارة)"};
 const prZk=()=>prIt("zk")||{id:"zk"};
 function prZkYear(){const H=prHijriP(prDayOf(Date.now())),start=prDayOfHijri(H.y,1,1),due=prDayOfHijri(H.y+1,1,1);return{y:H.y,start,due}}
 /* everything the calculation uses, line by line (each line can be switched off by the user) */
 function prZkLines(){const Z=prZk(),off=Z.off||{},L=[];
   accs().forEach(([k,n])=>L.push({id:"acc:"+k,g:"cash",name:n,v:Math.max(0,bal(k)),sign:1}));
-  S.assets.forEach(a=>L.push({id:"as:"+a.id,g:"asset",name:a.name||a.kind,kind:a.kind,v:Math.max(0,+a.value||0),sign:1,def:PR_ZK_IN.includes(a.kind)}));
+  S.assets.forEach(a=>L.push({id:"as:"+a.id,g:"asset",name:a.name||a.kind,kind:a.kind,v:Math.max(0,+a.value||0),sign:1,def:PR_ZK_IN.includes(a.kind),why:PR_ZK_WHY[a.kind]||(PR_ZK_IN.includes(a.kind)?"عليه زكاة":"استعمال شخصي — مش عليه زكاة، إلا لو للتجارة")}));
   S.debts.filter(d=>!d.closed&&remOf(d)>0).forEach(d=>L.push({id:"db:"+d.id,g:d.kind==="lent"?"lent":"owe",name:d.name,v:remOf(d),sign:d.kind==="lent"?1:-1,def:true}));
   (Z.extra||[]).forEach((x,i)=>L.push({id:"ex:"+i,g:"extra",name:x.n||"فلوس تانية",v:Math.max(0,+x.v||0),sign:1,def:true}));
   L.forEach(x=>{x.on=x.id in off?!off[x.id]:(x.def!==undefined?x.def:true)});return L}
@@ -2518,26 +2550,50 @@ function prZkCalc(){const Z=prZk(),Y=prZkYear(),L=prZkLines(),p21=+Z.p21||0,nisa
   const net=L.filter(x=>x.on).reduce((s,x)=>s+x.sign*x.v,0),base=Math.max(0,net+paid);   /* zakat paid early this year left the accounts, so it is added back once */
   const reached=nisab>0&&base>=nisab,zakat=reached?Math.round(base*0.025*100)/100:0;return{Z,Y,L,p21,nisab,paid,net,base,reached,zakat,left:Math.max(0,Math.round((zakat-paid)*100)/100)}}
 function prZkHtml(){const C=prZkCalc(),{Z,Y,L}=C,dl=Y.due?prDaysTo(Y.due):null;
-  const grp=(g,t,note)=>{const A=L.filter(x=>x.g===g);if(!A.length)return "";return `<div class="prZkG"><small>${t}${note?` <i>${note}</i>`:""}</small>${A.map(x=>`<label class="prZkL${x.on?"":" off"}"><input type="checkbox" data-przk="${esc(x.id)}" ${x.on?"checked":""}><span>${esc(x.name)}${x.kind?`<small>${esc(x.kind)}</small>`:""}</span><b class="num">${x.sign<0?"−":""}${esc(money(x.v))}</b></label>`).join("")}</div>`};
+  const grp=(g,t,note)=>{const A=L.filter(x=>x.g===g);if(!A.length)return "";return `<div class="prZkG"><small>${t}${note?` <i>${note}</i>`:""}</small>${A.map(x=>`<label class="prZkL${x.on?"":" off"}"><input type="checkbox" data-przk="${esc(x.id)}" ${x.on?"checked":""}><span>${esc(x.name)}${x.kind?`<small>${esc(x.kind)}${x.why?" · "+esc(x.why):""}</small>`:""}</span><b class="num">${x.sign<0?"−":""}${esc(money(x.v))}</b></label>`).join("")}</div>`};
   return `<div class="hbCard prZkH"><h4>💰 زكاة سنة ${Y.y} هـ</h4>
    <p class="hbSub">الحول: من <b>1 محرم ${Y.y}</b> (${esc(Y.start?prFmtLong(Y.start):"—")}) لـ <b>1 محرم ${Y.y+1}</b> (${esc(Y.due?prFmtLong(Y.due):"—")}).</p>
    ${dl!=null?`<div class="prZkDue"><b class="num">${dl}</b><span>${dl===0?"النهارده يوم زكاتك":dl===1?"يوم فاضل على يوم الزكاة":"يوم فاضلين على يوم الزكاة"}</span></div>`:""}</div>
-  <div class="hbCard"><h4>1) سعر جرام الدهب عيار 21 النهارده</h4><label class="prOpt"><span>بالجنيه</span><input type="text" inputmode="decimal" autocomplete="off" min="0" class="fld num" data-prp21="1" value="${C.p21?fmtIn(C.p21):""}" placeholder="مثلًا 3900"></label>
-   ${Z.p21at?`<p class="hbSub">آخر تحديث للسعر: ${esc(new Date(Z.p21at).toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"long"}))} — حدّثه يوم الزكاة.</p>`:""}
+  ${prZkVerdictHtml(C)}
+  <div class="hbCard"><h4>1) سعر جرام الدهب عيار 21 النهارده</h4>
+   ${C.p21?`<div class="prZkP"><b class="num">${esc(money(C.p21))}</b><span>للجرام</span></div>`:`<p class="hbSub">${prZkBusy?"⏳ بنجيب السعر…":"مقدرناش نجيب السعر دلوقتي — اتأكد إن النت شغال ودوس «حدّث»، أو اكتبه بنفسك."}</p>`}
+   ${C.p21?`<p class="hbSub prNote">${Z.p21src==="manual"?"✍️ السعر ده انت كاتبه بنفسك":Z.p21kind==="world"?"🌐 سعر تقريبي محسوب من سعر الأوقية العالمي وسعر الدولار (موقع أسعار الصاغة مكنش متاح) — ممكن يفرق شوية عن الصاغة":"🏪 سعر البيع في الصاغة في مصر (من eDahab)"}${Z.p21at?` · آخر تحديث ${esc(new Date(Z.p21at).toLocaleString("ar-EG-u-nu-latn",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"}))}`:""}</p>`:""}
+   <div class="prAct" style="padding:6px 0 0"><button type="button" class="prB" data-przkauto="1">${prZkBusy?"⏳ بيتحدّث…":"🔄 حدّث السعر"}</button></div>
+   <details class="prMore"${Z.p21src==="manual"?" open":""}><summary>السعر مختلف عندك؟ اكتبه بنفسك</summary><label class="prOpt"><span>سعر الجرام بالجنيه</span><input type="text" inputmode="decimal" autocomplete="off" class="fld num" data-prp21="1" value="${Z.p21src==="manual"&&C.p21?fmtIn(C.p21):""}" placeholder="مثلًا 5,850"></label>${Z.p21src==="manual"?`<p class="hbSub">لو عايز التطبيق يجيب السعر لوحده تاني دوس «🔄 حدّث السعر».</p>`:""}</details>
    <p class="hbSub">النصاب = قيمة 85 جرام دهب عيار 21 (دار الإفتاء المصرية)${C.nisab?` = <b class="num">${esc(money(C.nisab))}</b>`:""}.</p></div>
+  ${prZkWhatHtml()}
   <div class="hbCard"><h4>2) فلوسك اللي عليها زكاة</h4><p class="hbSub">من التطبيق نفسه. شيل العلامة من أي حاجة مش عليها زكاة.</p>
    ${grp("cash","الحسابات")}${grp("asset","الأصول","الدهب والشهادات والفلوس عليها زكاة. البيت والعربية والأجهزة اللي بتستخدمها مش عليها، إلا لو للتجارة.")}${grp("lent","فلوس ليك عند الناس","عليها زكاة لو متوقع ترجع")}${grp("owe","ديون عليك","بتتخصم لو لازم تتسدد")}${grp("extra","حاجات زيادة")}
    <div class="prSdF"><input class="fld" id="zkXn" placeholder="حاجة تانية (مثلًا دهب في البيت)"><input type="text" inputmode="decimal" autocomplete="off" class="fld num" id="zkXv" placeholder="قيمتها"></div><button type="button" class="prB" data-przkx="add" style="margin-top:8px;width:100%">➕ ضيف</button></div>
   <div class="hbCard prZkR"><h4>3) زكاتك</h4>
    <div class="prZkRow"><span>صافي فلوسك</span><b class="num">${esc(money(C.net))}</b></div>
    ${C.paid?`<div class="prZkRow"><span>+ زكاة دفعتها بدري السنة دي</span><b class="num">${esc(money(C.paid))}</b></div><div class="prZkRow"><span>= المبلغ اللي بتتحسب عليه الزكاة</span><b class="num">${esc(money(C.base))}</b></div>`:""}
-   <div class="prZkRow"><span>النصاب</span><b class="num">${C.nisab?esc(money(C.nisab)):"اكتب سعر الدهب"}</b></div>
-   ${!C.nisab?`<p class="prZkBig wait">اكتب سعر جرام الدهب عيار 21 الأول</p>`:C.reached?`<div class="prZkBig"><small>زكاتك (ربع العشر = 2.5%)</small><b class="num">${esc(money(C.zakat))}</b>${C.paid?`<span>دفعت ${esc(money(C.paid))} · فاضل <b class="num">${esc(money(C.left))}</b></span>`:""}</div>`:`<p class="prZkBig no">فلوسك أقل من النصاب — مفيش زكاة مال عليك دلوقتي</p>`}
+   <div class="prZkRow"><span>النصاب</span><b class="num">${C.nisab?esc(money(C.nisab)):"—"}</b></div>
+   ${!C.nisab?`<p class="prZkBig wait">مستنيين سعر الدهب</p>`:C.reached?`<div class="prZkBig"><small>زكاتك (ربع العشر = 2.5%)</small><b class="num">${esc(money(C.zakat))}</b>${C.paid?`<span>دفعت ${esc(money(C.paid))} · فاضل <b class="num">${esc(money(C.left))}</b></span>`:""}</div>`:`<p class="prZkBig no">فلوسك أقل من النصاب — مفيش زكاة مال عليك دلوقتي</p>`}
    ${C.reached&&C.left>0?`<div class="prSdF"><input type="text" inputmode="decimal" autocomplete="off" class="fld num" id="zkPa" value="${fmtIn(C.left)}"><select class="fld" id="zkAcc">${accs().map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</select></div><button type="button" class="hbBtn good" data-przkpay="1">💸 دفعت الزكاة</button>`:""}
    <p class="hbSub prNote">الحساب ده بفلوسك النهارده، وقيمتك الحقيقية هي اللي هتبقى معاك يوم ${Y.due?esc(prFmtLong(Y.due)):"1 محرم"}. افتح الصفحة دي يومها وحدّث سعر الدهب.<br>شرط الحول: تكون فلوسك بالغة النصاب في أول السنة وفي آخرها. لو وصلت للنصاب في نص السنة، حولك بيبدأ من اليوم ده. لو عندك حالة خاصة (تجارة، مال شركة، دين متعثر) اسأل دار الإفتاء على 107.</p></div>
   <div class="hbCard"><label class="prOpt"><span>🔔 فكّرني يوم الزكاة وقبلها بـ 3 أيام (10 الصبح)</span><input type="checkbox" data-przkrm="1" ${Z.rm!==false?"checked":""}></label>${fbPushEnv()!=="ok"?`<p class="hbSub">التذكير محتاج إشعارات التطبيق تبقى شغالة.</p>`:""}</div>
   ${prSdHtml()}`}
 async function prZkSet(ch){const Z=prZk();await prSave({...Z,id:"zk",...ch})}
+/* gold price: the app fetches it itself (Egyptian market via our server; world price × dollar as a fallback) */
+let prZkBusy=0,prZkTry=0;
+async function prZkAuto(force){const Z=prZk();if(prZkBusy)return;if(!force&&(Z.p21src==="manual"||(Z.p21>0&&Z.p21at&&Date.now()-Z.p21at<3*36e5)||Date.now()-prZkTry<10*6e4))return;
+  prZkTry=Date.now();prZkBusy=1;if(force)prDraw();let ok=0;
+  try{const g=await fbSrv("a=gold","gold",force?6e4:30*6e4);const v=Math.round((+g.p21||0)*100)/100;
+    if(v>500&&v<100000){await prZkSet({p21:v,p21at:Date.now(),p21src:"auto",p21kind:g.kind==="world"?"world":"market"});ok=1}}catch(e){}
+  prZkBusy=0;if(prTab==="zk")prDraw();if(force)ok?okFx("اتحدّث سعر الدهب",money(prZk().p21)+" للجرام عيار 21"):toast("مقدرناش نجيب السعر دلوقتي — جرّب تاني أو اكتبه بنفسك")}
+function prZkVerdictHtml(C){
+  if(!C.nisab)return `<div class="hbCard prZkV wait"><b>⏳ لسه بنجيب سعر الدهب عشان نعرف عليك زكاة ولا لأ</b></div>`;
+  const due=C.Y.due?prFmtLong(C.Y.due):"1 محرم";
+  if(C.reached)return `<div class="hbCard prZkV yes"><small>النتيجة</small><b>✅ أيوه، عليك زكاة</b><div class="prZkVn num">${esc(money(C.zakat))}</div><span>2.5% من <b class="num">${esc(money(C.base))}</b> — فلوسك أكتر من النصاب (${esc(money(C.nisab))})</span>${C.paid?`<span>دفعت <b class="num">${esc(money(C.paid))}</b> · فاضل <b class="num">${esc(money(C.left))}</b></span>`:""}<i>بتتدفع يوم ${esc(due)} لو فضلت فلوسك فوق النصاب لحد اليوم ده.</i></div>`;
+  return `<div class="hbCard prZkV no"><small>النتيجة</small><b>❌ لأ، مفيش عليك زكاة مال دلوقتي</b><span>فلوسك اللي عليها زكاة <b class="num">${esc(money(Math.max(0,C.base)))}</b>، والنصاب <b class="num">${esc(money(C.nisab))}</b> — ناقصك <b class="num">${esc(money(Math.max(0,C.nisab-C.base)))}</b>.</span><i>الزكاة بتبقى عليك لما فلوسك توصل للنصاب وتعدّي عليها سنة هجرية كاملة.</i></div>`}
+function prZkWhatHtml(){const Y=(t,d)=>`<li class="y"><b>✅ ${t}</b>${d?`<small>${d}</small>`:""}</li>`,N=(t,d)=>`<li class="n"><b>❌ ${t}</b>${d?`<small>${d}</small>`:""}</li>`;
+  return `<details class="hbCard prZkW"><summary><h4>❓ الزكاة بتتحسب على إيه؟</h4></summary>
+   <p class="hbSub">زكاة المال مش على كل حاجة بتملكها — على الفلوس والدهب المدّخر والحاجات اللي بتكسّب منها، مش على اللي بتستعمله.</p>
+   <ul class="prZkWl">${Y("الفلوس كلها","الكاش، البنك، المحافظ، والفلوس اللي في البيت")}${Y("الدهب والفضة المدّخرين","سبايك وجنيهات دهب ودهب متشال للادخار")}${Y("الشهادات والودائع والأسهم","بقيمتها")}${Y("فلوس ليك عند حد","لو متوقع ترجعلك")}${Y("بضاعة التجارة","بقيمتها يوم الزكاة")}
+   ${N("دهب الزينة اللي بيتلبس","دار الإفتاء: مفيش زكاة على الحُلي اللي بتلبسه الست في حدود المعتاد")}${N("البيت اللي ساكن فيه والعربية والعفش والأجهزة","حاجات بتستعملها مش للبيع")}${N("المكن والعِدد اللي بتشتغل بيها","")}
+   <li class="m"><b>➖ الديون اللي عليك</b><small>بتتخصم من فلوسك قبل الحساب</small></li></ul>
+   <p class="hbSub prNote">عقار مؤجّر، شركة، أو حالة مش واضحة؟ اسأل دار الإفتاء على 107.</p></details>`}
 /* ---------- الصلاة الجاية + رمضان على الرئيسية ---------- */
 function prNearDraw(){try{const v=$("v-home"),hero=v&&v.querySelector(".hero");if(!hero)return;let el=$("prNear");const c=prCfg();if(!c.start){if(el)el.remove();return}
   const now=Date.now(),today=prDayOf(now);let nx=null;for(const k of PR_K){const t=prStart(today,k);if(t>now){nx={k,t,day:today};break}}if(!nx)nx={k:"f",t:prStart(prAdd(today,1),"f"),day:prAdd(today,1)};
@@ -2580,7 +2636,7 @@ async function fbRemind(){if(document.visibilityState==="visible")prNearDraw();i
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.14d",NEWS=["🌙 عدّاد رمضان: أول يوم الإتنين 8 فبراير 2027 (نفس توقّع المعهد القومي للبحوث الفلكية)، وفي رمضان: الفطار والسحور والإمساكية","💰 حاسبة الزكاة: من 1 محرم لـ 1 محرم، النصاب 85 جرام عيار 21، وتذكير يوم الزكاة","🤲 صدقاتي: سجّل صدقاتك وشوف إجمالي الشهر","🕌 الصلاة الجاية بقت على الرئيسية"];
+const APPV="2026.12.15a",NEWS=["🧭 البوصلة: اتظبطت على الشمال الحقيقي، ولو طالعة عكس تقدر تظبطها على بوصلة الآيفون أو تقلبها 180° من «البوصلة طالعة عكس؟»","💰 الزكاة: التطبيق بيجيب سعر الدهب عيار 21 لوحده من أسعار الصاغة","✅ الزكاة بتقولك بوضوح: عليك زكاة ولا لأ، وبتتحسب على إيه بالظبط","🔍 التكبير بالصباعين اتلغى"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
