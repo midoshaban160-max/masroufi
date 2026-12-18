@@ -2639,7 +2639,7 @@ async function fbRemind(){if(document.visibilityState==="visible")prNearDraw();i
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.18a",NEWS=["🏭 ربط أبو جود من الإعدادات: تحصيلات المصنع تنزل هنا كدخل ليك", "💸 «ادفع للمصنع»: مصروف أو مورد أو عامل، ويتسجل في أبو جود لوحده", "🏠 مصروفك الشخصي بقى منفصل عن مصاريف المصنع في التقارير والنصايح", "📊 التقارير بقت أقصر، والباقي في «تفاصيل أكتر»"];
+const APPV="2026.12.18b",NEWS=["💵 راتب العامل: لو دفعت زيادة، التطبيق يحذّرك بس ويكمّل، ومعاه زرار «سلفة عامل»", "🏭 ربط أبو جود من الإعدادات: تحصيلات المصنع تنزل هنا كدخل ليك", "💸 «ادفع للمصنع»: مصروف أو مورد أو عامل، ويتسجل في أبو جود لوحده", "🏠 مصروفك الشخصي بقى منفصل عن مصاريف المصنع في التقارير والنصايح", "📊 التقارير بقت أقصر، والباقي في «تفاصيل أكتر»"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -2786,25 +2786,27 @@ async function ajCancel(x){if(ajSure!==x.id){ajSure=x.id;setTimeout(()=>{ajSure=
 function ajPayOpen(){if(!ajGet())return openAj();
   openG("ادفع للمصنع",`<div class="gf ajP"><button type="button" class="rp" data-p="e">${ico("receipt",C.orange)}<div><b>مصروف</b><small>كهربا، إيجار، صيانة، نقل…</small></div><i class="ph ph-caret-left mut"></i></button>
     <button type="button" class="rp" data-p="s">${ico("package","#38bdf8")}<div><b>تسديد مورد</b><small>اللي عليك للموردين</small></div><i class="ph ph-caret-left mut"></i></button>
-    <button type="button" class="rp" data-p="w">${ico("users-three",C.teal)}<div><b>عامل</b><small>راتب أو سلفة</small></div><i class="ph ph-caret-left mut"></i></button></div>`,null);
+    <button type="button" class="rp" data-p="w">${ico("users-three",C.teal)}<div><b>راتب عامل</b><small>المستحق لكل عامل</small></div><i class="ph ph-caret-left mut"></i></button>
+    <button type="button" class="rp" data-p="a">${ico("hand-coins",C.amber)}<div><b>سلفة عامل</b><small>تتخصم من راتبه الجاي</small></div><i class="ph ph-caret-left mut"></i></button></div>`,null);
   $("gBody").querySelector(".ajP").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;if(b.dataset.p==="e"){openTx("out");F.cat=AJ_OUT;F.sc="";drawTx()}else ajList(b.dataset.p)}}
-async function ajList(k,amt){const L=ajGet();if(!L)return;const T=k==="s"?"تسديد مورد":"دفع لعامل";
+async function ajList(k,amt){const L=ajGet();if(!L)return;const T=k==="s"?"تسديد مورد":k==="a"?"سلفة عامل":"راتب عامل";
   openG(T,`<div class="gf"><div class="sm mut" style="text-align:center;padding:24px 0">لحظة…</div></div>`,null);
   let sm;try{sm=await ajFetch(L.code,"summary");ajSet({...ajGet(),sum:sm})}catch(e){if($("gTitle").textContent===T)$("gBody").innerHTML=`<div class="gf"><div class="hint"><i class="ph ph-wifi-slash"></i><span>${e.status===401?"الربط اتوقف. اعمل كود جديد من أبو جود.":"مش قادر أوصل لأبو جود. الدفع للموردين والعمال محتاج نت، عشان المبلغ يتحسب على آخر رصيد."}</span></div></div>`;return}
   if($("gTitle").textContent!==T||!$("gSheet").classList.contains("on"))return;
   const R=k==="s"?sm.suppliers.map(x=>({id:x.id,n:x.name,v:+x.owed,s:"ليه عندك"})):sm.workers.map(w=>{const un=w.unpaid.reduce((a,r)=>a+ +r.remaining,0);return{id:w.id,n:w.name,v:un||+w.week,s:un?"راتب لسه ما اتدفعش":"مستحق لحد النهارده",run:w.unpaid[0]}});
   $("gBody").innerHTML=`<div class="gf ajP">${R.length?R.map((r,i)=>`<button type="button" class="rp" data-i="${i}"><span class="ajI">${esc(initials(r.n))}</span><div><b>${esc(r.n)}</b><small>${esc(r.s)}</small></div><b class="num">${money(r.v)}</b></button>`).join(""):`<div class="empty"><i class="ph ph-check-circle"></i>${k==="s"?"مفيش عليك حاجة لأي مورد.":"مفيش عمال متسجلين في أبو جود."}</div>`}</div>`;
   $("gBody").querySelector(".ajP").onclick=e=>{const b=e.target.closest("[data-i]");if(b)ajForm(k,R[+b.dataset.i],amt)}}
-function ajForm(k,r,amt){const op=ajId(),wage=k==="w"&&r.run,max=k==="s"?r.v:wage?+r.run.remaining:0,def=amt||(max||r.v);
+function ajForm(k,r,amt){const op=ajId(),wage=k==="w"&&r.run,max=k==="s"?r.v:wage?+r.run.remaining:0,def=amt||(k==="a"?0:max||r.v);
   openG(r.n,`<div class="gf"><label>المبلغ<input class="fld" id="apA" inputmode="decimal" value="${def>0?def:""}" placeholder="0"></label>
     ${max?`<div class="sm mut" style="margin-top:-6px">${k==="s"?"ليه عندك":"باقي من راتب "+esc(r.run.number)} ${money(max)} ج</div>`:`<div class="sm mut" style="margin-top:-6px">هيتسجل تحت الحساب (سلفة)، وبيتخصم لوحده من راتبه الجاي. المستحق لحد النهارده ${money(r.v)} ج.</div>`}
     <label>من<select class="fld" id="apC">${opts(accs().map(a=>[a[0],a[1]+" · "+money(bal(a[0]))]),"cash")}</select></label>
-    <label>ملاحظة<input class="fld" id="apN" maxlength="80" placeholder="اختياري"></label><div class="aMsg" id="apM" role="status"></div></div>`,
+    <label>ملاحظة<input class="fld" id="apN" maxlength="80" placeholder="اختياري"></label><label id="apX" hidden><span id="apXl"></span><select class="fld" id="apE"><option value="bonus">زيادة عادية، من غير خصم</option><option value="advance">سلفة، تتخصم من راتبه الجاي</option></select></label><div class="aMsg" id="apM" role="status"></div></div>`,
   async()=>{const L=ajGet(),a=Math.round(toNum($("apA").value)*100)/100,acc=$("apC").value,note=$("apN").value.trim(),M=$("apM"),b=$("gSave");
-    if(!(a>0)){M.textContent="اكتب المبلغ";return}if(max&&a>max+.001){M.textContent="المبلغ أكبر من اللي ليه ("+money(max)+")";return}
+    if(!(a>0)){M.textContent="اكتب المبلغ";return}const over=max&&a>max+.001?Math.round((a-max)*100)/100:0;if(over&&!wage){M.textContent="المبلغ أكبر من اللي ليه ("+money(max)+")";return}
+    if(over&&b._o!==a){b._o=a;$("apX").hidden=false;$("apXl").textContent="زيادة "+money(over)+" ج عن المستحق، تتسجل إيه؟";M.textContent="اختار ودوس «ادفع» تاني.";return}if(!over)$("apX").hidden=true;
     if(a>bal(acc)+.001&&b._w!==op){b._w=op;M.textContent="المبلغ أكبر من رصيد "+accOf(acc)[1]+". دوس تاني لو متأكد.";return}
     b.disabled=true;M.textContent="بيتسجل…";
-    try{await ajFetch(L.code,"pay",{op_id:op,kind:k==="s"?"supplier":wage?"wage":"advance",amount:String(a),account:acc,note:note||null,...(k==="s"?{supplier_id:r.id}:{worker_id:r.id}),...(wage?{run_id:r.run.run_id}:{})});
+    try{await ajFetch(L.code,"pay",{op_id:op,kind:k==="s"?"supplier":wage?"wage":"advance",amount:String(a),account:acc,note:note||null,...(k==="s"?{supplier_id:r.id}:{worker_id:r.id}),...(wage?{run_id:r.run.run_id,...(over?{extra:$("apE").value}:{})}:{})});
       hide();ajQuiet=true;try{while(ajBusy)await new Promise(z=>setTimeout(z,100));await ajPull()}finally{ajQuiet=false}celebrate("out");okCard({title:"اتدفع واتسجل في أبو جود",icon:"factory",color:"#38bdf8",cat:r.n,amount:a,secLbl:"ادفع تاني",sec:()=>ajList(k)})}
     catch(e){M.textContent=e.told?e.message:"النت قطع. دوس تاني، والمبلغ مش هيتسجل مرتين."}finally{b.disabled=false}},null,"ادفع")}
 const ajOwe=sm=>sm?{sup:sm.suppliers.reduce((a,x)=>a+ +x.owed,0),wk:sm.workers.reduce((a,w)=>a+ +w.week+w.unpaid.reduce((b,r)=>b+ +r.remaining,0),0)}:{sup:0,wk:0};
