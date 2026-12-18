@@ -157,6 +157,7 @@ body.hide .priv{filter:blur(9px);transition:filter .2s}
     <button class="qt rp" data-q="tr" style="--a:#a77bff;--b:#5b6cff"><span class="qi"><i class="ph-fill ph-swap"></i></span>تحويل</button>
   </div>
   <div class="accs" id="accs"></div>
+  <div id="ajHome"></div>
   <div id="safe"></div>
   <div id="upc"></div>
   <div id="dHome"></div>
@@ -1483,6 +1484,8 @@ body.hbOn{overflow:hidden}
 .prZkWl{list-style:none;margin:8px 0 0;padding:0}.prZkWl li{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.prZkWl li b{font-size:14px}.prZkWl li small{font-size:12px;opacity:.7;line-height:1.6}.prZkWl li.n b{color:#ff8597}.prZkWl li.y b{color:#2ee6c5}
 </style>
 <style>.prQTilt{margin:8px 0;padding:10px 12px;border-radius:14px;background:rgba(245,200,107,.14);border:1px solid rgba(245,200,107,.4);font-size:13.5px;line-height:1.7;font-weight:700}.prQFix summary{list-style:none;cursor:pointer}.prQFix summary::-webkit-details-marker{display:none}.prQFix summary h4{margin:0}</style>
+<style>/* ABO JOOD link */
+.ajQ i{color:#38bdf8!important}.ajNet{display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--sf2)}.ajNet div{display:flex;justify-content:space-between;align-items:center;gap:10px}.ajNet .t{border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-top:10px;font-weight:600}.ajNet .t b{font-size:20px}.ajC{margin-top:16px;padding:14px}.ajT{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;background:none;border:0;color:inherit;text-align:start;font:inherit}.ajT b{display:block;font-size:24px;font-weight:600}.ajT b small{font-size:13px;font-weight:400}.ajR{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.ajR div{background:var(--sf2);border-radius:14px;padding:9px 10px;min-width:0}.ajR span{display:block;font-size:11.5px;color:var(--ink2)}.ajR b{font-size:15px;font-weight:600}.ajP{display:grid;gap:8px}.ajP>button{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:60px;padding:10px 12px;border:0;border-radius:16px;background:var(--sf2);color:var(--ink);text-align:start;font:inherit}.ajP small{display:block;color:var(--ink2);font-size:12px}.ajP b{font-weight:600}.ajI{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#38bdf826;color:#38bdf8;font-weight:600}.ajS{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ajS div{background:var(--sf2);border-radius:14px;padding:10px 12px}.ajS span{display:block;font-size:12px;color:var(--ink2)}.ajS b{font-size:17px;font-weight:600}</style>
 <script>
 {
 /* ---------- constants ---------- */
@@ -1490,7 +1493,7 @@ const C={red:"#ff5b6e",orange:"#ff9f43",amber:"#ffc940",green:"#2fd38a",teal:"#2
 const SW=[C.red,C.orange,C.amber,C.green,C.teal,C.cyan,C.blue,C.indigo,C.purple,C.magenta,C.pink,C.brown,C.gray];
 const BOUT=[["أكل وشرب","hamburger",C.orange],["مصاريف المصنع","factory","#38bdf8"],["بيت وسوبر ماركت","shopping-cart-simple",C.purple],["مواصلات","bus",C.blue],["بنزين وعربية","car-profile",C.violet],["فواتير","lightning",C.amber],["شحن موبايل ونت","wifi-high",C.cyan],["خروج وكافيهات","coffee",C.brown],["اشتراكات","television-simple",C.magenta],["صحة","heartbeat",C.red],["لبس","t-shirt",C.pink],["تعليم","graduation-cap",C.indigo],["هدايا ومناسبات","gift",C.purple],["صدقة وزكاة","hand-heart",C.green],["أخرى","dots-three-outline",C.gray]];
 const SUBS={"صدقة وزكاة":["صدقة","زكاة المال","زكاة الفطر","كفارة أو نذر"],"مصاريف المصنع":["رواتب عمال","إيجار المصنع","صيانة","كهربا ومياه","خامات","نقل وشحن","أدوات ومستلزمات","أخرى"]};
-const BIN=[["مرتب","briefcase",C.teal],["الماكينة","factory",C.orange],["شغل حر","laptop",C.blue],["مكافأة","trophy",C.amber],["إيجار","house-line",C.purple],["جمعية","users-three",C.green],["هدية","gift",C.pink],["أخرى","dots-three-outline",C.gray]];
+const BIN=[["مرتب","briefcase",C.teal],["المصنع","factory","#38bdf8"],["الماكينة","factory",C.orange],["شغل حر","laptop",C.blue],["مكافأة","trophy",C.amber],["إيجار","house-line",C.purple],["جمعية","users-three",C.green],["هدية","gift",C.pink],["أخرى","dots-three-outline",C.gray]];
 const BACC=[["cash","كاش","money"],["bank","البنك","bank"],["wallet","المحفظة","device-mobile"]];
 const AT=[["ماكينة","gear-six","#38bdf8","ماكينة / معدات"],["شقة أو عقار","buildings",C.purple,"عقار / مبنى"],["قطعة أرض","tree-evergreen",C.green,"أرض"],["عربية","car-profile",C.blue,"عربية"],["أثاث","armchair",C.brown,"أثاث"],["كمبيوتر أو جهاز","desktop",C.cyan,"كمبيوتر / جهاز"],["عدد وأدوات","wrench",C.orange,"عدد وأدوات"],["دهب","coins",C.amber,"دهب"],["فلوس في البنك","bank",C.teal,"فلوس في البنك"],["شهادات أو أسهم","chart-line-up",C.indigo,"شهادات أو أسهم"],["أخرى","package",C.gray,"أصل تاني"]];
 const atOf=k=>AT.find(z=>z[0]===k)||AT[AT.length-1];
@@ -2636,7 +2639,7 @@ async function fbRemind(){if(document.visibilityState==="visible")prNearDraw();i
       try{if("Notification"in window&&Notification.permission==="granted"&&!localStorage.getItem(fbPushLS)){const r=await navigator.serviceWorker?.getRegistration?.();(r?r.showNotification.bind(r):((a,o)=>new Notification(a,o)))(`⚽ ${fbName(n.h)} × ${fbName(n.a)}`,{body:txt,tag:key})}}catch(er){}}}}}
 setInterval(fbRemind,60000);setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>{fbNearRefresh().then(fbRemind,fbRemind)})},8000);
 /* ---------- what's new ---------- */
-const APPV="2026.12.15a",NEWS=["🧭 البوصلة: اتظبطت على الشمال الحقيقي، ولو طالعة عكس تقدر تظبطها على بوصلة الآيفون أو تقلبها 180° من «البوصلة طالعة عكس؟»","💰 الزكاة: التطبيق بيجيب سعر الدهب عيار 21 لوحده من أسعار الصاغة","✅ الزكاة بتقولك بوضوح: عليك زكاة ولا لأ، وبتتحسب على إيه بالظبط","🔍 التكبير بالصباعين اتلغى"];
+const APPV="2026.12.18a",NEWS=["🏭 ربط أبو جود من الإعدادات: تحصيلات المصنع تنزل هنا كدخل ليك", "💸 «ادفع للمصنع»: مصروف أو مورد أو عامل، ويتسجل في أبو جود لوحده", "🏠 مصروفك الشخصي بقى منفصل عن مصاريف المصنع في التقارير والنصايح", "📊 التقارير بقت أقصر، والباقي في «تفاصيل أكتر»"];
 try{if(window.claude)document.body.classList.add("inClaude");const pv=localStorage.getItem("masrouf-ver");localStorage.setItem("masrouf-ver",APPV);
  if(pv!==APPV)setTimeout(()=>{const d=document.createElement("div");d.className="updC";d.setAttribute("role","dialog");d.innerHTML=`<h4><i class="ph-fill ph-sparkle"></i> اتحدّث التطبيق</h4><ul>${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><button type="button">تمام</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)},1200)}catch(e){}
 
@@ -2689,9 +2692,10 @@ async function sbReady(u){sbUser=u;mode="sb";document.getElementById("auth")?.re
     if(r){if(!r.count){const old=localStorage.getItem("masrouf-v1");if(old&&!S.txs.length){try{const j=JSON.parse(old);S={txs:j.txs||[],assets:j.assets||[],bills:j.bills||[],goals:j.goals||[],debts:j.debts||[],nt:j.nt||[],fav:j.fav||[],pr:j.pr||[],...norm(j)}}catch(e){}}if(S.txs.length||S.assets.length||S.debts.length){saveLocal();render();sbQ({all:1})}}
      else{S={...r.N,...norm(r.prof)};saveLocal();fillSelects();render()}}
     setSync("cloud-check","محفوظ في حسابك")}catch(e){setSync("cloud-slash","مفيش نت، شغال من آخر نسخة");authLost(e)}
+  ajPull();
   if(sbHooked)return;sbHooked=true;
   addEventListener("online",()=>sbFlush());
-  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||sbBusy||!sbUser)return;try{const r=await sbPull();if(r&&r.count){S={...r.N,...norm(r.prof)};saveLocal();fillSelects();render()}}catch(e){authLost(e)}})}
+  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||sbBusy||!sbUser)return;try{const r=await sbPull();if(r&&r.count){S={...r.N,...norm(r.prof)};saveLocal();fillSelects();render()}}catch(e){authLost(e)}ajPull()})}
 function showLogin(){document.body.classList.remove("loading");document.getElementById("auth")?.remove();let su=false;
   const d=document.createElement("div");d.id="auth";d.innerHTML=`<div class="authB">
    <span class="logo" aria-hidden="true" style="height:40px;gap:5px"><i style="width:10px;height:17px"></i><i style="width:10px;height:28px"></i><i style="width:10px;height:39px"></i></span>
@@ -2723,6 +2727,129 @@ async function sbStart(){
   if(x&&x.user)return sbReady(x.user);
   showLogin()}
 
+/* ---------- link with ABO JOOD (the factory app), both ways ----------
+   A row made there has id "aj-<move>"; a factory payment made here keeps its own uuid (= op_id there), so nothing is ever doubled.
+   aj = {k:kind, id, no, f:party, p:1 waiting to be sent, e:"why it was refused"} */
+const AJ_URL="https://abo-jood.vercel.app/api/link/masroufi/",AJ_CAT="المصنع",AJ_OUT="مصاريف المصنع";
+const AJK=()=>"masrouf-aj-"+(sbUser?sbUser.id:"");
+function ajGet(){if(mode!=="sb"||!sbUser)return null;try{return JSON.parse(localStorage.getItem(AJK())||"null")}catch(e){return null}}
+function ajSet(v){try{v?localStorage.setItem(AJK(),JSON.stringify(v)):localStorage.removeItem(AJK())}catch(e){}}
+function ajLocked(x){return !!(x&&x.aj&&ajGet())}
+const ajAcc=k=>k==="bank"?"bank":k==="wallet"?"wallet":"cash";
+const ajId=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+async function ajFetch(code,path,data){const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(AJ_URL+path,{method:data?"POST":"GET",headers:{Authorization:"Bearer "+code,...(data?{"Content-Type":"application/json"}:{})},body:data?JSON.stringify(data):undefined,signal:c.signal,cache:"no-store"});let j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok||!j){const e=new Error(j&&j.error&&j.error.message||"aj");e.status=r.status;e.told=!!(j&&j.error);throw e}return j}finally{clearTimeout(tm)}}
+const AJ_SC={supplier:"موردين",wage:"رواتب عمال",advance:"رواتب عمال",purchase:"خامات"};
+function ajTx(i,old){const inn=i.kind==="collection";
+  return{id:i.op_id||"aj-"+i.id,type:inn?"in":"out",amount:+i.amount,cat:inn?AJ_CAT:AJ_OUT,acc:ajAcc(i.account_kind),note:old?old.note||"":[i.party,i.kind==="advance"?"سلفة":i.label].filter(Boolean).join(" · ").slice(0,80),date:i.day,ts:old?old.ts:Date.now(),
+    ...(inn?{}:{sc:old&&old.sc||AJ_SC[i.kind]||"أخرى"}),...(old&&old.loanDebtId?{loanDebtId:old.loanDebtId}:{}),aj:{k:i.kind,id:+i.id,no:i.number||"",f:i.party||""}}}
+/* factory expenses written here that ABO JOOD has not confirmed yet */
+async function ajPush(L){for(const x of S.txs.filter(x=>x.aj&&x.aj.p&&!x.aj.e)){
+    try{const m=await ajFetch(L.code,"pay",{op_id:x.id,kind:"expense",amount:String(x.amount),account:x.acc||"cash",date:x.date,sub:x.sc||null,note:x.note||null});
+      const now=S.txs.find(y=>y.id===x.id);if(now&&!m.cancelled)await put("txs",ajTx(m,now))}
+    catch(e){if(e.status===401||!e.told||e.status>=500)throw e;await put("txs",{...x,aj:{...x.aj,e:String(e.message).slice(0,160)}});toast("مصروف المصنع ما اتسجلش في أبو جود: "+e.message)}}}
+let ajBusy=false,ajAgain=false;
+async function ajPull(manual){const L=ajGet();if(!L)return;if(ajBusy){ajAgain=true;return}ajBusy=true;const u=sbUser.id,add=[];let gone=0;
+  try{await ajPush(L);
+    for(let cur=L.cur||0;;){const j=await ajFetch(L.code,"feed?after="+cur);
+      if(!sbUser||sbUser.id!==u||!ajGet())return;
+      for(const i of j.items){const id=i.op_id||"aj-"+i.id,old=S.txs.find(x=>x.id===id);
+        if(i.cancelled){if(old){await delTx(old);gone++}continue}
+        if(old&&old.aj&&!old.aj.p)continue;
+        const t=ajTx(i,old);if(!old)t.ts+=add.length;await put("txs",t);if(!old)add.push(t)}
+      cur=j.cursor;ajSet({...ajGet(),cur,at:Date.now(),bad:0});if(!j.more)break}
+    try{const sm=await ajFetch(L.code,"summary");if(ajGet()){ajSet({...ajGet(),sum:sm});renderHomeX()}}catch(e){}
+    const inn=add.filter(x=>x.type==="in"),out=add.filter(x=>x.type==="out"),tot=a=>a.reduce((s,x)=>s+x.amount,0);
+    if(inn.length){snd("in");okCard({title:inn.length===1?"وصل تحصيل من المصنع":`وصل ${inn.length.toLocaleString("en-US")} تحصيلات من المصنع`,icon:"factory",color:"#38bdf8",cat:[...new Set(inn.map(x=>x.aj.f))].slice(0,3).join("، "),amount:tot(inn),warn:out.length?`واتدفع للمصنع ${money(tot(out))} ج من أبو جود`:gone?"واتلغت عملية كمان":"",secLbl:"التفاصيل",sec:()=>openAj()})}
+    else if(out.length&&!ajQuiet)toast(`اتدفع للمصنع ${money(tot(out))} ج من أبو جود`);
+    else if(gone)toast("اتلغت عملية في أبو جود، واترجعت هنا");
+    else if(manual)toast("كله متسجل، مفيش جديد")}
+  catch(e){if(e.status===401){const a=ajGet();if(a&&(manual||!a.bad))toast("الربط مع أبو جود اتوقف. اعمل كود جديد من هناك");if(a)ajSet({...a,bad:1})}else if(manual)toast("مش قادر أوصل لأبو جود دلوقتي، جرّب تاني")}
+  finally{ajBusy=false;if(ajAgain){ajAgain=false;setTimeout(()=>ajPull(),50)}}}
+let ajQuiet=false;
+function ajInfo(x){const a=x.aj,out=x.type==="out",exp=out&&a.k==="expense"&&!String(x.id).startsWith("aj-");
+  openG(out?"دفعة للمصنع":"تحصيل من المصنع",`<div class="gf"><div class="undoQ ajQ"><i class="ph-fill ph-factory"></i><b class="num">${money(x.amount)} <small>ج</small></b><span>${esc(a.f||x.sc||"")} · ${out?"من":"دخل"} ${esc(accOf(x.acc||"cash")[1])}</span><span class="sm mut">${esc([a.no,x.note,x.date].filter(Boolean).join(" · "))}</span></div>
+   ${a.e?`<div class="hint"><i class="ph ph-warning"></i><span>ما اتسجلش في أبو جود: ${esc(a.e)}</span></div><button type="button" class="btn full rp" id="ajRe"><i class="ph ph-arrows-clockwise"></i> جرّب تاني</button>`:
+     `<div class="hint"><i class="ph ph-${a.p?"clock":"lock-simple"}"></i><span>${a.p?"لسه ما وصلش لأبو جود. هيتبعت لوحده أول ما النت يرجع.":exp?"متسجل في أبو جود كمان. لو لغيته هنا هيتلغي هناك، والمبلغ هيرجعلك.":out&&a.k!=="expense"?"متسجل في أبو جود كمان، وعشان كده ماينفعش يتعدّل من هنا.":"جاي من أبو جود. لو فيه غلط، الغيه من هناك وهيتظبط هنا لوحده."}</span></div>`}</div>`,
+   null,exp?()=>ajCancel(x):null);
+  if(exp)$("gDel").setAttribute("aria-label","الغي المصروف");
+  if($("ajRe"))$("ajRe").onclick=async()=>{const n={...x,aj:{...a}};delete n.aj.e;hide();await put("txs",n);ajPull(true)}}
+let ajSure=0;
+async function ajCancel(x){if(ajSure!==x.id){ajSure=x.id;setTimeout(()=>{ajSure=0},4000);return toast("دوس تاني عشان تلغي المصروف من التطبيقين")}ajSure=0;
+  const ld=x.loanDebtId&&S.debts.find(d=>d.id===x.loanDebtId);if(ld&&paidOf(ld)>0)return toast("السلفة اللي على المصروف ده اتسدد منها. امسح السداد الأول");
+  const L=ajGet();if(!L)return;if(ajBusy)return toast("لحظة، بيتزامن مع أبو جود");ajBusy=true;hide();
+  try{await ajFetch(L.code,"cancel",{op_id:x.id});await delTx(x);snd("tr");toast("اتلغى من التطبيقين")}
+  catch(e){if(e.status===404){await delTx(x);toast("اتلغى")}else toast(e.told?e.message:"محتاج نت عشان يتلغي من التطبيقين")}
+  finally{ajBusy=false;ajPull()}}
+/* ---- pay for the factory: three choices only ---- */
+function ajPayOpen(){if(!ajGet())return openAj();
+  openG("ادفع للمصنع",`<div class="gf ajP"><button type="button" class="rp" data-p="e">${ico("receipt",C.orange)}<div><b>مصروف</b><small>كهربا، إيجار، صيانة، نقل…</small></div><i class="ph ph-caret-left mut"></i></button>
+    <button type="button" class="rp" data-p="s">${ico("package","#38bdf8")}<div><b>تسديد مورد</b><small>اللي عليك للموردين</small></div><i class="ph ph-caret-left mut"></i></button>
+    <button type="button" class="rp" data-p="w">${ico("users-three",C.teal)}<div><b>عامل</b><small>راتب أو سلفة</small></div><i class="ph ph-caret-left mut"></i></button></div>`,null);
+  $("gBody").querySelector(".ajP").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;if(b.dataset.p==="e"){openTx("out");F.cat=AJ_OUT;F.sc="";drawTx()}else ajList(b.dataset.p)}}
+async function ajList(k,amt){const L=ajGet();if(!L)return;const T=k==="s"?"تسديد مورد":"دفع لعامل";
+  openG(T,`<div class="gf"><div class="sm mut" style="text-align:center;padding:24px 0">لحظة…</div></div>`,null);
+  let sm;try{sm=await ajFetch(L.code,"summary");ajSet({...ajGet(),sum:sm})}catch(e){if($("gTitle").textContent===T)$("gBody").innerHTML=`<div class="gf"><div class="hint"><i class="ph ph-wifi-slash"></i><span>${e.status===401?"الربط اتوقف. اعمل كود جديد من أبو جود.":"مش قادر أوصل لأبو جود. الدفع للموردين والعمال محتاج نت، عشان المبلغ يتحسب على آخر رصيد."}</span></div></div>`;return}
+  if($("gTitle").textContent!==T||!$("gSheet").classList.contains("on"))return;
+  const R=k==="s"?sm.suppliers.map(x=>({id:x.id,n:x.name,v:+x.owed,s:"ليه عندك"})):sm.workers.map(w=>{const un=w.unpaid.reduce((a,r)=>a+ +r.remaining,0);return{id:w.id,n:w.name,v:un||+w.week,s:un?"راتب لسه ما اتدفعش":"مستحق لحد النهارده",run:w.unpaid[0]}});
+  $("gBody").innerHTML=`<div class="gf ajP">${R.length?R.map((r,i)=>`<button type="button" class="rp" data-i="${i}"><span class="ajI">${esc(initials(r.n))}</span><div><b>${esc(r.n)}</b><small>${esc(r.s)}</small></div><b class="num">${money(r.v)}</b></button>`).join(""):`<div class="empty"><i class="ph ph-check-circle"></i>${k==="s"?"مفيش عليك حاجة لأي مورد.":"مفيش عمال متسجلين في أبو جود."}</div>`}</div>`;
+  $("gBody").querySelector(".ajP").onclick=e=>{const b=e.target.closest("[data-i]");if(b)ajForm(k,R[+b.dataset.i],amt)}}
+function ajForm(k,r,amt){const op=ajId(),wage=k==="w"&&r.run,max=k==="s"?r.v:wage?+r.run.remaining:0,def=amt||(max||r.v);
+  openG(r.n,`<div class="gf"><label>المبلغ<input class="fld" id="apA" inputmode="decimal" value="${def>0?def:""}" placeholder="0"></label>
+    ${max?`<div class="sm mut" style="margin-top:-6px">${k==="s"?"ليه عندك":"باقي من راتب "+esc(r.run.number)} ${money(max)} ج</div>`:`<div class="sm mut" style="margin-top:-6px">هيتسجل تحت الحساب (سلفة)، وبيتخصم لوحده من راتبه الجاي. المستحق لحد النهارده ${money(r.v)} ج.</div>`}
+    <label>من<select class="fld" id="apC">${opts(accs().map(a=>[a[0],a[1]+" · "+money(bal(a[0]))]),"cash")}</select></label>
+    <label>ملاحظة<input class="fld" id="apN" maxlength="80" placeholder="اختياري"></label><div class="aMsg" id="apM" role="status"></div></div>`,
+  async()=>{const L=ajGet(),a=Math.round(toNum($("apA").value)*100)/100,acc=$("apC").value,note=$("apN").value.trim(),M=$("apM"),b=$("gSave");
+    if(!(a>0)){M.textContent="اكتب المبلغ";return}if(max&&a>max+.001){M.textContent="المبلغ أكبر من اللي ليه ("+money(max)+")";return}
+    if(a>bal(acc)+.001&&b._w!==op){b._w=op;M.textContent="المبلغ أكبر من رصيد "+accOf(acc)[1]+". دوس تاني لو متأكد.";return}
+    b.disabled=true;M.textContent="بيتسجل…";
+    try{await ajFetch(L.code,"pay",{op_id:op,kind:k==="s"?"supplier":wage?"wage":"advance",amount:String(a),account:acc,note:note||null,...(k==="s"?{supplier_id:r.id}:{worker_id:r.id}),...(wage?{run_id:r.run.run_id}:{})});
+      hide();ajQuiet=true;try{while(ajBusy)await new Promise(z=>setTimeout(z,100));await ajPull()}finally{ajQuiet=false}celebrate("out");okCard({title:"اتدفع واتسجل في أبو جود",icon:"factory",color:"#38bdf8",cat:r.n,amount:a,secLbl:"ادفع تاني",sec:()=>ajList(k)})}
+    catch(e){M.textContent=e.told?e.message:"النت قطع. دوس تاني، والمبلغ مش هيتسجل مرتين."}finally{b.disabled=false}},null,"ادفع")}
+const ajOwe=sm=>sm?{sup:sm.suppliers.reduce((a,x)=>a+ +x.owed,0),wk:sm.workers.reduce((a,w)=>a+ +w.week+w.unpaid.reduce((b,r)=>b+ +r.remaining,0),0)}:{sup:0,wk:0};
+const ajMonth=()=>{const T=S.txs.filter(x=>inR(x,range("month"))),I=sum(T.filter(x=>x.cat===AJ_CAT),"in"),O=sum(T.filter(x=>x.cat===AJ_OUT),"out");return{I,O,N:I-O}};
+function ajHome(){const el=$("ajHome"),L=ajGet();if(!L){if(el.innerHTML)el.innerHTML="";return}
+  const m=ajMonth(),o=ajOwe(L.sum),wait=S.txs.filter(x=>x.aj&&(x.aj.p||x.aj.e)).length;
+  const h=`<div class="card ajC"><button type="button" class="ajT" data-aj="open">${ico("factory","#38bdf8")}<div><span class="sm mut">صافي اللي جالك من المصنع الشهر ده</span><b class="num priv" style="color:${m.N<0?"var(--out)":"var(--br)"}">${m.N<0?"−":""}${money(Math.abs(m.N))} <small>ج</small></b></div><i class="ph ph-caret-left mut"></i></button>
+    <div class="ajR"><div><span>ليك عند المصانع</span><b class="num priv">${L.sum?money(+L.sum.owed_to_you):"—"}</b></div><div><span>عليك للموردين</span><b class="num priv">${money(o.sup)}</b></div><div><span>عليك للعمال</span><b class="num priv">${money(o.wk)}</b></div></div>
+    ${wait?`<div class="sm" style="color:var(--warn);margin-top:8px">${wait} عملية لسه ما وصلتش لأبو جود</div>`:""}${L.bad?`<div class="sm" style="color:var(--warn);margin-top:8px">الربط اتوقف، دوس هنا عشان تظبطه</div>`:""}
+    <button type="button" class="btn full rp" data-aj="pay"><i class="ph ph-hand-coins"></i> ادفع للمصنع</button></div>`;
+  if(el._h!==h){el._h=h;el.innerHTML=h}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-aj]");if(b)b.dataset.aj==="pay"?ajPayOpen():openAj()});
+/* compare the two apps, movement by movement */
+async function ajCheck(){const L=ajGet(),M=$("ajV");if(!L||!M)return;M.innerHTML=`<div class="sm mut">بيراجع…</div>`;
+  try{const all=[];for(let cur=0;;){const j=await ajFetch(L.code,"feed?after="+cur);all.push(...j.items);cur=j.cursor;if(!j.more)break}
+    const live=all.filter(i=>!i.cancelled),by=new Map(live.map(i=>[i.op_id||"aj-"+i.id,i])),mine=S.txs.filter(x=>x.aj),D=[];
+    for(const [id,i] of by){const x=mine.find(y=>y.id===id);if(!x)D.push(["في أبو جود ومش هنا",i.party,i.amount]);else if(Math.abs(x.amount-i.amount)>.004)D.push(["المبلغ مختلف",i.party,i.amount])}
+    for(const x of mine)if(!by.has(x.id))D.push([x.aj.p?"لسه ما اتبعتش":"هنا ومش في أبو جود",x.aj.f||x.sc,x.amount]);
+    const t=d=>live.filter(i=>(i.kind==="collection")===d).reduce((a,i)=>a+ +i.amount,0);
+    if(!$("ajV"))return;
+    M.innerHTML=D.length?`<div class="hint"><i class="ph ph-warning"></i><span>${D.length} فرق بين التطبيقين:<br>${D.slice(0,8).map(d=>`${esc(d[0])}: ${esc(d[1]||"")} <b class="num">${money(+d[2])}</b>`).join("<br>")}</span></div><button type="button" class="btn full rp" id="ajFix">ظبّط الفرق</button>`
+      :`<div class="hint"><i class="ph ph-check-circle" style="color:var(--br)"></i><span>التطبيقين متطابقين: ${live.length} عملية · دخل ${money(t(true))} · مدفوع ${money(t(false))}</span></div>`;
+    if($("ajFix"))$("ajFix").onclick=()=>{ajSet({...ajGet(),cur:0});hide();ajPull(true)}}
+  catch(e){M.innerHTML=`<div class="sm mut">مش قادر أوصل لأبو جود دلوقتي.</div>`}}
+function openAj(){const L=ajGet();
+  if(!L)return openG("ربط أبو جود",`<div class="gf"><div class="hint"><i class="ph ph-factory"></i><span>من أبو جود: الإعدادات ← «اربط مصروفي» ← انسخ الكود والصقه هنا. بعدها تحصيلات المصنع تنزل هنا كدخل ليك، واللي تدفعه للمصنع يتسجل هناك.</span></div>
+     <label>الكود<input class="fld" id="ajC" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AJ1-..."></label><div class="aMsg" id="ajM" role="status"></div></div>`,
+   async()=>{const code=$("ajC").value.trim();if(!/^AJ1-[A-Za-z0-9_-]{43}$/.test(code)){$("ajM").textContent="الكود مش كامل. انسخه تاني من أبو جود";return}
+     const b=$("gSave");b.disabled=true;$("ajM").textContent="لحظة…";
+     try{await ajFetch(code,"summary");ajSet({code,cur:0});hide();toast("اتربط أبو جود ✅");renderHomeX();await ajPull()}
+     catch(e){$("ajM").textContent=e.status===401?"الكود ده مش صحيح أو اتوقف":"مش قادر أوصل لأبو جود. اتأكد من النت"}finally{b.disabled=false}},null,"اربط");
+  const m=ajMonth();
+  openG("المصنع",`<div class="gf"><div class="ajNet"><div><span>دخل من المصنع</span><b class="num" style="color:var(--br)">+${money(m.I)}</b></div><div><span>دفعته للمصنع</span><b class="num" style="color:var(--out)">−${money(m.O)}</b></div><div class="t"><span>صافي اللي جالك الشهر ده</span><b class="num">${m.N<0?"−":""}${money(Math.abs(m.N))} <small>ج</small></b></div></div>
+    <div class="sm mut">الصافي ده فلوس دخلت وخرجت. ربح المصنع الحقيقي في تقارير أبو جود.</div>
+    <div class="hint"><i class="ph ph-${L.bad?"warning":"check-circle"}"></i><span>${L.bad?"الربط اتوقف من أبو جود. افصل واربط بكود جديد.":"الربط شغال"+(L.at?" · آخر تحديث "+new Date(L.at).toLocaleTimeString("ar-EG-u-nu-latn",{hour:"numeric",minute:"2-digit"}):"")}</span></div>
+    <div id="ajV"></div>
+    <button type="button" class="btn full rp" id="ajChk"><i class="ph ph-scales"></i> راجع التطبيقين على بعض</button>
+    <button type="button" class="btn full rp" id="ajNow"><i class="ph ph-arrows-clockwise"></i> هات الجديد دلوقتي</button>
+    <button type="button" class="lnk rp" id="ajOff" style="justify-self:center">افصل الربط من الجهاز ده</button></div>`,null);
+  $("ajNow").onclick=()=>{hide();ajPull(true)};$("ajChk").onclick=ajCheck;let sure=0;
+  $("ajOff").onclick=()=>{if(S.txs.some(x=>x.aj&&x.aj.p&&!x.aj.e))return toast("فيه مصروف لسه ما اتبعتش لأبو جود. استنى النت الأول");if(!sure){sure=1;$("ajOff").textContent="متأكد؟ العمليات اللي نزلت هتفضل";return}ajSet(null);hide();renderHomeX();toast("اتفصل الربط")}}
+/* report: the long part opens on request */
+(()=>{const v=$("v-report"),ks=[...v.children],i=ks.findIndex(x=>x.id==="rCats"),m=document.createElement("div"),b=document.createElement("button");m.id="rMore";m.hidden=true;b.type="button";b.id="rMoreB";b.className="btn full rp";b.style.marginTop="14px";b.setAttribute("aria-expanded","false");
+  const lb=()=>{b.innerHTML=m.hidden?`<i class="ph ph-caret-down"></i> تفاصيل أكتر`:`<i class="ph ph-caret-up"></i> اخفي التفاصيل`};
+  ks.slice(i).forEach(x=>m.appendChild(x));v.append(b,m);lb();b.onclick=()=>{m.hidden=!m.hidden;b.setAttribute("aria-expanded",String(!m.hidden));lb();if(!m.hidden){["rCats","rCmp","rTrend"].forEach(k=>{$(k)._h=null});renderReport()}}})();
 /* keep page clear of the fixed header and nav */
 function fitBars(){try{const t=document.getElementById("top"),n=document.querySelector("nav.tabs");if(t)document.documentElement.style.setProperty("--hdrH",t.offsetHeight+"px");if(n)document.documentElement.style.setProperty("--navH",n.offsetHeight+"px")}catch(e){}}
 addEventListener("resize",fitBars);addEventListener("load",fitBars);setTimeout(fitBars,50);setTimeout(fitBars,800);
@@ -2783,6 +2910,7 @@ function txRow(x){
   else if(x.type==="tr"){const atm=x.from==="bank"&&x.to==="cash";ic=ico(atm?"money":"arrows-left-right",C.purple);ti=atm?"سحب من البنك":"تحويل";sub=esc(accOf(x.from)[1])+" ← "+esc(accOf(x.to)[1]);amt=money(x.amount)}
   else{const c=catOf(x.type,x.cat);ic=ico(c[1],c[2]);ti=esc(x.cat)+(x.sc?` <span class="scb">${esc(x.sc)}</span>`:"");sub=esc(accOf(x.acc||"cash")[1]);amt=sgn(x.type==="out"?"−":"+",x.amount)}
   if(x.note)sub=esc(x.note)+" · "+sub;
+  if(x.aj&&(x.aj.p||x.aj.e))sub=`<span style="color:var(--warn)">${x.aj.e?"محتاج مراجعتك":"لسه ما وصلش لأبو جود"}</span> · `+sub;
   const ln=x.type==="out"&&x.loanDebtId&&S.debts.find(y=>y.id===x.loanDebtId),op=ln&&loanOpen.has(x.id);
   const tag=ln?`<span class="loanTag${op?" open":""}" data-lx="${esc(x.id)}" role="button" aria-expanded="${!!op}" aria-label="تفاصيل السلفة"><span>سلف</span><i class="ph-bold ph-caret-down"></i></span>`:"";
   return `<div class="sr${ln?" hasLoan":""}${op?" lopen":""}"><div class="sbg"><i class="ph ph-trash" style="font-size:20px"></i><i class="ph ph-trash" style="font-size:20px"></i></div><button class="tx${x.id===lastNew?" new":""}" data-ed="${esc(x.id)}">${ic}<div><div class="t">${ti}</div><div class="d">${sub}</div></div>${tag}<div class="a ${x.type} num">${amt}<small>${esc(dLabel(x.date))}</small></div></button>${op?loanDetHtml(x):""}</div>`;
@@ -2863,8 +2991,9 @@ function renderReport(){
   if(!I&&!O)h=`<div class="mut" style="text-align:center;padding:6px">مفيش عمليات متسجلة في الفترة دي.</div>`;
   else if(!I)h=`<div class="tip" style="margin:0">${ico("warning",C.orange)}<div>صرفت <b class="num">${money(O)}</b> جنيه، ومفيش دخل متسجل. سجّل مرتبك عشان المقارنة تبقى صح.</div></div>`;
   else{const r=O/I*100,col=r>100?"var(--out)":r>80?"var(--warn)":"var(--br)";h=`<div class="net"><span class="mut">${N>=0?"وفّرت":"صرفت زيادة عن دخلك"}</span><b class="num" style="font-size:22px;font-weight:600;color:${N>=0?"var(--br)":"var(--out)"}">${money(Math.abs(N))} ج</b></div>${meter(Math.min(100,r),col)}<div class="sm mut" style="margin-top:6px">صرفت ${pct(r)} من دخلك${r>100?"، والفرق اتاخد من فلوسك":r>80?"، وده قريب من الحد":""}</div>`}
-  const CL=byCat(T);
-  if(CL.length&&O)h+=`<div class="tip">${ico("lightbulb",C.amber)}<div>أكبر بند: <b>${esc(CL[0][0])}</b> بـ <b class="num">${money(CL[0][1])}</b> ج (${pct(CL[0][1]/O*100)} من مصاريفك). لو قللته للنص هتوفّر <b class="num">${money(CL[0][1]/2)}</b> ج.</div></div>`;
+  const CL=byCat(T),PL=CL.filter(c=>c[0]!==AJ_OUT),PS=PL.reduce((a,c)=>a+c[1],0),FS=O-PS;
+  if(FS>0)h+=`<div class="ajS"><div><span>ليا وللبيت</span><b class="num">${money(PS)}</b></div><div><span>المصنع</span><b class="num">${money(FS)}</b></div></div>`;
+  if(PL.length&&PS)h+=`<div class="tip">${ico("lightbulb",C.amber)}<div>أكبر بند ليك: <b>${esc(PL[0][0])}</b> بـ <b class="num">${money(PL[0][1])}</b> ج (${pct(PL[0][1]/PS*100)} من مصروفك الشخصي). لو قللته للنص هتوفّر <b class="num">${money(PL[0][1]/2)}</b> ج.</div></div>`;
   anim($("rNet"),h);renderAI(T,I,O,s,e);
   anim($("rDonut"),donut("r",CL,O,1));
   anim($("rCats"),CL.length?CL.map(([c,a])=>{const k=catOf("out",c),b=+S.budgets[c]||0;return `<div class="cr">${ico(k[1],k[2])}<div><div class="h"><b>${esc(c)}</b><span class="num">${money(a)} ج</span></div>${meter(a/CL[0][1]*100,k[2])}${SUBS[c]?(()=>{const m={};T.filter(x=>x.type==="out"&&x.cat===c).forEach(x=>m[x.sc||"بدون تفصيل"]=(m[x.sc||"بدون تفصيل"]||0)+ +x.amount);return `<div class="scl">${Object.entries(m).sort((p,q)=>q[1]-p[1]).map(([k,v])=>`<span>${esc(k)} <b class="num">${money(v)}</b></span>`).join("")}</div>`})():""}<div class="sm mut" style="margin-top:4px">${pct(a/O*100)} من مصاريفك${I?" · "+pct(a/I*100)+" من دخلك":""}${b?" · الميزانية "+money(b):""}</div></div></div>`}).join(""):`<div class="empty">مفيش مصاريف.</div>`);
@@ -2882,19 +3011,20 @@ function renderReport(){
 }
 /* REDESIGN: smart insights */
 function renderAI(T,I,O,s,e){
+  const O0=O,noF=x=>x.cat!==AJ_OUT,hasF=T.some(x=>!noF(x)),lb=hasF?" (ليك وللبيت)":"";T=T.filter(noF);O=sum(T,"out");
   const len=Math.round((e-s)/DAY)+1,now=today0(),cur=now>=s&&now<=e,el=cur?Math.round((now-s)/DAY)+1:len;
-  const P=S.txs.filter(x=>inR(x,range("month",pShift(rM,-1)))),PO=sum(P,"out"),CL=byCat(T),pm=Object.fromEntries(byCat(P));
-  const avg=O/el,fc=cur?avg*len:O,sr=I?(I-O)/I*100:null,ch=PO?(O-PO)/PO*100:null;
+  const P=S.txs.filter(x=>noF(x)&&inR(x,range("month",pShift(rM,-1)))),PO=sum(P,"out"),CL=byCat(T),pm=Object.fromEntries(byCat(P));
+  const avg=O/el,fc=cur?avg*len:O,sr=I?(I-O0)/I*100:null,ch=PO?(O-PO)/PO*100:null;
   let up=null;for(const [c,a] of CL){const b=pm[c]||0;if(b>0&&a>b*1.3&&a-b>=100){const d=(a-b)/b*100;if(!up||d>up[2])up=[c,a,d]}}
   const card=(icon,col,lbl,val,sub,subCol)=>`<div class="aic" style="--k:${col}">${ico(icon,col)}<div class="ail">${lbl}</div><div class="aiv num">${val}</div>${sub?`<div class="ais" style="color:${subCol||"var(--ink2)"}">${sub}</div>`:""}</div>`;
   const ar=d=>`<i class="ph ph-arrow-${d>0?"up":"down"}"></i> ${pct(Math.abs(d))}`;
   let h="";
   if(!T.length){$("rAI").innerHTML=`<div class="card empty" style="grid-column:1/-1"><i class="ph ph-sparkle"></i>سجّل عمليات الشهر ده والتحليل هيظهر هنا.</div>`;return}
   h+=card("crown",C.orange,"أعلى بند",CL.length?esc(CL[0][0]):"—",CL.length?esc(money(CL[0][1]))+" ج · "+pct(CL[0][1]/(O||1)*100):"");
-  h+=card("calendar-dots",C.blue,"متوسط الصرف اليومي",esc(money(Math.round(avg)))+" ج",cur?"في "+el+" يوم":"على "+len+" يوم");
+  h+=card("calendar-dots",C.blue,"متوسط الصرف اليومي"+lb,esc(money(Math.round(avg)))+" ج",cur?"في "+el+" يوم":"على "+len+" يوم");
   h+=card("piggy-bank",sr==null?C.gray:sr>=0?C.teal:C.red,"نسبة الادخار",sr==null?"—":pct(sr),sr==null?"سجّل دخلك":sr>=20?"ممتاز":sr>=0?"كويس، حاول تزوّدها":"صرفت أكتر من دخلك",sr==null?null:sr>=0?"var(--br)":"var(--out)");
   h+=card("scales",ch==null?C.gray:ch>0?C.red:C.teal,"مقارنة بالشهر اللي فات",ch==null?"—":ar(ch),ch==null?"مفيش بيانات قبلها":ch>0?"صرفت أكتر":"صرفت أقل",ch==null?null:ch>0?"var(--out)":"var(--br)");
-  if(cur)h+=card("chart-line-up",C.purple,"توقع آخر الشهر",esc(money(Math.round(fc)))+" ج",I?(fc>I?"هيعدّي دخلك بـ "+esc(money(Math.round(fc-I))):"هيفضل معاك "+esc(money(Math.round(I-fc)))):"على نفس معدل صرفك",I?(fc>I?"var(--out)":"var(--br)"):null);
+  if(cur)h+=card("chart-line-up",C.purple,"توقع آخر الشهر"+lb,esc(money(Math.round(fc)))+" ج",I?(fc+O0-O>I?"هيعدّي دخلك بـ "+esc(money(Math.round(fc+O0-O-I))):"هيفضل معاك "+esc(money(Math.round(I-fc-O0+O)))):"على نفس معدل صرفك",I?(fc+O0-O>I?"var(--out)":"var(--br)"):null);
   if(up)h+=card("warning",C.amber,"تنبيه",esc(up[0])+" زاد",ar(up[2])+" عن الشهر اللي فات","#ffb547");
   $("rAI").innerHTML=h;
 }
@@ -2946,9 +3076,9 @@ function renderHomeX(){
   if(bc.length){const TA=bc.reduce((s,c)=>s+avail(c,now),0),TS=bc.reduce((s,c)=>s+spentCat(c,now),0),left=TA-TS,sp=TA?TS/TA*100:0;
     h=`<div class="card safe" style="margin-top:16px"><div class="sfh">${ico("calendar-check",C.purple)}<div class="sm mut">تقدر تصرف في اليوم لحد آخر الشهر</div></div><div class="sv num" style="color:${left<0?"var(--out)":"var(--ink)"}">${esc(money(Math.floor(Math.max(0,left)/dl)))} <small>ج</small></div><div class="sm mut">${left<0?"عدّيت ميزانيتك بـ "+esc(money(-left))+" ج":"فاضل "+esc(money(left))+" ج في ميزانيتك، و"+dl.toLocaleString("en-US")+" يوم"}</div>
     <div class="pp"><div><span>عدّى من الشهر ${pct(mp)}</span>${meter(mp,"var(--ink2)")}</div><div><span>صرفت من الميزانية ${pct(sp)}</span>${meter(Math.min(100,sp),sp>100?"var(--out)":sp>mp+10?"var(--warn)":"var(--br)")}</div></div></div>`}
-  else if(I>0){const left=I-O-unpaidSum;h=`<div class="card safe" style="margin-top:16px"><div class="sfh">${ico("calendar-check",C.purple)}<div class="sm mut">تقدر تصرف في اليوم لحد آخر الشهر</div></div><div class="sv num" style="color:${left<0?"var(--out)":"var(--ink)"}">${esc(money(Math.floor(Math.max(0,left)/dl)))} <small>ج</small></div><div class="sm mut">من دخل الشهر، بعد مصاريفك${unpaidSum?" والفواتير الجاية ("+esc(money(unpaidSum))+" ج)":""}</div><div class="pp" style="grid-template-columns:1fr auto;align-items:center"><div>${meter(Math.min(100,O/I*100),O>I?"var(--out)":"var(--br)")}</div><span class="pchip">${pct(O/I*100)}</span></div></div>`}
+  else if(I>0){const aj=ajGet(),ao=aj?ajOwe(aj.sum):{sup:0,wk:0},resv=ao.sup+ao.wk,left=I-O-unpaidSum-resv;h=`<div class="card safe" style="margin-top:16px"><div class="sfh">${ico("calendar-check",C.purple)}<div class="sm mut">تقدر تصرف في اليوم لحد آخر الشهر</div></div><div class="sv num" style="color:${left<0?"var(--out)":"var(--ink)"}">${esc(money(Math.floor(Math.max(0,left)/dl)))} <small>ج</small></div><div class="sm mut">من دخل الشهر، بعد مصاريفك${resv?" واللي عليك للعمال والموردين ("+esc(money(resv))+" ج)":""}${unpaidSum?" والفواتير الجاية ("+esc(money(unpaidSum))+" ج)":""}</div><div class="pp" style="grid-template-columns:1fr auto;align-items:center"><div>${meter(Math.min(100,O/I*100),O>I?"var(--out)":"var(--br)")}</div><span class="pchip">${pct(O/I*100)}</span></div></div>`}
   else h=`<button class="card nudge rp" data-go="plan" style="margin-top:16px">${ico("target",C.teal)}<div><b style="font-weight:500">اعرف تقدر تصرف كام في اليوم</b><div class="sm mut">سجّل دخلك أو حط ميزانية لكل بند</div></div><i class="ph ph-caret-left mut"></i></button>`;
-  anim($("safe"),h);
+  anim($("safe"),h);ajHome();
   const up=S.bills.filter(b=>b.active!==false).map(b=>[b,billInfo(b)]).filter(([b,i])=>!i.paid&&i.days<=7).sort((a,b)=>a[1].days-b[1].days).slice(0,3);
   $("upc").innerHTML=up.length?`<div class="sec"><h3>فواتير جاية</h3><button class="lnk rp" data-go="plan">الكل <i class="ph ph-caret-left"></i></button></div><div class="card" style="padding:8px">${up.map(([b])=>billRow(b,1)).join("")}</div>`:"";
 }
@@ -3042,6 +3172,7 @@ document.addEventListener("pointercancel",()=>{if(sw){sw.t.style.transform="";sw
 /* ---------- tx sheet ---------- */
 let F={};
 function askUndoTx(x,onBack){
+  if(ajLocked(x)){hide();okClose();return ajInfo(x)}
   const ld=x.loanDebtId&&S.debts.find(d=>d.id===x.loanDebtId);
   if(ld&&paidOf(ld)>0){onBack&&onBack();return toast("السلفة اللي على المصروف ده اتسدد منها. امسح السداد من «السلف» الأول")}
   const kind=x.type==="out"?"المصروف":x.type==="in"?"الدخل":x.type==="tr"?"التحويل":"العملية";
@@ -3061,6 +3192,7 @@ async function delTx(x){
   await del("txs",x.id);toast(x.type==="out"?"رجّعت المصروف كأنك ماعملتوش":"اترجعت العملية",async()=>{await put("txs",x);for(const u of undo)await u()});
 }
 function openTx(t="out",x=null){
+  if(ajLocked(x))return ajInfo(x);
   F=x?{...x,amt:String(x.amount),loan:false}:{id:null,type:t,cat:(t==="in"?inCats():outCats())[0][0],acc:t==="in"?"bank":"cash",from:"bank",to:"cash",amt:"",note:"",date:ymd(new Date())};
   if(F.type==="tr"&&!F.from){F.from="bank";F.to="cash"}if(!F.acc)F.acc="cash";
   lastDisp="";noRoll=true;F.loan=false;$("loanWho").value="";$("noteIn").value=F.note||"";$("dateIn").value=F.date;$("txDel").hidden=!x;$("txUndoTop").hidden=!x;$("txTitle").textContent=x?"تعديل العملية":"عملية جديدة";
@@ -3144,6 +3276,11 @@ async function saveTx(){
   if(F.type==="tr"){t.from=F.from;t.to=F.to;t.cat="تحويل"}else{t.cat=F.cat;t.acc=F.acc;if(F.type==="out"&&SUBS[F.cat]&&F.sc)t.sc=F.sc}
   if(old&&old.loanDebtId){const ld=S.debts.find(d=>d.id===old.loanDebtId);
     if(ld){if(t.type!=="out")return toast("المصروف ده عليه سلفة. رجّعه بدل ما تغيّر نوعه");if(paidOf(ld)>a)return toast("اتسدد من السلفة أكتر من المبلغ الجديد");t.loanDebtId=ld.id}}
+  if(!old&&t.type==="out"&&t.cat===AJ_OUT&&ajGet()){
+    if(t.sc===SUBS[AJ_OUT][0]){if(F.loan)return toast("ادفع الراتب الأول من غير سلفة، وسجّل السلفة لوحدها");hide();return ajList("w",a)}
+    if(t.date>ymd(new Date()))return toast("مصروف المصنع مينفعش بتاريخ لسه ماجاش");
+    if(Math.round(a*100)/100!==a)return toast("اكتب المبلغ لحد قرشين بس");
+    t.id=ajId();t.aj={k:"expense",p:1}}
   let loan=null;
   if(F.type==="out"&&F.loan&&!(old&&old.loanDebtId)){const who=$("loanWho").value.trim().slice(0,40);if(!who){$("loanWho").focus();return toast("اكتب السلفة من مين")}
     const did=uid();loan={d:{id:did,kind:"owe",loan:true,expId:t.id,name:who,phone:"",amount:a,date:t.date,due:"",note:"سلفة عشان "+t.cat+(t.note?" · "+t.note:""),payments:[],closed:false},
@@ -3154,6 +3291,7 @@ async function saveTx(){
   if(old&&t.loanDebtId){const ld=S.debts.find(d=>d.id===t.loanDebtId),it=S.txs.find(x=>x.debtId===t.loanDebtId&&x.init);
     if(ld&&(ld.amount!==a||ld.date!==t.date)){const o={...ld,amount:a,date:t.date};o.closed=remOf(o)<=0;await put("debts",o)}
     if(it&&(it.amount!==a||it.acc!==t.acc||it.date!==t.date))await put("txs",{...it,amount:a,acc:t.acc,date:t.date})}
+  if(t.aj)ajPull();
   let msg=old?"اتعدّلت العملية":t.type==="tr"?`اتنقل ${money(a)} ج إلى ${accOf(t.to)[1]}`:t.type==="out"?`اتسجل ${money(a)} ج على ${t.cat}`:`اتسجل دخل ${money(a)} ج`;
   if(t.type==="out"&&+S.budgets[t.cat]){const av=avail(t.cat,parse(t.date)),sp=spentCat(t.cat,parse(t.date));if(sp>av)msg+=` · عدّيت ميزانية ${t.cat}`;else if(sp>av*.8)msg+=` · فاضل ${money(av-sp)} ج في الميزانية`}
   /* REDESIGN: success card instead of a plain toast */
@@ -3223,7 +3361,7 @@ function openRestore(){let txt="",sure=0;
 }
 async function restoreAll(j){const P=norm(j),D={};BCOLS.forEach(c=>D[c]=Array.isArray(j[c])?j[c].filter(x=>x&&x.id):[]);
   if(mode==="db"){for(const c of BCOLS){const keep=new Set(D[c].map(x=>x.id));for(const x of [...S[c]])if(!keep.has(x.id)){try{await base.collection(c).doc(x.id).delete()}catch(e){}}for(const x of D[c]){try{await base.collection(c).doc(x.id).set(x)}catch(e){}}}try{await base.set(P)}catch(e){}}
-  else{S={...D,...P};saveLocal();fillSelects();render();if(mode==="sb")sbQ({all:1})}}
+  else{S={...D,...P};saveLocal();fillSelects();render();if(mode==="sb"){sbQ({all:1});const a=ajGet();if(a){ajSet({...a,cur:0});ajPull()}}}}
 function openGoal(x){
   const g=x||{id:null,name:"",target:"",saved:0,deadline:"",icon:"piggy-bank"};let gi=g.icon||"piggy-bank";
   openG(x?"تعديل الهدف":"هدف جديد",`<div class="gf"><div class="ig" id="gI">${GICONS.map(i=>`<button type="button" data-i="${i}" class="${i===gi?"on":""}" aria-label="${i}"><i class="ph ph-${i}"></i></button>`).join("")}</div>
@@ -3337,6 +3475,7 @@ function openSettings(){
    <button type="button" class="hint rp" id="sCsv"><i class="ph ph-file-csv"></i><span>انسخ كل العمليات (CSV) عشان تفتحها في إكسل</span></button>
    <button type="button" class="hint rp" id="sBak"><i class="ph ph-download-simple"></i><span>نسخة احتياطية: احفظ كل بياناتك في ملف (عشان تنقلها لموبايل تاني)</span></button>
    <button type="button" class="hint rp" id="sRes"><i class="ph ph-upload-simple"></i><span>استرجع بياناتك من نسخة احتياطية</span></button>
+   ${mode==="sb"?`<button type="button" class="hint rp" id="sAj"><i class="ph ph-factory"></i><span>ربط أبو جود${ajGet()?" · شغال":": تحصيلات المصنع ومدفوعاته"}</span></button>`:""}
    <button type="button" class="hint rp" id="sSum"><i class="ph ph-share-network"></i><span>انسخ ملخص الشهر عشان تبعته لحد</span></button>
    <button type="button" class="btn danger full rp" id="sReset"><i class="ph ph-broom"></i> امسح كل البيانات وابدأ من جديد</button>
    ${mode==="sb"?`<div class="srow"><div><b style="font-weight:500">حسابك</b><div class="sm mut" dir="ltr" style="text-align:right">${esc(sbUser&&sbUser.email||"")}</div></div><button type="button" class="btn rp" id="sOut" style="min-height:38px;padding:0 14px"><i class="ph ph-sign-out"></i> خروج</button></div>`:""}
@@ -3360,6 +3499,7 @@ function openSettings(){
     if(!ok&&!window.claude)try{const u=URL.createObjectURL(new Blob([j],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok=true}catch(e){}
     try{await navigator.clipboard.writeText(j);toast(ok?"اتحفظ الملف في التنزيلات واتنسخ كمان":"اتنسخت النسخة. الصقها في ملاحظة واحتفظ بيها")}catch(e){toast(ok?"اتحفظ الملف في التنزيلات ("+f+")":"المتصفح ما سمحش بالحفظ")}};
   $("sRes").onclick=()=>openRestore();
+  if($("sAj"))$("sAj").onclick=()=>openAj();
   $("sSum").onclick=async()=>{const T=S.txs.filter(x=>inR(x,range("month"))),I=sum(T,"in"),O=sum(T,"out"),CL=byCat(T).slice(0,5);
     const txt=`ملخص ${pLabel(new Date())}\nالدخل: ${money(I)} ج\nالمصاريف: ${money(O)} ج\n${I-O>=0?"وفّرت":"صرفت زيادة"}: ${money(Math.abs(I-O))} ج\n\nأكبر البنود:\n${CL.map(([c,a])=>`• ${c}: ${money(a)} ج`).join("\n")}`;
     try{await navigator.clipboard.writeText(txt);toast("اتنسخ الملخص")}catch(e){toast("المتصفح ما سمحش بالنسخ")}};
